@@ -36,6 +36,6 @@
   [`symbol_sd`](https://sedzinfo.github.io/golemenviro/reference/symbol_mean.md)
   [`degrees_celsius`](https://sedzinfo.github.io/golemenviro/reference/symbol_mean.md)
   [`micrograms_m3`](https://sedzinfo.github.io/golemenviro/reference/symbol_mean.md)
-  : Greek mu and sigma, degrees Celsius, and micrograms per cubic metre
+  : Greek mu and sigma, degrees Celsius, and micrograms per cubic meter
 - [`who_guidelines`](https://sedzinfo.github.io/golemenviro/reference/who_guidelines.md)
   : The guidelines of the World Health Organization for particles

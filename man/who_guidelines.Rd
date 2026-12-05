@@ -5,13 +5,13 @@
 \title{The guidelines of the World Health Organization for particles}
 \format{
 A data frame with the columns \code{metric} (\code{"PM25"}, \code{"PM10"}), \code{day}
-and \code{year}, in micrograms per cubic metre.
+and \code{year}, in micrograms per cubic meter.
 }
 \usage{
 who_guidelines
 }
 \description{
-The air quality guidelines of 2021, in micrograms per cubic metre:
+The air quality guidelines of 2021, in micrograms per cubic meter:
 for the average of a day, which should not be exceeded on more than 3 to 4
 days a year (the 99th percentile), and for the average of a year. PM1 has
 none.

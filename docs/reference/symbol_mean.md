@@ -1,4 +1,4 @@
-# Greek mu and sigma, degrees Celsius, and micrograms per cubic metre
+# Greek mu and sigma, degrees Celsius, and micrograms per cubic meter
 
 Written as code points, as the R code of a package has to stay ASCII.
 

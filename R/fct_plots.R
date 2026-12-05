@@ -1,7 +1,7 @@
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Greek mu and sigma, degrees Celsius, and micrograms per cubic metre
+#' @title Greek mu and sigma, degrees Celsius, and micrograms per cubic meter
 #' @description Written as code points, as the R code of a package has to stay ASCII.
 #' @format Character strings.
 #' @export
@@ -93,12 +93,12 @@ app_time_zone <- function() {
 #
 ##########################################################################################
 #' @title The guidelines of the World Health Organization for particles
-#' @description The air quality guidelines of 2021, in micrograms per cubic metre:
+#' @description The air quality guidelines of 2021, in micrograms per cubic meter:
 #' for the average of a day, which should not be exceeded on more than 3 to 4
 #' days a year (the 99th percentile), and for the average of a year. PM1 has
 #' none.
 #' @format A data frame with the columns `metric` (`"PM25"`, `"PM10"`), `day`
-#'   and `year`, in micrograms per cubic metre.
+#'   and `year`, in micrograms per cubic meter.
 #' @export
 #' @examples
 #' who_guidelines

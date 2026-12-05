@@ -5,7 +5,7 @@
 \alias{symbol_sd}
 \alias{degrees_celsius}
 \alias{micrograms_m3}
-\title{Greek mu and sigma, degrees Celsius, and micrograms per cubic metre}
+\title{Greek mu and sigma, degrees Celsius, and micrograms per cubic meter}
 \format{
 Character strings.
 }

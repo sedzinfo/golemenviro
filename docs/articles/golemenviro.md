@@ -53,7 +53,7 @@ it at the start of the session:
 downloads the readings of all the sensors of one server, by default over
 the last 7 days:
 
-`week`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``urlq ``=`` ``prometheus_url``[``1``]``)`` `[`names`](https://rdrr.io/r/base/names.html)`(``week``)`` ``#> [1] "Date" "Timestamp" "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``week``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"Temperature"``, ``"Humidity"``, ``"Pressure"``, ``"PM2.5"``)``]``, ``3``)`` ``#> Date Temperature Humidity Pressure PM2.5`` ``#> 998 2026-11-21 17:10:50 29.15401 35.88135 1008.991 1`` ``#> 999 2026-11-21 17:20:55 29.19517 35.82486 1008.995 2`` ``#> 1000 2026-11-21 17:31:00 29.19517 35.63401 1009.029 3`
+`week`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``urlq ``=`` ``prometheus_url``[``1``]``)`` `[`names`](https://rdrr.io/r/base/names.html)`(``week``)`` ``#> [1] "Date" "Timestamp" "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``week``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"Temperature"``, ``"Humidity"``, ``"Pressure"``, ``"PM2.5"``)``]``, ``3``)`` ``#> Date Temperature Humidity Pressure PM2.5`` ``#> 998 2026-12-05 17:57:58 22.53057 35.07778 1016.590 12`` ``#> 999 2026-12-05 18:08:03 22.52931 35.32116 1016.662 14`` ``#> 1000 2026-12-05 18:18:08 22.57617 35.21572 1016.685 11`
 
 It returns about 1,000 rows: over 7 days, a reading every 10 minutes.
 `Date` is the time of the reading and `Timestamp` the same time in
@@ -111,7 +111,7 @@ title of the y axis:
 `degrees_celsius` and `micrograms_m3` hold the units with their special
 characters, as `symbol_mean` and `symbol_sd` hold μ and σ.
 
-The moving average, Smoothing, is the mean of `k` readings centred on
+The moving average, Smoothing, is the mean of `k` readings centered on
 each one, 30 by default: about 5 hours over 7 days. A larger `k` smooths
 more.
 

@@ -102,7 +102,7 @@ When a server cannot be reached, its gauges and charts say so instead of showing
 ![A heatmap of the hourly temperature, a column per day and a row per hour, and a typical day below it](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/daily_pattern.png)
 
 ### Air Quality (dark mode)
-![The days above the WHO guidelines for PM2.5 and PM10, and their daily averages over the last month](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/air_quality.png)
+![The daily averages of PM2.5 and PM10 over the last month against the WHO guidelines, and how many days were above them](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/air_quality.png)
 
 ## Set up your own Pimoroni Enviro
 

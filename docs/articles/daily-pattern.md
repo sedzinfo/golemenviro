@@ -33,7 +33,7 @@ takes the name of the sensor in Prometheus, such as `"temperature"` or
 [`get_data()`](https://sedzinfo.github.io/golemenviro/reference/get_data.md).
 The names of `metric_mid` list them all:
 
-[`names`](https://rdrr.io/r/base/names.html)`(``metric_mid``)`` ``#> [1] "temperature" "humidity" "pressure" "lux" "proximity" "NH3" "reducing" "oxidising" "PM1" "PM25" "PM10"`` ``temperature`` ``<-`` `[`get_hourly`](https://sedzinfo.github.io/golemenviro/reference/get_hourly.md)`(``url``, ``"temperature"``, days ``=`` ``30``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``temperature``)`` ``#> date hour value`` ``#> 1 2026-11-05 17 28.65086`` ``#> 2 2026-11-05 18 28.33001`` ``#> 3 2026-11-05 19 28.26358`` ``#> 4 2026-11-05 20 28.02972`` ``#> 5 2026-11-05 21 28.03358`` ``#> 6 2026-11-05 22 27.94892`
+[`names`](https://rdrr.io/r/base/names.html)`(``metric_mid``)`` ``#> [1] "temperature" "humidity" "pressure" "lux" "proximity" "NH3" "reducing" "oxidising" "PM1" "PM25" "PM10"`` ``temperature`` ``<-`` `[`get_hourly`](https://sedzinfo.github.io/golemenviro/reference/get_hourly.md)`(``url``, ``"temperature"``, days ``=`` ``30``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``temperature``)`` ``#> date hour value`` ``#> 1 2026-11-05 21 28.03358`` ``#> 2 2026-11-05 22 27.94892`` ``#> 3 2026-11-05 23 27.99296`` ``#> 4 2026-11-06 0 28.01832`` ``#> 5 2026-11-06 1 28.19870`` ``#> 6 2026-11-06 2 28.06375`
 
 It has a row per hour: its `date`, its `hour` from 0 to 23 and the
 average `value`. When the server cannot be reached,
@@ -96,7 +96,7 @@ gives the numbers: how many hours had both readings, and the percentages
 of them that were comfortable, too warm, too cool, too dry and too
 humid. An hour can be both too warm and too dry:
 
-[`str`](https://rdrr.io/r/utils/str.html)`(`[`comfort_summary`](https://sedzinfo.github.io/golemenviro/reference/comfort_summary.md)`(``temperature``, ``humidity``)``)`` ``#> List of 6`` ``#> $ hours : int 721`` ``#> $ comfortable: num 1.53`` ``#> $ too_warm : num 70.5`` ``#> $ too_cool : num 0`` ``#> $ too_dry : num 48.7`` ``#> $ too_humid : num 0`
+[`str`](https://rdrr.io/r/utils/str.html)`(`[`comfort_summary`](https://sedzinfo.github.io/golemenviro/reference/comfort_summary.md)`(``temperature``, ``humidity``)``)`` ``#> List of 6`` ``#> $ hours : int 721`` ``#> $ comfortable: num 1.53`` ``#> $ too_warm : num 69.9`` ``#> $ too_cool : num 0`` ``#> $ too_dry : num 48.7`` ``#> $ too_humid : num 0`
 
 Both functions take other comfortable ranges with `temperature_range`
 and `humidity_range`.

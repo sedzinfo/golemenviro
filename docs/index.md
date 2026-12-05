@@ -130,12 +130,12 @@ hour, and a typical day below it
 
 ### Air Quality (dark mode)
 
-![The days above the WHO guidelines for PM2.5 and PM10, and their daily
-averages over the last
-month](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/air_quality.png)
+![The daily averages of PM2.5 and PM10 over the last month against the
+WHO guidelines, and how many days were above
+them](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/air_quality.png)
 
-The days above the WHO guidelines for PM2.5 and PM10, and their daily
-averages over the last month
+The daily averages of PM2.5 and PM10 over the last month against the WHO
+guidelines, and how many days were above them
 
 ## Set up your own Pimoroni Enviro
 

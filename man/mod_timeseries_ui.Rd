@@ -21,8 +21,9 @@ screen button (see \code{inst/app/www/plot_zoom.js}).
 }
 \examples{
 \dontrun{
+url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
 shiny::fluidPage(
-  golemenviro:::mod_timeseries_ui("timeseries", "http://pip1.crabdance.com:1507/api/v1/query_range")
+  golemenviro:::mod_timeseries_ui(id = "timeseries", prometheus_url = url)
 )
 }
 }

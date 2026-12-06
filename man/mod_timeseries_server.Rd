@@ -24,7 +24,7 @@ not have the sensor, the chart says so.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_timeseries_server("timeseries")
+  mod_timeseries_server(id = "timeseries")
 }
 }
 }

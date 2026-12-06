@@ -13,7 +13,8 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemenviro:::mod_comfort_ui("comfort", "http://localhost:9090/api/v1/query_range"))
+#' url <- "http://localhost:9090/api/v1/query_range"
+#' shiny::fluidPage(golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url))
 #' }
 mod_comfort_ui <- function(id, prometheus_url) {
   ns <- NS(id)
@@ -47,7 +48,8 @@ mod_comfort_ui <- function(id, prometheus_url) {
 #' @examples
 #' \dontrun{
 #' # inside app_server():
-#' mod_comfort_server("comfort", reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+#' mod_comfort_server(id = "comfort",
+#'                    dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
 #' }
 mod_comfort_server <- function(id, dark_mode) {
   moduleServer(id, function(input, output, session) {

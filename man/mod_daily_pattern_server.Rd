@@ -25,7 +25,8 @@ sensors of an Enviro, which has none.
 \examples{
 \dontrun{
 # inside app_server():
-mod_daily_pattern_server("daily_pattern", reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+mod_daily_pattern_server(id = "daily_pattern",
+                         dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
 }
 }
 \keyword{internal}

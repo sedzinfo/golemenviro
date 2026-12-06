@@ -11,8 +11,9 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
+#' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
 #' shiny::fluidPage(
-#'   golemenviro:::mod_timeseries_ui("timeseries", "http://pip1.crabdance.com:1507/api/v1/query_range")
+#'   golemenviro:::mod_timeseries_ui(id = "timeseries", prometheus_url = url)
 #' )
 #' }
 mod_timeseries_ui <- function(id, prometheus_url) {
@@ -51,7 +52,7 @@ mod_timeseries_ui <- function(id, prometheus_url) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_timeseries_server("timeseries")
+#'   mod_timeseries_server(id = "timeseries")
 #' }
 #' }
 mod_timeseries_server <- function(id) {

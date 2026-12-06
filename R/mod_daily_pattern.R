@@ -12,7 +12,8 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemenviro:::mod_daily_pattern_ui("daily_pattern", "http://localhost:9090/api/v1/query_range"))
+#' url <- "http://localhost:9090/api/v1/query_range"
+#' shiny::fluidPage(golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url))
 #' }
 mod_daily_pattern_ui <- function(id, prometheus_url) {
   ns <- NS(id)
@@ -48,7 +49,8 @@ mod_daily_pattern_ui <- function(id, prometheus_url) {
 #' @examples
 #' \dontrun{
 #' # inside app_server():
-#' mod_daily_pattern_server("daily_pattern", reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+#' mod_daily_pattern_server(id = "daily_pattern",
+#'                          dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
 #' }
 mod_daily_pattern_server <- function(id, dark_mode) {
   moduleServer(id, function(input, output, session) {

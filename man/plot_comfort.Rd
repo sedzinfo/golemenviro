@@ -35,6 +35,6 @@ what lies that way: warm and dry, warm and humid, cool and dry, cool and humid.
 hours <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:6)
 temperature <- transform(hours, value = 22 + 4 * sin((hour - 9) / 24 * 2 * pi))
 humidity <- transform(hours, value = 45 - 8 * sin((hour - 9) / 24 * 2 * pi))
-plot_comfort(temperature, humidity)
-plot_comfort(temperature, humidity, mode = "dark")
+plot_comfort(temperature = temperature, humidity = humidity)
+plot_comfort(temperature = temperature, humidity = humidity, mode = "dark")
 }

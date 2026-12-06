@@ -31,6 +31,6 @@ daily averages of air quality.
 \examples{
 \dontrun{
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-get_daily(url, "PM25", days = 30)
+get_daily(urlq = url, metric = "PM25", days = 30)
 }
 }

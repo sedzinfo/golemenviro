@@ -40,10 +40,10 @@ metric_names <- c(
 #' @examples
 #' \dontrun{
 #' golemenviro:::query_prometheus(
-#'   "http://pip1.crabdance.com:1507/api/v1/query_range", "temperature",
-#'   format(Sys.time() - 3600, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-#'   format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-#'   "1m"
+#'   urlq = "http://pip1.crabdance.com:1507/api/v1/query_range", metric = "temperature",
+#'   start_time = format(Sys.time() - 3600, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
+#'   end_time = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
+#'   step = "1m"
 #' )
 #' }
 query_prometheus <- function(urlq, metric, start_time, end_time, step, average = FALSE) {
@@ -169,7 +169,7 @@ sensor_label <- function(metric) {
 #' @examples
 #' \dontrun{
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' get_hourly(url, "temperature", days = 7)
+#' get_hourly(urlq = url, metric = "temperature", days = 7)
 #' }
 get_hourly <- function(urlq, metric, days = 30, end_time = Sys.time()) {
   end <- as.POSIXct(trunc(end_time, "hours"))
@@ -224,7 +224,7 @@ get_hourly <- function(urlq, metric, days = 30, end_time = Sys.time()) {
 #' @examples
 #' \dontrun{
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' get_daily(url, "PM25", days = 30)
+#' get_daily(urlq = url, metric = "PM25", days = 30)
 #' }
 get_daily <- function(urlq, metric, days = 30, end_time = Sys.time()) {
   hourly <- get_hourly(urlq, metric, days, end_time = as.POSIXct(trunc(end_time, "days")))

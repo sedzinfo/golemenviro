@@ -338,11 +338,13 @@ plot_gauge <- function(data, variable = "Temperature") {
 #' @examples
 #' hourly <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:13)
 #' hourly$value <- 21 + 2 * sin((hourly$hour - 9) / 24 * 2 * pi)
-#' plot_daily_pattern(hourly, "Temperature", "C")
-#' plot_daily_pattern(hourly, "Temperature", "C", mid = 24)
+#' plot_daily_pattern(hourly = hourly, variable = "Temperature", unit = "C")
+#' plot_daily_pattern(hourly = hourly, variable = "Temperature", unit = "C", mid = 24)
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' plot_daily_pattern(get_hourly(url, "temperature", days = 30), "Temperature", "C", mid = 30)
-#' plot_daily_pattern(get_hourly(url, "temperature", days = 360), "Temperature", "C", mid = 30)
+#' plot_daily_pattern(hourly = get_hourly(urlq = url, metric = "temperature", days = 30),
+#'                    variable = "Temperature", unit = "C", mid = 30)
+#' plot_daily_pattern(hourly = get_hourly(urlq = url, metric = "temperature", days = 360),
+#'                    variable = "Temperature", unit = "C", mid = 30)
 plot_daily_pattern <- function(hourly, variable, unit = "", mode = "light", mid = NULL) {
   dates <- seq(min(hourly$date), max(hourly$date), by = "day")
   z <- matrix(NA_real_, nrow = 24, ncol = length(dates))
@@ -412,10 +414,12 @@ plot_daily_pattern <- function(hourly, variable, unit = "", mode = "light", mid 
 #' @examples
 #' hourly <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:13)
 #' hourly$value <- 21 + 2 * sin((hourly$hour - 9) / 24 * 2 * pi) + rnorm(nrow(hourly), sd = 0.5)
-#' plot_average_day(hourly, "Temperature", "C")
+#' plot_average_day(hourly = hourly, variable = "Temperature", unit = "C")
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' plot_average_day(get_hourly(url, "humidity", days = 30), "Humidity", "%")
-#' plot_average_day(get_hourly(url, "humidity", days = 360), "Humidity", "%")
+#' plot_average_day(hourly = get_hourly(urlq = url, metric = "humidity", days = 30),
+#'                  variable = "Humidity", unit = "%")
+#' plot_average_day(hourly = get_hourly(urlq = url, metric = "humidity", days = 360),
+#'                  variable = "Humidity", unit = "%")
 plot_average_day <- function(hourly, variable, unit = "", mode = "light") {
   by_hour <- split(hourly$value, factor(hourly$hour, levels = 0:23))
   quartiles <- t(vapply(by_hour, function(x) {
@@ -470,9 +474,10 @@ plot_average_day <- function(hourly, variable, unit = "", mode = "light") {
 #' @export
 #' @examples
 #' daily <- data.frame(date = as.Date("2026-10-01") + 0:29, value = 8 + 10 * abs(sin(1:30)), hours = 24)
-#' plot_daily_means(daily, "PM2.5", 15)
+#' plot_daily_means(daily = daily, variable = "PM2.5", guideline = 15)
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' plot_daily_means(get_daily(url, "PM25", days = 30), "PM2.5", 15)
+#' plot_daily_means(daily = get_daily(urlq = url, metric = "PM25", days = 30),
+#'                  variable = "PM2.5", guideline = 15)
 plot_daily_means <- function(daily, variable, guideline, mode = "light") {
   dark <- identical(mode, "dark")
   unit <- micrograms_m3
@@ -527,7 +532,7 @@ plot_daily_means <- function(daily, variable, guideline, mode = "light") {
 #' hours <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:6)
 #' temperature <- transform(hours, value = 22 + 4 * sin((hour - 9) / 24 * 2 * pi))
 #' humidity <- transform(hours, value = 45 - 8 * sin((hour - 9) / 24 * 2 * pi))
-#' comfort_summary(temperature, humidity)
+#' comfort_summary(temperature = temperature, humidity = humidity)
 comfort_summary <- function(temperature, humidity, temperature_range = c(20, 25), humidity_range = c(40, 60)) {
   both <- comfort_pairs(temperature, humidity)
   share <- function(x) if (nrow(both)) 100 * mean(x) else NA_real_
@@ -574,8 +579,8 @@ comfort_pairs <- function(temperature, humidity) {
 #' hours <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:6)
 #' temperature <- transform(hours, value = 22 + 4 * sin((hour - 9) / 24 * 2 * pi))
 #' humidity <- transform(hours, value = 45 - 8 * sin((hour - 9) / 24 * 2 * pi))
-#' plot_comfort(temperature, humidity)
-#' plot_comfort(temperature, humidity, mode = "dark")
+#' plot_comfort(temperature = temperature, humidity = humidity)
+#' plot_comfort(temperature = temperature, humidity = humidity, mode = "dark")
 plot_comfort <- function(temperature, humidity, mode = "light",
                          temperature_range = c(20, 25), humidity_range = c(40, 60)) {
   dark <- identical(mode, "dark")

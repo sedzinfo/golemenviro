@@ -28,8 +28,8 @@ app_sys <- function(...) {
 #' @noRd
 #' @examples
 #' \dontrun{
-#' get_golem_config("golem_name")
-#' get_golem_config("app_prod")
+#' get_golem_config(value = "golem_name")
+#' get_golem_config(value = "app_prod")
 #' }
 get_golem_config <- function(
   value,

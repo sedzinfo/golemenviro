@@ -43,7 +43,7 @@ The hours are those of the time zone of the R session, here the one of the app, 
 
 ```{r hourly}
 names(metric_mid)
-temperature <- get_hourly(url, "temperature", days = 30)
+temperature <- get_hourly(urlq = url, metric = "temperature", days = 30)
 head(temperature)
 ```
 
@@ -54,7 +54,7 @@ It has a row per hour: its `date`, its `hour` from 0 to 23 and the average `valu
 `plot_daily_pattern()` draws a column per day and a row per hour, midnight at the top, each colored by the average of that hour. What happens at the same time every day shows as a horizontal band. `variable` names the sensor in the title and the hover labels, and `unit` is the unit of the readings:
 
 ```{r heatmap, fig.height = 6}
-plot_daily_pattern(temperature, "Temperature", degrees_celsius)
+plot_daily_pattern(hourly = temperature, variable = "Temperature", unit = degrees_celsius)
 ```
 
 The colors run from light blue for low values to dark blue for high ones, the five steps of `blue_steps`. They stop at the 2nd and 98th percentiles, so that a few spikes do not wash out the rest. Hover over a cell for its exact value.
@@ -63,7 +63,7 @@ The colors run from light blue for low values to dark blue for high ones, the fi
 
 ```{r heatmap-mid, fig.height = 6}
 metric_mid
-plot_daily_pattern(temperature, "Temperature", degrees_celsius,
+plot_daily_pattern(hourly = temperature, variable = "Temperature", unit = degrees_celsius,
   mid = metric_mid[["temperature"]])
 ```
 
@@ -74,7 +74,7 @@ plot_daily_pattern(temperature, "Temperature", degrees_celsius,
 `plot_average_day()` sums up the same hourly averages in one day. For each hour it draws the median over all the days (the line) and the middle half of the days, between the 25th and 75th percentiles (the band). A narrow band means that hour is much the same every day:
 
 ```{r average-day}
-plot_average_day(temperature, "Temperature", degrees_celsius)
+plot_average_day(hourly = temperature, variable = "Temperature", unit = degrees_celsius)
 ```
 
 ## Comfort
@@ -82,14 +82,14 @@ plot_average_day(temperature, "Temperature", degrees_celsius)
 `plot_comfort()` takes the hourly averages of temperature and humidity and draws a point for every hour that has both, at its temperature and humidity. The points are colored by the hour of the day: blue at night, orange in the morning, yellow at midday and red in the evening. The green box is the comfort zone, 20 to 25 °C and 40 to 60% humidity, and the title says how many of the hours were inside it. The corners name what lies that way:
 
 ```{r comfort, fig.height = 6}
-humidity <- get_hourly(url, "humidity", days = 30)
-plot_comfort(temperature, humidity)
+humidity <- get_hourly(urlq = url, metric = "humidity", days = 30)
+plot_comfort(temperature = temperature, humidity = humidity)
 ```
 
 `comfort_summary()` gives the numbers: how many hours had both readings, and the percentages of them that were comfortable, too warm, too cool, too dry and too humid. An hour can be both too warm and too dry:
 
 ```{r comfort-summary}
-str(comfort_summary(temperature, humidity))
+str(comfort_summary(temperature = temperature, humidity = humidity))
 ```
 
 Both functions take other comfortable ranges with `temperature_range` and `humidity_range`.
@@ -101,7 +101,7 @@ Both functions take other comfortable ranges with `temperature_range` and `humid
 The background stays white and the text of the axes dark: the app darkens them with its stylesheet. On a page of your own, set them with `plotly::layout()`. On this light page the dark colors would not read well, so the code is not run here:
 
 ```{r dark, eval = FALSE}
-plot_comfort(temperature, humidity, mode = "dark") |>
+plot_comfort(temperature = temperature, humidity = humidity, mode = "dark") |>
   plotly::layout(
     paper_bgcolor = "#222222", plot_bgcolor = "#222222",
     font = list(color = "#dddddd")

@@ -12,7 +12,8 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemenviro:::mod_air_quality_ui("air_quality", "http://localhost:9090/api/v1/query_range"))
+#' url <- "http://localhost:9090/api/v1/query_range"
+#' shiny::fluidPage(golemenviro:::mod_air_quality_ui(id = "air_quality", prometheus_url = url))
 #' }
 mod_air_quality_ui <- function(id, prometheus_url) {
   ns <- NS(id)
@@ -53,7 +54,8 @@ mod_air_quality_ui <- function(id, prometheus_url) {
 #' @examples
 #' \dontrun{
 #' # inside app_server():
-#' mod_air_quality_server("air_quality", reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+#' mod_air_quality_server(id = "air_quality",
+#'                        dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
 #' }
 mod_air_quality_server <- function(id, dark_mode) {
   moduleServer(id, function(input, output, session) {

@@ -22,7 +22,8 @@ chart has a full screen button (see \code{inst/app/www/plot_zoom.js}).
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemenviro:::mod_daily_pattern_ui("daily_pattern", "http://localhost:9090/api/v1/query_range"))
+url <- "http://localhost:9090/api/v1/query_range"
+shiny::fluidPage(golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url))
 }
 }
 \keyword{internal}

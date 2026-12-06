@@ -23,7 +23,7 @@ about_text <- function() {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemenviro:::mod_about_ui("about"))
+#' shiny::fluidPage(golemenviro:::mod_about_ui(id = "about"))
 #' }
 mod_about_ui <- function(id) {
   div(class = "about", markdown(about_text()))

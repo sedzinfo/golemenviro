@@ -15,8 +15,9 @@
 #'
 #' @examples
 #' \dontrun{
+#' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
 #' shiny::fluidPage(
-#'   golemenviro:::mod_current_ui("current", "http://pip1.crabdance.com:1507/api/v1/query_range")
+#'   golemenviro:::mod_current_ui(id = "current", prometheus_url = url)
 #' )
 #' }
 mod_current_ui <- function(id, prometheus_url) {
@@ -67,7 +68,7 @@ mod_current_ui <- function(id, prometheus_url) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_current_server("current")
+#'   mod_current_server(id = "current")
 #' }
 #' }
 mod_current_server <- function(id) {

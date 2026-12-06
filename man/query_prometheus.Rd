@@ -31,10 +31,10 @@ Query one metric from Prometheus
 \examples{
 \dontrun{
 golemenviro:::query_prometheus(
-  "http://pip1.crabdance.com:1507/api/v1/query_range", "temperature",
-  format(Sys.time() - 3600, "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC"),
-  format(Sys.time(), "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC"),
-  "1m"
+  urlq = "http://pip1.crabdance.com:1507/api/v1/query_range", metric = "temperature",
+  start_time = format(Sys.time() - 3600, "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC"),
+  end_time = format(Sys.time(), "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC"),
+  step = "1m"
 )
 }
 }

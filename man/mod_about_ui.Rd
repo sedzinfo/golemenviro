@@ -18,7 +18,7 @@ their numbers, from \code{\link[=about_text]{about_text()}}.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemenviro:::mod_about_ui("about"))
+shiny::fluidPage(golemenviro:::mod_about_ui(id = "about"))
 }
 }
 \keyword{internal}

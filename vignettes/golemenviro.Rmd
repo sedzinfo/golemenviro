@@ -93,7 +93,7 @@ When a server cannot be reached, or sends no data, `get_data()` returns `NULL` w
 `plot_gauge()` draws the last reading of one sensor as a gauge, as the Current tab does. `variable` is the name of its column:
 
 ```{r gauge-temperature, fig.height = 4}
-plot_gauge(week, "Temperature")
+plot_gauge(data = week, variable = "Temperature")
 ```
 
 The big number is the last reading, and the small one under it its difference from the reference point, the thin line across the gauge. The green band is a comfortable or recommended range: 20 to 25 °C, 40 to 60% humidity, 1,010 to 1,015 hPa and 1,000 to 1,500 lux.
@@ -101,13 +101,13 @@ The big number is the last reading, and the small one under it its difference fr
 For PM2.5 and PM10 the green band reaches up to the guideline of the World Health Organization for the average of a day. PM1, which has none, gets that of PM2.5. A note under the gauges of the particles and the gases says what they measure:
 
 ```{r gauge-pm25, fig.height = 4}
-plot_gauge(week, "PM2.5")
+plot_gauge(data = week, variable = "PM2.5")
 ```
 
 The gas and proximity sensors have no fixed scale, so their gauge is scaled to all the readings you pass: from the lowest to the highest, widened by one standard deviation. The green band is the mean plus or minus one standard deviation, and the reference point is the mean. The app passes the last 7 days, as here:
 
 ```{r gauge-reducing, fig.height = 4}
-plot_gauge(week, "Reducing")
+plot_gauge(data = week, variable = "Reducing")
 ```
 
 ## Time series
@@ -115,7 +115,7 @@ plot_gauge(week, "Reducing")
 `plot_time_series()` draws the readings of one sensor, as the Time Series tab does, with their moving average and their mean. On the right it sums them up: the last reading, the mean (μ), the minimum and maximum, the standard deviation (σ), the range, and the first and last day. `scale` is the title of the y axis:
 
 ```{r time-series}
-plot_time_series(week, "Temperature", scale = degrees_celsius)
+plot_time_series(data = week, variable = "Temperature", scale = degrees_celsius)
 ```
 
 `degrees_celsius` and `micrograms_m3` hold the units with their special characters, as `symbol_mean` and `symbol_sd` hold μ and σ.
@@ -128,7 +128,7 @@ For another period, pass its start, and its end if not now, with `start_time` an
 a_year_ago <- Sys.time() - 365 * 24 * 60 * 60
 start_time <- format(a_year_ago, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
 year <- get_data(start_time = start_time, urlq = prometheus_url[1])
-plot_time_series(year, "PM2.5", scale = micrograms_m3)
+plot_time_series(data = year, variable = "PM2.5", scale = micrograms_m3)
 ```
 
 From about 6 weeks on, the readings are an hour or more apart, and each is the average of the readings since the previous one, so short spikes are averaged away. Over a year each one covers almost 9 hours, and the moving average about 11 days.
@@ -138,7 +138,7 @@ From about 6 weeks on, the readings are an hour or more apart, and each is the a
 The charts are plotly objects, so the functions of the plotly and htmlwidgets packages work on them. To save a chart as a web page that opens in any browser:
 
 ```{r save, eval = FALSE}
-chart <- plot_time_series(week, "Temperature", scale = degrees_celsius)
+chart <- plot_time_series(data = week, variable = "Temperature", scale = degrees_celsius)
 htmlwidgets::saveWidget(chart, "temperature.html")
 ```
 

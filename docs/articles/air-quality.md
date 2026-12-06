@@ -39,7 +39,7 @@ Today, still running, is left out, and so is a day with readings in
 fewer than 18 of its hours, as in the usual rules for daily averages of
 air quality:
 
-`pm25`` ``<-`` `[`get_daily`](https://sedzinfo.github.io/golemenviro/reference/get_daily.md)`(``url``, ``"PM25"``, days ``=`` ``30``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``pm25``)`` ``#> date value hours`` ``#> 25 2026-11-29 7.161806 24`` ``#> 26 2026-11-30 4.040278 24`` ``#> 27 2026-12-01 9.088889 24`` ``#> 28 2026-12-02 6.815152 24`` ``#> 29 2026-12-03 7.524066 24`` ``#> 30 2026-12-04 8.629167 24`
+`pm25`` ``<-`` `[`get_daily`](https://sedzinfo.github.io/golemenviro/reference/get_daily.md)`(``urlq ``=`` ``url``, metric ``=`` ``"PM25"``, days ``=`` ``30``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``pm25``)`` ``#> date value hours`` ``#> 25 2026-11-30 4.040278 24`` ``#> 26 2026-12-01 9.088889 24`` ``#> 27 2026-12-02 6.815152 24`` ``#> 28 2026-12-03 7.524066 24`` ``#> 29 2026-12-04 8.629167 24`` ``#> 30 2026-12-05 19.029167 24`
 
 It has a row per day: its `date`, the average `value`, and how many
 `hours` had readings. When the server cannot be reached,
@@ -54,12 +54,12 @@ day as a dashed line, so that the days above it stand out. `variable`
 names the sensor in the title and the hover labels, and `guideline` sets
 the line. The axis starts at 0 and always reaches above the guideline:
 
-`guideline`` ``<-`` ``who_guidelines``$``day``[``who_guidelines``$``metric`` ``==`` ``"PM25"``]`` `[`plot_daily_means`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)`(``pm25``, ``"PM2.5"``, ``guideline``)`
+`guideline`` ``<-`` ``who_guidelines``$``day``[``who_guidelines``$``metric`` ``==`` ``"PM25"``]`` `[`plot_daily_means`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)`(``daily ``=`` ``pm25``, variable ``=`` ``"PM2.5"``, guideline ``=`` ``guideline``)`
 
 The app counts the days above the guideline, and sets the average of the
 period against the guideline for a year:
 
-[`sum`](https://rdrr.io/r/base/sum.html)`(``pm25``$``value`` ``>`` ``guideline``)`` ``#> [1] 15`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``pm25``$``value``)``, ``1``)`` ``#> [1] 16.6`
+[`sum`](https://rdrr.io/r/base/sum.html)`(``pm25``$``value`` ``>`` ``guideline``)`` ``#> [1] 16`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``pm25``$``value``)``, ``1``)`` ``#> [1] 17.1`
 
 The guideline for a year is for the average of a whole year, so for a
 shorter period it is only a pointer.
@@ -68,7 +68,7 @@ shorter period it is only a pointer.
 
 For a longer period, raise `days`:
 
-`pm10`` ``<-`` `[`get_daily`](https://sedzinfo.github.io/golemenviro/reference/get_daily.md)`(``url``, ``"PM10"``, days ``=`` ``365``)`` ``guideline_pm10`` ``<-`` ``who_guidelines``$``day``[``who_guidelines``$``metric`` ``==`` ``"PM10"``]`` `[`plot_daily_means`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)`(``pm10``, ``"PM10"``, ``guideline_pm10``)`
+`pm10`` ``<-`` `[`get_daily`](https://sedzinfo.github.io/golemenviro/reference/get_daily.md)`(``urlq ``=`` ``url``, metric ``=`` ``"PM10"``, days ``=`` ``365``)`` ``guideline_pm10`` ``<-`` ``who_guidelines``$``day``[``who_guidelines``$``metric`` ``==`` ``"PM10"``]`` `[`plot_daily_means`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)`(``daily ``=`` ``pm10``, variable ``=`` ``"PM10"``, guideline ``=`` ``guideline_pm10``)`
 
 The guideline allows 3 to 4 days above it in a year. To count them over
 this year:
@@ -84,10 +84,10 @@ takes `mode = "dark"`, which makes the bars and the dashed line lighter
 for a dark page. It leaves the background white, so the code is not run
 here:
 
-[`plot_daily_means`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)`(``pm25``, ``"PM2.5"``, ``guideline``, mode ``=`` ``"dark"``)`
+[`plot_daily_means`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)`(``daily ``=`` ``pm25``, variable ``=`` ``"PM2.5"``, guideline ``=`` ``guideline``, mode ``=`` ``"dark"``)`
 
 The charts are plotly objects, so
 [`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)
 saves any of them as a web page:
 
-`chart`` ``<-`` `[`plot_daily_means`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)`(``pm25``, ``"PM2.5"``, ``guideline``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"pm25.html"``)`
+`chart`` ``<-`` `[`plot_daily_means`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)`(``daily ``=`` ``pm25``, variable ``=`` ``"PM2.5"``, guideline ``=`` ``guideline``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"pm25.html"``)`

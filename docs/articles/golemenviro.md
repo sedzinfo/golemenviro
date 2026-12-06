@@ -53,7 +53,7 @@ it at the start of the session:
 downloads the readings of all the sensors of one server, by default over
 the last 7 days:
 
-`week`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``urlq ``=`` ``prometheus_url``[``1``]``)`` `[`names`](https://rdrr.io/r/base/names.html)`(``week``)`` ``#> [1] "Date" "Timestamp" "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``week``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"Temperature"``, ``"Humidity"``, ``"Pressure"``, ``"PM2.5"``)``]``, ``3``)`` ``#> Date Temperature Humidity Pressure PM2.5`` ``#> 998 2026-12-05 22:49:34 23.34055 31.37302 1017.364 52`` ``#> 999 2026-12-05 22:59:39 23.29178 31.02436 1017.400 54`` ``#> 1000 2026-12-05 23:09:44 23.40862 30.89470 1017.372 42`
+`week`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``urlq ``=`` ``prometheus_url``[``1``]``)`` `[`names`](https://rdrr.io/r/base/names.html)`(``week``)`` ``#> [1] "Date" "Timestamp" "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``week``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"Temperature"``, ``"Humidity"``, ``"Pressure"``, ``"PM2.5"``)``]``, ``3``)`` ``#> Date Temperature Humidity Pressure PM2.5`` ``#> 998 2026-12-06 22:50:02 23.45042 35.28651 1022.389 13`` ``#> 999 2026-12-06 23:00:07 23.48968 35.17534 1022.376 12`` ``#> 1000 2026-12-06 23:10:12 23.50108 35.17525 1022.346 14`
 
 It returns about 1,000 rows: over 7 days, a reading every 10 minutes.
 `Date` is the time of the reading and `Timestamp` the same time in
@@ -75,7 +75,7 @@ returns `NULL` with a message.
 draws the last reading of one sensor as a gauge, as the Current tab
 does. `variable` is the name of its column:
 
-[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``week``, ``"Temperature"``)`
+[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``data ``=`` ``week``, variable ``=`` ``"Temperature"``)`
 
 The big number is the last reading, and the small one under it its
 difference from the reference point, the thin line across the gauge. The
@@ -87,7 +87,7 @@ World Health Organization for the average of a day. PM1, which has none,
 gets that of PM2.5. A note under the gauges of the particles and the
 gases says what they measure:
 
-[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``week``, ``"PM2.5"``)`
+[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``data ``=`` ``week``, variable ``=`` ``"PM2.5"``)`
 
 The gas and proximity sensors have no fixed scale, so their gauge is
 scaled to all the readings you pass: from the lowest to the highest,
@@ -95,7 +95,7 @@ widened by one standard deviation. The green band is the mean plus or
 minus one standard deviation, and the reference point is the mean. The
 app passes the last 7 days, as here:
 
-[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``week``, ``"Reducing"``)`
+[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``data ``=`` ``week``, variable ``=`` ``"Reducing"``)`
 
 ## Time series
 
@@ -106,7 +106,7 @@ last reading, the mean (μ), the minimum and maximum, the standard
 deviation (σ), the range, and the first and last day. `scale` is the
 title of the y axis:
 
-[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``week``, ``"Temperature"``, scale ``=`` ``degrees_celsius``)`
+[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``data ``=`` ``week``, variable ``=`` ``"Temperature"``, scale ``=`` ``degrees_celsius``)`
 
 `degrees_celsius` and `micrograms_m3` hold the units with their special
 characters, as `symbol_mean` and `symbol_sd` hold μ and σ.
@@ -122,7 +122,7 @@ For another period, pass its start, and its end if not now, with
 returns about 1,000 readings, so a chart of a year is as light as one of
 a week:
 
-`a_year_ago`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`` ``-`` ``365`` ``*`` ``24`` ``*`` ``60`` ``*`` ``60`` ``start_time`` ``<-`` `[`format`](https://rdrr.io/r/base/format.html)`(``a_year_ago``, ``"%Y-%m-%dT%H:%M:%SZ"``, tz ``=`` ``"UTC"``)`` ``year`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``start_time ``=`` ``start_time``, urlq ``=`` ``prometheus_url``[``1``]``)`` `[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``year``, ``"PM2.5"``, scale ``=`` ``micrograms_m3``)`
+`a_year_ago`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`` ``-`` ``365`` ``*`` ``24`` ``*`` ``60`` ``*`` ``60`` ``start_time`` ``<-`` `[`format`](https://rdrr.io/r/base/format.html)`(``a_year_ago``, ``"%Y-%m-%dT%H:%M:%SZ"``, tz ``=`` ``"UTC"``)`` ``year`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``start_time ``=`` ``start_time``, urlq ``=`` ``prometheus_url``[``1``]``)`` `[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``data ``=`` ``year``, variable ``=`` ``"PM2.5"``, scale ``=`` ``micrograms_m3``)`
 
 From about 6 weeks on, the readings are an hour or more apart, and each
 is the average of the readings since the previous one, so short spikes
@@ -135,7 +135,7 @@ The charts are plotly objects, so the functions of the plotly and
 htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
-`chart`` ``<-`` `[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``week``, ``"Temperature"``, scale ``=`` ``degrees_celsius``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"temperature.html"``)`
+`chart`` ``<-`` `[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``data ``=`` ``week``, variable ``=`` ``"Temperature"``, scale ``=`` ``degrees_celsius``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"temperature.html"``)`
 
 To change the layout, for example the title:
 

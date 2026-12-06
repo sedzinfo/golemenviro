@@ -29,6 +29,7 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemenviro:::mod_air_quality_ui("air_quality", "http://localhost:9090/api/v1/query_range"))
+url <- "http://localhost:9090/api/v1/query_range"
+shiny::fluidPage(golemenviro:::mod_air_quality_ui(id = "air_quality", prometheus_url = url))
 } # }
 ```

@@ -31,6 +31,7 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemenviro:::mod_comfort_ui("comfort", "http://localhost:9090/api/v1/query_range"))
+url <- "http://localhost:9090/api/v1/query_range"
+shiny::fluidPage(golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url))
 } # }
 ```

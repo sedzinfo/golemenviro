@@ -93,21 +93,21 @@ When a server cannot be reached, its gauges and charts say so instead of showing
 ## Screenshots
 
 ### Current
-![A gauge with the latest reading of each sensor](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/current.png)
+![A gauge with the latest reading of each sensor](man/figures/current.png)
 
 ### Time Series
-![Temperature over the last week, with its moving average, its mean and a summary of the readings](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/time_series.png)
+![Temperature over the last week, with its moving average, its mean and a summary of the readings](man/figures/time_series.png)
 
 ### Daily Pattern (dark mode)
-![A heatmap of the hourly temperature, a column per day and a row per hour, and a typical day below it](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/daily_pattern.png)
+![A heatmap of the hourly temperature, a column per day and a row per hour, and a typical day below it](man/figures/daily_pattern.png)
 
 ### Air Quality (dark mode)
-![The daily averages of PM2.5 and PM10 over the last month against the WHO guidelines, and how many days were above them](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/air_quality.png)
+![The daily averages of PM2.5 and PM10 over the last month against the WHO guidelines, and how many days were above them](man/figures/air_quality.png)
 
 ## Set up your own Pimoroni Enviro
 
-![The Pimoroni Enviro+ board from the front, with its sensors and small screen](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/pimoroni_front.png)
-![The Pimoroni Enviro+ board from the back, with the header that plugs into the Raspberry Pi](https://github.com/sedzinfo/golemenviro/raw/main/screenshots/pimoroni_back.png)
+![The Pimoroni Enviro+ board from the front, with its sensors and small screen](man/figures/pimoroni_front.png)
+![The Pimoroni Enviro+ board from the back, with the header that plugs into the Raspberry Pi](man/figures/pimoroni_back.png)
 
 [Getting Started with Enviro Plus](https://learn.pimoroni.com/article/getting-started-with-enviro-plus)  
 [Enviro Plus Python GitHub Repository](https://github.com/pimoroni/enviroplus-python)  

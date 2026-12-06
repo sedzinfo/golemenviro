@@ -59,7 +59,7 @@ app_meta <- list(
   url = "https://sedzinfo-golemenviro.share.connect.posit.cloud/",
   title = "Prometheus Enviro Data Visualization",
   description = "Real-time gauges and time series charts of the readings of Pimoroni Enviro and Enviro+ sensors exported to Prometheus.",
-  image = "https://raw.githubusercontent.com/sedzinfo/golemenviro/main/screenshots/current.png"
+  image = "https://raw.githubusercontent.com/sedzinfo/golemenviro/main/man/figures/current.png"
 )
 ##########################################################################################
 #

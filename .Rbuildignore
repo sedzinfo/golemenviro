@@ -9,7 +9,7 @@
 ^pkgdown$
 ^\.github$
 ^LICENSE$
-^screenshots$
+^man/figures$
 ^\.Rd2pdf.*$
 ^app\.R$
 ^\.rscignore$

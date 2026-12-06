@@ -31,6 +31,7 @@ None. Called for its side effect of registering the module server.
 ``` r
 if (FALSE) { # \dontrun{
 # inside app_server():
-mod_comfort_server("comfort", reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+mod_comfort_server(id = "comfort",
+                   dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
 } # }
 ```

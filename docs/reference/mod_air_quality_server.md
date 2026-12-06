@@ -34,6 +34,7 @@ None. Called for its side effect of registering the module server.
 ``` r
 if (FALSE) { # \dontrun{
 # inside app_server():
-mod_air_quality_server("air_quality", reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+mod_air_quality_server(id = "air_quality",
+                       dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
 } # }
 ```

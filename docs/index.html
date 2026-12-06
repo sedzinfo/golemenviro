@@ -155,35 +155,35 @@
 <h3 id="current">Current<a class="anchor" aria-label="anchor" href="#current"></a>
 </h3>
 <div class="float">
-<img src="https://github.com/sedzinfo/golemenviro/raw/main/screenshots/current.png" alt="A gauge with the latest reading of each sensor"><div class="figcaption">A gauge with the latest reading of each sensor</div>
+<img src="reference/figures/current.png" alt="A gauge with the latest reading of each sensor"><div class="figcaption">A gauge with the latest reading of each sensor</div>
 </div>
 </div>
 <div class="section level3">
 <h3 id="time-series">Time Series<a class="anchor" aria-label="anchor" href="#time-series"></a>
 </h3>
 <div class="float">
-<img src="https://github.com/sedzinfo/golemenviro/raw/main/screenshots/time_series.png" alt="Temperature over the last week, with its moving average, its mean and a summary of the readings"><div class="figcaption">Temperature over the last week, with its moving average, its mean and a summary of the readings</div>
+<img src="reference/figures/time_series.png" alt="Temperature over the last week, with its moving average, its mean and a summary of the readings"><div class="figcaption">Temperature over the last week, with its moving average, its mean and a summary of the readings</div>
 </div>
 </div>
 <div class="section level3">
 <h3 id="daily-pattern-dark-mode">Daily Pattern (dark mode)<a class="anchor" aria-label="anchor" href="#daily-pattern-dark-mode"></a>
 </h3>
 <div class="float">
-<img src="https://github.com/sedzinfo/golemenviro/raw/main/screenshots/daily_pattern.png" alt="A heatmap of the hourly temperature, a column per day and a row per hour, and a typical day below it"><div class="figcaption">A heatmap of the hourly temperature, a column per day and a row per hour, and a typical day below it</div>
+<img src="reference/figures/daily_pattern.png" alt="A heatmap of the hourly temperature, a column per day and a row per hour, and a typical day below it"><div class="figcaption">A heatmap of the hourly temperature, a column per day and a row per hour, and a typical day below it</div>
 </div>
 </div>
 <div class="section level3">
 <h3 id="air-quality-dark-mode">Air Quality (dark mode)<a class="anchor" aria-label="anchor" href="#air-quality-dark-mode"></a>
 </h3>
 <div class="float">
-<img src="https://github.com/sedzinfo/golemenviro/raw/main/screenshots/air_quality.png" alt="The daily averages of PM2.5 and PM10 over the last month against the WHO guidelines, and how many days were above them"><div class="figcaption">The daily averages of PM2.5 and PM10 over the last month against the WHO guidelines, and how many days were above them</div>
+<img src="reference/figures/air_quality.png" alt="The daily averages of PM2.5 and PM10 over the last month against the WHO guidelines, and how many days were above them"><div class="figcaption">The daily averages of PM2.5 and PM10 over the last month against the WHO guidelines, and how many days were above them</div>
 </div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="set-up-your-own-pimoroni-enviro">Set up your own Pimoroni Enviro<a class="anchor" aria-label="anchor" href="#set-up-your-own-pimoroni-enviro"></a>
 </h2>
-<p><img src="https://github.com/sedzinfo/golemenviro/raw/main/screenshots/pimoroni_front.png" alt="The Pimoroni Enviro+ board from the front, with its sensors and small screen"><img src="https://github.com/sedzinfo/golemenviro/raw/main/screenshots/pimoroni_back.png" alt="The Pimoroni Enviro+ board from the back, with the header that plugs into the Raspberry Pi"></p>
+<p><img src="reference/figures/pimoroni_front.png" alt="The Pimoroni Enviro+ board from the front, with its sensors and small screen"><img src="reference/figures/pimoroni_back.png" alt="The Pimoroni Enviro+ board from the back, with the header that plugs into the Raspberry Pi"></p>
 <p><a href="https://learn.pimoroni.com/article/getting-started-with-enviro-plus" class="external-link">Getting Started with Enviro Plus</a><br><a href="https://github.com/pimoroni/enviroplus-python" class="external-link">Enviro Plus Python GitHub Repository</a></p>
 <p>In order to create your own server you need to: 1. Install the Pimoroni drivers on the Pi<br>
 2. Install <a href="https://github.com/tijmenvandenbrink/enviroplus_exporter" class="external-link">enviroplus_exporter</a> on the Pi; it exports the readings under the metric names the app reads (temperature, humidity, pressure, lux, proximity, NH3, reducing, oxidising, PM1, PM25, PM10). On an Enviro (not Enviro+), start it with <code>--enviro=true</code>, as it has no gas or particulate sensors<br>

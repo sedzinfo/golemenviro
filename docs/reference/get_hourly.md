@@ -41,6 +41,6 @@ cannot be reached.
 ``` r
 if (FALSE) { # \dontrun{
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-get_hourly(url, "temperature", days = 7)
+get_hourly(urlq = url, metric = "temperature", days = 7)
 } # }
 ```

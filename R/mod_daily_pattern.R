@@ -49,8 +49,10 @@ mod_daily_pattern_ui <- function(id, prometheus_url) {
 #' @examples
 #' \dontrun{
 #' # inside app_server():
-#' mod_daily_pattern_server(id = "daily_pattern",
-#'                          dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+#' mod_daily_pattern_server(
+#'   id = "daily_pattern",
+#'   dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light")
+#' )
 #' }
 mod_daily_pattern_server <- function(id, dark_mode) {
   moduleServer(id, function(input, output, session) {

@@ -97,7 +97,9 @@ get_data <- function(start_time = format(Sys.time() - 60 * 60 * 24 * 7, "%Y-%m-%
                      urlq) {
   # 1000 points in time, in whole seconds: with the time of day, as a window can be shorter than a day
   window <- difftime(as.POSIXct(end_time, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-                     as.POSIXct(start_time, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), units = "secs")
+    as.POSIXct(start_time, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
+    units = "secs"
+  )
   step_seconds <- max(1, round(as.numeric(window) / 999))
   time_step <- paste0(step_seconds, "s")
   xtsdf <- list()

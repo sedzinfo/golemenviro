@@ -33,4 +33,4 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 Author: Dimitrios Zacharatos [aut, cre]
 Maintainer: Dimitrios Zacharatos <dzacharatos@yahoo.com>
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

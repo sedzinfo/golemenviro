@@ -26,8 +26,10 @@ reached, or the device has no particle sensor, the tab says so.
 \examples{
 \dontrun{
 # inside app_server():
-mod_air_quality_server(id = "air_quality",
-                       dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+mod_air_quality_server(
+  id = "air_quality",
+  dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light")
+)
 }
 }
 \keyword{internal}

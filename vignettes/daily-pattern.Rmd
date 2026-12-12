@@ -63,8 +63,10 @@ The colors run from light blue for low values to dark blue for high ones, the fi
 
 ```{r heatmap-mid, fig.height = 6}
 metric_mid
-plot_daily_pattern(hourly = temperature, variable = "Temperature", unit = degrees_celsius,
-  mid = metric_mid[["temperature"]])
+plot_daily_pattern(
+  hourly = temperature, variable = "Temperature", unit = degrees_celsius,
+  mid = metric_mid[["temperature"]]
+)
 ```
 
 `red_steps` has five reds with the same lightness as the blues, for color scales of your own where higher means hotter or worse.

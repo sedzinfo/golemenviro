@@ -98,7 +98,9 @@ mod_current_server <- function(id) {
       taken <- max(last_reading()$Date)
       minutes <- as.numeric(difftime(Sys.time(), taken, units = "mins"))
       text <- paste("Last reading:", format(taken, "%Y-%m-%d %H:%M %Z"))
-      if (minutes <= 30) return(span(text))
+      if (minutes <= 30) {
+        return(span(text))
+      }
       age <- if (minutes < 120) {
         paste(round(minutes), "minutes")
       } else if (minutes < 48 * 60) {

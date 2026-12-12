@@ -39,7 +39,8 @@ This article shows the gauges of the Current tab and the chart of the Time Serie
 
 ```{r install, eval = FALSE}
 install.packages("golemenviro",
-  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org"))
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
 
 ```{r library}

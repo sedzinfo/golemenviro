@@ -17,8 +17,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%", fig.w
 online <- tryCatch(
   local({
     url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-    daily <- list(golemenviro::get_daily(urlq = url, metric = "PM25", days = 30),
-                  golemenviro::get_daily(urlq = url, metric = "PM10", days = 365))
+    daily <- list(
+      golemenviro::get_daily(urlq = url, metric = "PM25", days = 30),
+      golemenviro::get_daily(urlq = url, metric = "PM10", days = 365)
+    )
     all(vapply(daily, function(x) NROW(x) > 1 && isTRUE(stats::sd(x$value) > 0), logical(1)))
   }),
   error = function(e) FALSE

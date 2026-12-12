@@ -341,10 +341,14 @@ plot_gauge <- function(data, variable = "Temperature") {
 #' plot_daily_pattern(hourly = hourly, variable = "Temperature", unit = "C")
 #' plot_daily_pattern(hourly = hourly, variable = "Temperature", unit = "C", mid = 24)
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' plot_daily_pattern(hourly = get_hourly(urlq = url, metric = "temperature", days = 30),
-#'                    variable = "Temperature", unit = "C", mid = 30)
-#' plot_daily_pattern(hourly = get_hourly(urlq = url, metric = "temperature", days = 360),
-#'                    variable = "Temperature", unit = "C", mid = 30)
+#' plot_daily_pattern(
+#'   hourly = get_hourly(urlq = url, metric = "temperature", days = 30),
+#'   variable = "Temperature", unit = "C", mid = 30
+#' )
+#' plot_daily_pattern(
+#'   hourly = get_hourly(urlq = url, metric = "temperature", days = 360),
+#'   variable = "Temperature", unit = "C", mid = 30
+#' )
 plot_daily_pattern <- function(hourly, variable, unit = "", mode = "light", mid = NULL) {
   dates <- seq(min(hourly$date), max(hourly$date), by = "day")
   z <- matrix(NA_real_, nrow = 24, ncol = length(dates))
@@ -370,7 +374,7 @@ plot_daily_pattern <- function(hourly, variable, unit = "", mode = "light", mid 
     limits <- c(mid - half, mid + half)
     steps <- c("#2166AC", "#67A9CF", "#F7F7F7", "#EF8A62", "#B2182B") # ColorBrewer RdBu
   }
-  
+
   plotly::plot_ly(
     x = dates,
     y = 0:23,
@@ -416,10 +420,14 @@ plot_daily_pattern <- function(hourly, variable, unit = "", mode = "light", mid 
 #' hourly$value <- 21 + 2 * sin((hourly$hour - 9) / 24 * 2 * pi) + rnorm(nrow(hourly), sd = 0.5)
 #' plot_average_day(hourly = hourly, variable = "Temperature", unit = "C")
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' plot_average_day(hourly = get_hourly(urlq = url, metric = "humidity", days = 30),
-#'                  variable = "Humidity", unit = "%")
-#' plot_average_day(hourly = get_hourly(urlq = url, metric = "humidity", days = 360),
-#'                  variable = "Humidity", unit = "%")
+#' plot_average_day(
+#'   hourly = get_hourly(urlq = url, metric = "humidity", days = 30),
+#'   variable = "Humidity", unit = "%"
+#' )
+#' plot_average_day(
+#'   hourly = get_hourly(urlq = url, metric = "humidity", days = 360),
+#'   variable = "Humidity", unit = "%"
+#' )
 plot_average_day <- function(hourly, variable, unit = "", mode = "light") {
   by_hour <- split(hourly$value, factor(hourly$hour, levels = 0:23))
   quartiles <- t(vapply(by_hour, function(x) {
@@ -476,8 +484,10 @@ plot_average_day <- function(hourly, variable, unit = "", mode = "light") {
 #' daily <- data.frame(date = as.Date("2026-10-01") + 0:29, value = 8 + 10 * abs(sin(1:30)), hours = 24)
 #' plot_daily_means(daily = daily, variable = "PM2.5", guideline = 15)
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' plot_daily_means(daily = get_daily(urlq = url, metric = "PM25", days = 30),
-#'                  variable = "PM2.5", guideline = 15)
+#' plot_daily_means(
+#'   daily = get_daily(urlq = url, metric = "PM25", days = 30),
+#'   variable = "PM2.5", guideline = 15
+#' )
 plot_daily_means <- function(daily, variable, guideline, mode = "light") {
   dark <- identical(mode, "dark")
   unit <- micrograms_m3

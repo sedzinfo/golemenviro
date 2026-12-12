@@ -48,8 +48,10 @@ mod_comfort_ui <- function(id, prometheus_url) {
 #' @examples
 #' \dontrun{
 #' # inside app_server():
-#' mod_comfort_server(id = "comfort",
-#'                    dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+#' mod_comfort_server(
+#'   id = "comfort",
+#'   dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light")
+#' )
 #' }
 mod_comfort_server <- function(id, dark_mode) {
   moduleServer(id, function(input, output, session) {

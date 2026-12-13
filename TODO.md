@@ -5,7 +5,6 @@
 - No `NEWS.md`. The version is still 0.0.0.9000.
 - 14 of the 30 help pages have their examples in `\dontrun{}`.
 - `R/fct_plots.R` line 237: "Mould spores", in the note under the PM10 gauge, is British spelling; US spelling is "Mold".
-- Deploy the app: in dark mode the notes under the gauges are now yellow (`inst/app/www/dark_mode.css`, 2026-12-13), but the live app shows them dark blue until it is deployed again.
 
 ## Articles
 

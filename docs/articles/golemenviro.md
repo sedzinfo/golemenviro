@@ -17,7 +17,7 @@ Health Organization.
 
 ## Install and load the package
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemenviro"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)``)`
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemenviro"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
 
 [`library`](https://rdrr.io/r/base/library.html)`(`[`golemenviro`](https://sedzinfo.github.io/golemenviro/)`)`
 
@@ -53,7 +53,7 @@ it at the start of the session:
 downloads the readings of all the sensors of one server, by default over
 the last 7 days:
 
-`week`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``urlq ``=`` ``prometheus_url``[``1``]``)`` `[`names`](https://rdrr.io/r/base/names.html)`(``week``)`` ``#> [1] "Date" "Timestamp" "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``week``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"Temperature"``, ``"Humidity"``, ``"Pressure"``, ``"PM2.5"``)``]``, ``3``)`` ``#> Date Temperature Humidity Pressure PM2.5`` ``#> 998 2026-12-06 22:50:02 23.45042 35.28651 1022.389 13`` ``#> 999 2026-12-06 23:00:07 23.48968 35.17534 1022.376 12`` ``#> 1000 2026-12-06 23:10:12 23.50108 35.17525 1022.346 14`
+`week`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``urlq ``=`` ``prometheus_url``[``1``]``)`` `[`names`](https://rdrr.io/r/base/names.html)`(``week``)`` ``#> [1] "Date" "Timestamp" "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``week``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"Temperature"``, ``"Humidity"``, ``"Pressure"``, ``"PM2.5"``)``]``, ``3``)`` ``#> Date Temperature Humidity Pressure PM2.5`` ``#> 998 2026-12-12 22:37:45 24.95671 33.97275 1003.332 6`` ``#> 999 2026-12-12 22:47:50 25.08970 34.21611 1003.436 5`` ``#> 1000 2026-12-12 22:57:55 25.04252 34.62834 1003.654 5`
 
 It returns about 1,000 rows: over 7 days, a reading every 10 minutes.
 `Date` is the time of the reading and `Timestamp` the same time in

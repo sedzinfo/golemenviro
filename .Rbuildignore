@@ -17,3 +17,5 @@
 ^rsconnect$
 ^manifest\.json$
 ^CITATION\.cff$
+
+^TODO\.md$

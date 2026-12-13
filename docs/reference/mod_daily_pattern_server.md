@@ -32,7 +32,9 @@ None. Called for its side effect of registering the module server.
 ``` r
 if (FALSE) { # \dontrun{
 # inside app_server():
-mod_daily_pattern_server(id = "daily_pattern",
-                         dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light"))
+mod_daily_pattern_server(
+  id = "daily_pattern",
+  dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light")
+)
 } # }
 ```

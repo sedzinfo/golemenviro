@@ -33,7 +33,7 @@ takes the name of the sensor in Prometheus, such as `"temperature"` or
 [`get_data()`](https://sedzinfo.github.io/golemenviro/reference/get_data.md).
 The names of `metric_mid` list them all:
 
-[`names`](https://rdrr.io/r/base/names.html)`(``metric_mid``)`` ``#> [1] "temperature" "humidity" "pressure" "lux" "proximity" "NH3" "reducing" "oxidising" "PM1" "PM25" "PM10"`` ``temperature`` ``<-`` `[`get_hourly`](https://sedzinfo.github.io/golemenviro/reference/get_hourly.md)`(``urlq ``=`` ``url``, metric ``=`` ``"temperature"``, days ``=`` ``30``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``temperature``)`` ``#> date hour value`` ``#> 1 2026-11-06 22 24.98875`` ``#> 2 2026-11-06 23 24.75129`` ``#> 3 2026-11-07 0 24.57301`` ``#> 4 2026-11-07 1 24.51958`` ``#> 5 2026-11-07 2 24.49115`` ``#> 6 2026-11-07 3 24.37441`
+[`names`](https://rdrr.io/r/base/names.html)`(``metric_mid``)`` ``#> [1] "temperature" "humidity" "pressure" "lux" "proximity" "NH3" "reducing" "oxidising" "PM1" "PM25" "PM10"`` ``temperature`` ``<-`` `[`get_hourly`](https://sedzinfo.github.io/golemenviro/reference/get_hourly.md)`(``urlq ``=`` ``url``, metric ``=`` ``"temperature"``, days ``=`` ``30``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``temperature``)`` ``#> date hour value`` ``#> 1 2026-11-12 22 26.99852`` ``#> 2 2026-11-12 23 27.44776`` ``#> 3 2026-11-13 0 27.56097`` ``#> 4 2026-11-13 1 27.55458`` ``#> 5 2026-11-13 2 27.59604`` ``#> 6 2026-11-13 3 27.46941`
 
 It has a row per hour: its `date`, its `hour` from 0 to 23 and the
 average `value`. When the server cannot be reached,
@@ -64,7 +64,7 @@ the standard air pressure at sea level, and for PM2.5 and PM10 the
 guidelines of the World Health Organization for a day. It is `NA` for
 the sensors with no such value, which keep the blue scale:
 
-`metric_mid`` ``#> temperature humidity pressure lux proximity NH3 reducing oxidising PM1 PM25 PM10 `` ``#> 24.00 50.00 1013.25 NA NA NA NA NA NA 15.00 45.00`` `[`plot_daily_pattern`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_pattern.md)`(``hourly ``=`` ``temperature``, variable ``=`` ``"Temperature"``, unit ``=`` ``degrees_celsius``,`` `` mid ``=`` ``metric_mid``[[``"temperature"``]``]``)`
+`metric_mid`` ``#> temperature humidity pressure lux proximity NH3 reducing oxidising PM1 PM25 PM10 `` ``#> 24.00 50.00 1013.25 NA NA NA NA NA NA 15.00 45.00`` `[`plot_daily_pattern`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_pattern.md)`(`` `` hourly ``=`` ``temperature``, variable ``=`` ``"Temperature"``, unit ``=`` ``degrees_celsius``,`` `` mid ``=`` ``metric_mid``[[``"temperature"``]``]`` ``)`
 
 `red_steps` has five reds with the same lightness as the blues, for
 color scales of your own where higher means hotter or worse.
@@ -96,7 +96,7 @@ gives the numbers: how many hours had both readings, and the percentages
 of them that were comfortable, too warm, too cool, too dry and too
 humid. An hour can be both too warm and too dry:
 
-[`str`](https://rdrr.io/r/utils/str.html)`(`[`comfort_summary`](https://sedzinfo.github.io/golemenviro/reference/comfort_summary.md)`(``temperature ``=`` ``temperature``, humidity ``=`` ``humidity``)``)`` ``#> List of 6`` ``#> $ hours : int 721`` ``#> $ comfortable: num 1.25`` ``#> $ too_warm : num 67.7`` ``#> $ too_cool : num 0`` ``#> $ too_dry : num 49`` ``#> $ too_humid : num 0`
+[`str`](https://rdrr.io/r/utils/str.html)`(`[`comfort_summary`](https://sedzinfo.github.io/golemenviro/reference/comfort_summary.md)`(``temperature ``=`` ``temperature``, humidity ``=`` ``humidity``)``)`` ``#> List of 6`` ``#> $ hours : int 721`` ``#> $ comfortable: num 7.77`` ``#> $ too_warm : num 55.6`` ``#> $ too_cool : num 0`` ``#> $ too_dry : num 51.5`` ``#> $ too_humid : num 0`
 
 Both functions take other comfortable ranges with `temperature_range`
 and `humidity_range`.

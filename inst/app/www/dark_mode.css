@@ -1,21 +1,21 @@
 /* Dark mode of golemenviro, switched on by dark_mode.js (https://sedzinfo.github.io/shiny/) with the dark-mode
    class of <html>. The page, the navbar, the dropdowns and the charts are in the stylesheet shared by the
-   apps (apps.css, same place); this has what is golemenviro's own. plotly writes its colors inline, which
-   only !important overrides. */
+   apps (apps.css, same place); this has what is golemenviro's own, in the colors that apps.css names
+   (--sedz-...-dark). plotly writes its colors inline, which only !important overrides. */
 
 /* the panels of the gauges and charts, and a chart in full screen; their color is also the one of
    plotly's toolbar over them (--chart-bg-rgb, see apps.css) */
 html.dark-mode .sensor-box {
-  background-color: #262626;
-  --chart-bg-rgb: 38, 38, 38;
+  background-color: var(--sedz-bg-alt-dark);
+  --chart-bg-rgb: var(--sedz-bg-alt-dark-rgb);
 }
 html.dark-mode .full-screen {
-  background-color: #1e1e1e;
-  --chart-bg-rgb: 30, 30, 30;
+  background-color: var(--sedz-bg-dark);
+  --chart-bg-rgb: var(--sedz-bg-dark-rgb);
 }
 /* the full screen button, and the time of the last reading when it is old */
 html.dark-mode .plot-zoom {
-  color: #ccc;
+  color: var(--sedz-text-muted-dark);
 }
 html.dark-mode .reading-old {
   color: #ff6b6b;
@@ -24,11 +24,16 @@ html.dark-mode .reading-old {
 /* the gauges: the white face (the first arc; the others are the green ideal ranges), the
    dark blue ticks and the dark blue line of the ideal point */
 html.dark-mode .js-plotly-plot .bg-arc:first-of-type path {
-  fill: #2b2b2b !important;
+  fill: var(--sedz-panel-dark) !important;
 }
 html.dark-mode .js-plotly-plot .angularaxis path {
   stroke: #888 !important;
 }
 html.dark-mode .js-plotly-plot .threshold-arc path {
-  stroke: #ddd !important;
+  stroke: var(--sedz-text-dark) !important;
+}
+/* the note under each gauge, dark blue (plot_gauge()): apps.css makes the rest of the gauge's text
+   light, but leaves notes in a color of their own; yellow, as the links */
+html.dark-mode .js-plotly-plot text.annotation-text[style*="fill: rgb(0, 0, 139)"] {
+  fill: var(--sedz-accent-dark) !important;
 }

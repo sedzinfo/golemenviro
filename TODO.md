@@ -5,7 +5,7 @@
 - No `NEWS.md`. The version is still 0.0.0.9000.
 - 14 of the 30 help pages have their examples in `\dontrun{}`.
 - `R/fct_plots.R` line 237: "Mould spores", in the note under the PM10 gauge, is British spelling; US spelling is "Mold".
-- Dark mode: the gauges of the Current tab draw their notes, ticks and ideal line in `darkblue` (`R/fct_plots.R` lines 294-310). apps.css lightens only black and gray chart text, so the notes under the gauges can hardly be read on the dark panel.
+- Deploy the app: in dark mode the notes under the gauges are now yellow (`inst/app/www/dark_mode.css`, 2026-12-13), but the live app shows them dark blue until it is deployed again.
 
 ## Articles
 

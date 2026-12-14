@@ -21,9 +21,7 @@ typical day: the median of each hour and the range of its middle half. Each
 chart has a full screen button (see \code{inst/app/www/plot_zoom.js}).
 }
 \examples{
-\dontrun{
 url <- "http://localhost:9090/api/v1/query_range"
 shiny::fluidPage(golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url))
-}
 }
 \keyword{internal}

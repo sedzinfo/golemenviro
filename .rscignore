@@ -4,9 +4,11 @@ _pkgdown.yml
 docs
 golemenviro.pdf
 golemenviro_0.0.0.9000.tar.gz
+golemenviro_0.1.0.tar.gz
 generate_package.R
 LICENSE
 man
+NEWS.md
 pkgdown
 README.md
 screenshots

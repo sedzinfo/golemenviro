@@ -11,10 +11,8 @@
 #' @return A `tagList` of Shiny UI elements.
 #' @keywords internal
 #' @examples
-#' \dontrun{
 #' url <- "http://localhost:9090/api/v1/query_range"
 #' shiny::fluidPage(golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url))
-#' }
 mod_daily_pattern_ui <- function(id, prometheus_url) {
   ns <- NS(id)
   # the periods to choose from, in days
@@ -46,14 +44,18 @@ mod_daily_pattern_ui <- function(id, prometheus_url) {
 #'   app, for the colors of the heatmap.
 #' @return None. Called for its side effect of registering the module server.
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' mod_daily_pattern_server(
-#'   id = "daily_pattern",
-#'   dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light")
+#' @examplesIf interactive()
+#' # the module on a page of its own, without the styles of the app
+#' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
+#' ui <- shiny::fluidPage(
+#'   golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url)
 #' )
+#' server <- function(input, output, session) {
+#'   golemenviro:::mod_daily_pattern_server(
+#'     id = "daily_pattern", dark_mode = shiny::reactive("light")
+#'   )
 #' }
+#' shiny::shinyApp(ui = ui, server = server)
 mod_daily_pattern_server <- function(id, dark_mode) {
   moduleServer(id, function(input, output, session) {
     # downloads live in a reactive, so switching the mode redraws without downloading again

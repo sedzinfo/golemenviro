@@ -20,11 +20,9 @@ the order of the Daily Pattern tab, and a chart of that sensor, with a full
 screen button (see \code{inst/app/www/plot_zoom.js}).
 }
 \examples{
-\dontrun{
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
 shiny::fluidPage(
   golemenviro:::mod_timeseries_ui(id = "timeseries", prometheus_url = url)
 )
-}
 }
 \keyword{internal}

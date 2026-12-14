@@ -10,12 +10,10 @@
 #' @return A `tagList` of Shiny UI elements.
 #' @keywords internal
 #' @examples
-#' \dontrun{
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
 #' shiny::fluidPage(
 #'   golemenviro:::mod_timeseries_ui(id = "timeseries", prometheus_url = url)
 #' )
-#' }
 mod_timeseries_ui <- function(id, prometheus_url) {
   ns <- NS(id)
   # the periods to choose from, in days
@@ -48,13 +46,16 @@ mod_timeseries_ui <- function(id, prometheus_url) {
 #'   [mod_timeseries_ui()].
 #' @return None. Called for its side effect of registering the module server.
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' function(input, output, session) {
-#'   mod_timeseries_server(id = "timeseries")
+#' @examplesIf interactive()
+#' # the module on a page of its own, without the styles of the app
+#' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
+#' ui <- shiny::fluidPage(
+#'   golemenviro:::mod_timeseries_ui(id = "timeseries", prometheus_url = url)
+#' )
+#' server <- function(input, output, session) {
+#'   golemenviro:::mod_timeseries_server(id = "timeseries")
 #' }
-#' }
+#' shiny::shinyApp(ui = ui, server = server)
 mod_timeseries_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     timeseries_data <- reactive({

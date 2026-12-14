@@ -1,11 +1,5 @@
 # TODO
 
-## Package
-
-- No `NEWS.md`. The version is still 0.0.0.9000.
-- 14 of the 30 help pages have their examples in `\dontrun{}`.
-- `R/fct_plots.R` line 237: "Mould spores", in the note under the PM10 gauge, is British spelling; US spelling is "Mold".
-
 ## Articles
 
 - `daily-pattern.Rmd` line 30 names the Comfort tab (`R/app_ui.R` line 109), but the README's "Tabs" list leaves it out, and DESCRIPTION and the help of `pimoroni()` (`R/run_app.R` lines 6-9) name only the gauges and the time series.

@@ -23,12 +23,18 @@ readings of the sensor in that period, or they never change, as for the gas
 sensors of an Enviro, which has none.
 }
 \examples{
-\dontrun{
-# inside app_server():
-mod_daily_pattern_server(
-  id = "daily_pattern",
-  dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app
+url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
+ui <- shiny::fluidPage(
+  golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url)
 )
+server <- function(input, output, session) {
+  golemenviro:::mod_daily_pattern_server(
+    id = "daily_pattern", dark_mode = shiny::reactive("light")
+  )
 }
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

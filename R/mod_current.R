@@ -14,12 +14,10 @@
 #' @keywords internal
 #'
 #' @examples
-#' \dontrun{
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
 #' shiny::fluidPage(
 #'   golemenviro:::mod_current_ui(id = "current", prometheus_url = url)
 #' )
-#' }
 mod_current_ui <- function(id, prometheus_url) {
   ns <- NS(id)
   # a third of the row (the whole row on a phone), on the gray of its panel
@@ -65,13 +63,16 @@ mod_current_ui <- function(id, prometheus_url) {
 #'
 #' @keywords internal
 #'
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' function(input, output, session) {
-#'   mod_current_server(id = "current")
+#' @examplesIf interactive()
+#' # the module on a page of its own, without the styles of the app
+#' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
+#' ui <- shiny::fluidPage(
+#'   golemenviro:::mod_current_ui(id = "current", prometheus_url = url)
+#' )
+#' server <- function(input, output, session) {
+#'   golemenviro:::mod_current_server(id = "current")
 #' }
-#' }
+#' shiny::shinyApp(ui = ui, server = server)
 mod_current_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     gauge_data <- reactive({

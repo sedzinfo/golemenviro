@@ -22,11 +22,16 @@ turns red when it is more than 30 minutes old, as the device may then be
 offline.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  mod_current_server(id = "current")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app
+url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
+ui <- shiny::fluidPage(
+  golemenviro:::mod_current_ui(id = "current", prometheus_url = url)
+)
+server <- function(input, output, session) {
+  golemenviro:::mod_current_server(id = "current")
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

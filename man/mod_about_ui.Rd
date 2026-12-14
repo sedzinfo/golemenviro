@@ -17,8 +17,6 @@ What each tab shows, what the sensors measure and how to read
 their numbers, from \code{\link[=about_text]{about_text()}}.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemenviro:::mod_about_ui(id = "about"))
-}
 }
 \keyword{internal}

@@ -21,11 +21,16 @@ the picked sensor. When the server cannot be reached, or the device does
 not have the sensor, the chart says so.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  mod_timeseries_server(id = "timeseries")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app
+url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
+ui <- shiny::fluidPage(
+  golemenviro:::mod_timeseries_ui(id = "timeseries", prometheus_url = url)
+)
+server <- function(input, output, session) {
+  golemenviro:::mod_timeseries_server(id = "timeseries")
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

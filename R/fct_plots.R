@@ -234,7 +234,7 @@ plot_time_series <- function(data, variable = "Temperature", scale = "", k = 30)
 plot_gauge <- function(data, variable = "Temperature") {
   help_pm1 <- "Ultra fine particles"
   help_pm25 <- "Combustion particles,Organic compounds,Metals"
-  help_pm10 <- "Dust,Pollen,Mould spores"
+  help_pm10 <- "Dust,Pollen,Mold spores"
   help_NH3 <- "Mostly Ammonia,\n Hydrogen,Ethanol,Propane,Iso-butane"
   help_reducing <- "Mostly Carbon Monoxide,\n H2S,Ammonia,Ethanol,Hydrogen,Methane,Propane,Iso-butane"
   help_oxidising <- "Mostly Nitrogen Dioxide,\n NO,Hydrogen"

@@ -38,14 +38,13 @@ metric_names <- c(
 #' @keywords internal
 #'
 #' @examples
-#' \dontrun{
-#' golemenviro:::query_prometheus(
+#' # in try(), as it stops with an error when the server cannot be reached
+#' try(golemenviro:::query_prometheus(
 #'   urlq = "http://pip1.crabdance.com:1507/api/v1/query_range", metric = "temperature",
 #'   start_time = format(Sys.time() - 3600, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
 #'   end_time = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-#'   step = "1m"
-#' )
-#' }
+#'   step = "10m"
+#' ))
 query_prometheus <- function(urlq, metric, start_time, end_time, step, average = FALSE) {
   query <- if (average) paste0("avg_over_time(", metric, "[", step, "])") else metric
   response <- httr::GET(
@@ -169,10 +168,9 @@ sensor_label <- function(metric) {
 #'   cannot be reached.
 #' @export
 #' @examples
-#' \dontrun{
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' get_hourly(urlq = url, metric = "temperature", days = 7)
-#' }
+#' hourly <- get_hourly(urlq = url, metric = "temperature", days = 7)
+#' head(hourly)
 get_hourly <- function(urlq, metric, days = 30, end_time = Sys.time()) {
   end <- as.POSIXct(trunc(end_time, "hours"))
   start <- end - days * 24 * 60 * 60
@@ -224,10 +222,9 @@ get_hourly <- function(urlq, metric, days = 30, end_time = Sys.time()) {
 #'   server cannot be reached.
 #' @export
 #' @examples
-#' \dontrun{
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' get_daily(urlq = url, metric = "PM25", days = 30)
-#' }
+#' daily <- get_daily(urlq = url, metric = "PM25", days = 30)
+#' head(daily)
 get_daily <- function(urlq, metric, days = 30, end_time = Sys.time()) {
   hourly <- get_hourly(urlq, metric, days, end_time = as.POSIXct(trunc(end_time, "days")))
   if (is.null(hourly)) {

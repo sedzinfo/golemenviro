@@ -61,7 +61,7 @@ The [latest release](https://github.com/sedzinfo/golemenviro/releases/tag/latest
 
 ```r
 install.packages("pak")   # once
-pak::pak("url::https://github.com/sedzinfo/golemenviro/releases/download/latest/golemenviro_0.0.0.9000.tar.gz")
+pak::pak("url::https://github.com/sedzinfo/golemenviro/releases/download/latest/golemenviro_0.1.0.tar.gz")
 ```
 
 #### From a clone of the repository

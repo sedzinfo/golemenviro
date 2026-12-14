@@ -28,8 +28,7 @@ time covers the hour before it, so it is filed under the hour that starts
 one hour earlier, in the time zone of the app.
 }
 \examples{
-\dontrun{
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-get_hourly(urlq = url, metric = "temperature", days = 7)
-}
+hourly <- get_hourly(urlq = url, metric = "temperature", days = 7)
+head(hourly)
 }

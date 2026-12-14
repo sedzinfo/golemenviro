@@ -35,7 +35,7 @@ articles:
 
 navbar:
   structure:
-    left: [intro, reference, articles]
+    left: [intro, reference, articles, news]
     right: [app, sedzinfo, github]
   components:
     app:

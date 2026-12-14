@@ -29,13 +29,12 @@ answers with an error.
 Query one metric from Prometheus
 }
 \examples{
-\dontrun{
-golemenviro:::query_prometheus(
+# in try(), as it stops with an error when the server cannot be reached
+try(golemenviro:::query_prometheus(
   urlq = "http://pip1.crabdance.com:1507/api/v1/query_range", metric = "temperature",
   start_time = format(Sys.time() - 3600, "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC"),
   end_time = format(Sys.time(), "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC"),
-  step = "1m"
-)
-}
+  step = "10m"
+))
 }
 \keyword{internal}

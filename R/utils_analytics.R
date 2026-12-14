@@ -11,7 +11,7 @@ consent_script <- "https://sedzinfo.github.io/consent.js"
 #' Address of the files shared by the Shiny apps, on sedzinfo.github.io
 #'
 #' The scripts and stylesheets that several apps use (the Google Analytics events, the
-#' style of the cookie banner on Bootstrap 3, the dark mode) are kept once,
+#' stylesheet of the apps, the dark mode) are kept once,
 #' in the shiny folder of the sedzinfo.github.io repository, and each app loads
 #' them from there: a fix reaches every app without deploying it again.
 #'
@@ -36,10 +36,9 @@ shared_css <- function() {
 #' Google Analytics for the public deployment
 #'
 #' Loads the cookie banner shared with the sites of sedzinfo.github.io, which
-#' loads Google Analytics only after the visitor accepts, and two files shared
-#' by the apps: the style of the banner on Bootstrap 3, which lacks most of the
-#' Bootstrap 5 classes of the banner (`analytics.css`), and the script that
-#' reports the tabs as pages (`analytics.js`).
+#' loads Google Analytics only after the visitor accepts, and the script shared
+#' by the apps that reports the tabs as pages (`analytics.js`). The banner is
+#' styled with the classes of Bootstrap 5, the Bootstrap of the page.
 #'
 #' @return A `tagList` for the head of the page.
 #'
@@ -50,7 +49,6 @@ shared_css <- function() {
 analytics_resources <- function() {
   tagList(
     tags$script(src = consent_script, defer = NA),
-    tags$link(rel = "stylesheet", href = paste0(shared_url, "analytics.css")),
     tags$script(src = paste0(shared_url, "analytics.js"))
   )
 }
@@ -61,7 +59,8 @@ analytics_resources <- function() {
 #'
 #' "Cookie settings" opens the banner again, so that visitors can change their
 #' choice at any time, as the privacy note promises; "Privacy" opens that
-#' note.
+#' note. Bootstrap's classes center the links in small text, and `custom.css`
+#' places the footer just under the window (`analytics-footer`).
 #'
 #' @return A `div` for the bottom of the page.
 #'
@@ -71,7 +70,7 @@ analytics_resources <- function() {
 #' golemenviro:::analytics_footer()
 analytics_footer <- function() {
   div(
-    class = "analytics-footer",
+    class = "analytics-footer text-center small py-2",
     tags$a(href = "#cookie-settings", "Cookie settings"),
     HTML(" &middot; "),
     tags$a(href = "https://sedzinfo.github.io/privacy.html", "Privacy")

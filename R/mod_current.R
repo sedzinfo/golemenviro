@@ -22,8 +22,9 @@
 #' }
 mod_current_ui <- function(id, prometheus_url) {
   ns <- NS(id)
+  # a third of the row (the whole row on a phone), on the gray of its panel
   gauge <- function(output) {
-    shinydashboard::box(width = 4, class = "sensor-box", output)
+    column(width = 4, div(class = "sensor-box", output))
   }
   tagList(
     fluidRow(

@@ -19,8 +19,9 @@ mod_air_quality_ui <- function(id, prometheus_url) {
   ns <- NS(id)
   # the periods to choose from, in days
   periods <- c("1 month" = 30, "3 months" = 91, "6 months" = 182, "1 year" = 365)
+  # half the row (the whole row on a phone), on the gray of its panel
   tile <- function(output) {
-    shinydashboard::box(width = 6, class = "sensor-box", output)
+    column(width = 6, div(class = "sensor-box", output))
   }
   tagList(
     fluidRow(

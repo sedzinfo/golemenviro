@@ -15,6 +15,7 @@ Roxygen: list(markdown = TRUE)
 Depends:
     R (>= 4.1.0)
 Imports:
+    bslib,
     config,
     golem,
     htmltools,
@@ -22,7 +23,6 @@ Imports:
     jsonlite,
     plotly,
     shiny,
-    shinydashboard,
     stats,
     zoo
 Suggests:

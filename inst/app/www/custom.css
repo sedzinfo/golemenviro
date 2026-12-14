@@ -52,7 +52,7 @@ body > .container-fluid {
   display: flex;
   flex-direction: column;
 }
-/* a Bootstrap row sticks out 15px on the right (margin-right: -15px), which would make the
+/* a Bootstrap row sticks out 12px on the right (a negative margin of half its gutter), which would make the
    scrolling tab scroll sideways; the rows of inputs, tiles and text keep their own height */
 .tab-pane > .row {
   margin-right: 0;
@@ -69,17 +69,24 @@ body > .container-fluid {
 .tab-pane > .row.chart-row:has(.sensor-box + .sensor-box) {
   min-height: 540px;
 }
+/* Bootstrap 5 gives the children of a row the space between columns (padding), and this wrapper
+   is a child of the row: the chart's gray box has it instead, so that the box spans the row, with
+   a gray edge at each side of the chart */
 .chart-row > .plotly-full-screen {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  padding-left: 0;
+  padding-right: 0;
 }
 .plotly-full-screen > .sensor-box {
   flex: 1 1 0;
   min-height: 270px;
   display: flex;
   flex-direction: column;
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
 }
 .plotly-full-screen .html-widget-output {
   flex: 1 1 0;
@@ -110,24 +117,6 @@ body > .container-fluid {
 /* the page behind a full screen chart does not scroll */
 body:has(.full-screen) {
   overflow: hidden;
-}
-
-/* a slim navbar */
-.navbar-nav > li > a,
-.navbar-brand {
-  padding-top: 4px;
-  padding-bottom: 0;
-  height: 25px;
-}
-
-.navbar {
-  min-height: 25px;
-}
-
-/* the About tab: the column of apps.css, in a larger text than the 14px of Bootstrap 3 */
-.about {
-  font-size: 15px;
-  line-height: 1.55;
 }
 
 /* the numbers of the Air Quality tab, under its two charts: the days above the guideline, large,
@@ -192,27 +181,20 @@ body:has(.full-screen) {
   }
 }
 
-/* Phones upright: the tabs in the menu of the collapsed navbar (collapsible in app_ui()), as tall
-   as Bootstrap makes them, to be easy to tap; the title and the menu button on one line, the
-   title cut short on the narrowest phones */
+/* Phones upright: the title and the menu button of the collapsed navbar (collapsible in app_ui())
+   on one line, where Bootstrap 5 would push the button off the screen: the title in a smaller
+   text, and cut short on the narrowest phones */
 @media (max-width: 767px) {
   .navbar-brand {
-    height: 40px;
-    padding: 10px 15px;
     font-size: 15px;
-    max-width: calc(100% - 70px);
-    white-space: nowrap;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .navbar-toggle {
-    margin-top: 3px;
-    margin-bottom: 3px;
-  }
-  .navbar-nav > li > a {
-    height: auto;
-    padding-top: 10px;
-    padding-bottom: 10px;
+  /* the address of a server, wider than the box on a phone and without spaces to break at: on
+     two lines (the box has room for them), instead of past the box's edge */
+  .selectize-input > .item {
+    overflow-wrap: anywhere;
   }
   /* the long title of the Comfort chart, smaller to fit */
   #comfort-comfort .gtitle {
@@ -220,14 +202,9 @@ body:has(.full-screen) {
   }
 }
 
-/* Touch screens: the tabs and the full screen button big enough for a finger (the footer links: apps.css) */
+/* Touch screens: the full screen button big enough for a finger (Bootstrap 5's tabs already are;
+   the footer links: apps.css) */
 @media (pointer: coarse) {
-  .navbar-nav > li > a,
-  .navbar-brand {
-    height: 40px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
   .plot-zoom {
     width: 44px;
     height: 44px;

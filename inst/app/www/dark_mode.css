@@ -1,7 +1,8 @@
 /* Dark mode of golemenviro, switched on by dark_mode.js (https://sedzinfo.github.io/shiny/) with the dark-mode
-   class of <html>. The page, the navbar, the dropdowns and the charts are in the stylesheet shared by the
-   apps (apps.css, same place); this has what is golemenviro's own, in the colors that apps.css names
-   (--sedz-...-dark). plotly writes its colors inline, which only !important overrides. */
+   class of <html>. Bootstrap 5 restyles the page, the navbar and the inputs itself (data-bs-theme="dark"),
+   and the stylesheet shared by the apps (apps.css, same place) the charts; this has what is golemenviro's
+   own, in the colors that apps.css names (--sedz-...-dark). plotly writes its colors inline, which only
+   !important overrides. */
 
 /* the panels of the gauges and charts, and a chart in full screen; their color is also the one of
    plotly's toolbar over them (--chart-bg-rgb, see apps.css) */

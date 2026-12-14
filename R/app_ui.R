@@ -34,6 +34,9 @@ app_ui <- function(request, analytics = FALSE) {
       # on phones the tabs fold into a menu behind a button (custom.css, navbar.js); a navbar that
       # does not fold stacks them, a third of the screen of a phone above every tab
       collapsible = TRUE,
+      # Bootstrap 5, as the other apps: the cookie banner of consent.js is styled with its classes,
+      # and dark_mode.js switches on its dark color mode
+      theme = bslib::bs_theme(version = 5),
       footer = if (analytics) analytics_footer(),
       tabPanel("Current", mod_current_ui("current", prometheus_url)),
       tabPanel("Time Series", mod_timeseries_ui("timeseries", prometheus_url)),

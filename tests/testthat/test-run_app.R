@@ -31,14 +31,21 @@ test_that("the pickers of both tabs offer the servers", {
   }
 })
 
-test_that("the files shared by the apps (dark_mode.js, analytics.js, analytics.css) come from sedzinfo.github.io, not from inst/app/www", {
+test_that("the page is on Bootstrap 5, as the other apps", {
+  deps <- htmltools::resolveDependencies(htmltools::renderTags(app_ui(NULL))$dependencies)
+  bootstrap <- Filter(function(d) d$name == "bootstrap", deps)
+  expect_length(bootstrap, 1)
+  expect_match(bootstrap[[1]]$version, "^5\\.")
+})
+
+test_that("the files shared by the apps (dark_mode.js, analytics.js) come from sedzinfo.github.io, not from inst/app/www", {
   head <- htmltools::renderTags(app_ui(NULL, analytics = TRUE))$head
   expect_match(head, "https://sedzinfo.github.io/shiny/dark_mode.js", fixed = TRUE)
   expect_no_match(head, "www/dark_mode.js", fixed = TRUE)
   expect_match(head, "https://sedzinfo.github.io/shiny/analytics.js", fixed = TRUE)
   expect_no_match(head, "www/analytics.js", fixed = TRUE)
-  expect_match(head, "https://sedzinfo.github.io/shiny/analytics.css", fixed = TRUE)
-  expect_no_match(head, "www/analytics.css", fixed = TRUE)
+  # analytics.css styles the cookie banner on Bootstrap 3 only: Bootstrap 5 has the classes it uses
+  expect_no_match(head, "analytics.css", fixed = TRUE)
 })
 
 test_that("the stylesheet shared by the apps is in the page, before the app's own", {

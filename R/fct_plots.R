@@ -24,6 +24,11 @@ micrograms_m3 <- paste0(intToUtf8(0x00b5), "g/m", intToUtf8(0x00b3))
 #' @description By metric name, for the color bars, axes and hover labels of the
 #' Daily Pattern tab; proximity has none.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' metric_units["temperature"]
+#' metric_units[c("PM25", "proximity")]
+#' }
 metric_units <- c(
   temperature = degrees_celsius, humidity = "%", pressure = "hPa", lux = "lux", proximity = "",
   NH3 = "Ohms", reducing = "Ohms", oxidising = "Ohms",
@@ -564,6 +569,13 @@ comfort_summary <- function(temperature, humidity, temperature_range = c(20, 25)
 #' @return A data frame with the columns `date`, `hour`, `temperature` and
 #'   `humidity`, only the hours with both readings.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' temperature <- data.frame(date = as.Date("2026-10-01"), hour = 0:2, value = c(20, 21, NA))
+#' humidity <- data.frame(date = as.Date("2026-10-01"), hour = 1:3, value = c(50, 55, 60))
+#' # Only hour 1 has both readings
+#' comfort_pairs(temperature = temperature, humidity = humidity)
+#' }
 comfort_pairs <- function(temperature, humidity) {
   both <- merge(
     stats::setNames(temperature[c("date", "hour", "value")], c("date", "hour", "temperature")),

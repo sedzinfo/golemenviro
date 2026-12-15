@@ -4,6 +4,10 @@
 #' Metrics that the Pimoroni Enviro and Enviro+ export to Prometheus
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' metrics
+#' }
 metrics <- c(
   "temperature", "humidity", "pressure", "lux", "proximity",
   "NH3", "reducing", "oxidising", "PM1", "PM25", "PM10"
@@ -12,6 +16,11 @@ metrics <- c(
 #' Column names of the metrics in the data from get_data()
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' metric_names["PM25"]
+#' names(metric_names)
+#' }
 metric_names <- c(
   date = "Date", timestamp = "Timestamp", temperature = "Temperature",
   humidity = "Humidity", pressure = "Pressure", lux = "Lux", proximity = "Proximity",
@@ -147,6 +156,11 @@ get_data <- function(start_time = format(Sys.time() - 60 * 60 * 24 * 7, "%Y-%m-%
 #' @param metric Names of metrics, from `metrics`.
 #' @return A character vector as long as `metric`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # "PM2.5", the metric itself (no label), and "Temperature"
+#' sensor_label(metric = c("PM25", "NH3", "temperature"))
+#' }
 sensor_label <- function(metric) {
   unname(ifelse(metric %in% names(metric_names), metric_names[metric], metric))
 }

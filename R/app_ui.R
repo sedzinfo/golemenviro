@@ -58,6 +58,11 @@ app_ui <- function(request, analytics = FALSE) {
 #' page, and `image` the first screenshot of the app in the README.
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' app_meta$url
+#' app_meta$title
+#' }
 app_meta <- list(
   url = "https://sedzinfo-golemenviro.share.connect.posit.cloud/",
   title = "Prometheus Enviro Data Visualization",

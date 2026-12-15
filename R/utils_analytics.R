@@ -4,6 +4,10 @@
 #' Address of the cookie banner shared by the sites of sedzinfo.github.io
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' consent_script
+#' }
 consent_script <- "https://sedzinfo.github.io/consent.js"
 ##########################################################################################
 #
@@ -16,6 +20,11 @@ consent_script <- "https://sedzinfo.github.io/consent.js"
 #' them from there: a fix reaches every app without deploying it again.
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' shared_url
+#' paste0(shared_url, "apps.css")
+#' }
 shared_url <- "https://sedzinfo.github.io/shiny/"
 ##########################################################################################
 #
@@ -27,6 +36,11 @@ shared_url <- "https://sedzinfo.github.io/shiny/"
 #' inputs, so the page loads those, then this, then the app's own, which can override it.
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # a link tag for the head of the page
+#' shared_css()
+#' }
 shared_css <- function() {
   tags$link(rel = "stylesheet", href = paste0(shared_url, "apps.css"))
 }

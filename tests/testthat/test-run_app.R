@@ -1,5 +1,5 @@
-test_that("pimoroni() passes the servers to the app as a golem option", {
-  app <- pimoroni(prometheus_url = c("http://a", "http://b"))
+test_that("run_app() passes the servers to the app as a golem option", {
+  app <- run_app(prometheus_url = c("http://a", "http://b"))
   expect_s3_class(app, "shiny.appobj")
   expect_equal(app$appOptions$golem_options$prometheus_url, c("http://a", "http://b"))
 })

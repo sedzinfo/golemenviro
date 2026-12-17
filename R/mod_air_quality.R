@@ -73,7 +73,7 @@ mod_air_quality_server <- function(id, dark_mode) {
     # the days of one sensor, or the reason they cannot be shown
     days_of <- function(metric) {
       days <- daily()[[metric]]
-      label <- sensor_label(metric)
+      label <- generate_sensor_label(metric)
       validate(need(!is.null(days), paste("The Prometheus server", input$server, "cannot be reached right now")))
       validate(need(nrow(days) > 0, paste("The server has no", label, "readings for whole days in this period")))
       validate(need(
@@ -88,7 +88,7 @@ mod_air_quality_server <- function(id, dark_mode) {
         guideline <- who_guidelines[who_guidelines$metric == metric, ]
         div(
           class = "aq-tile",
-          tags$h4(sensor_label(metric)),
+          tags$h4(generate_sensor_label(metric)),
           p(class = "aq-number", sum(days$value > guideline$day), span(class = "aq-of", paste("of", nrow(days), if (nrow(days) == 1) "day" else "days"))),
           p(paste0(
             "above the guideline of the World Health Organization for a day, ", guideline$day, " ", micrograms_m3,

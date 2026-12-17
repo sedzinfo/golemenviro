@@ -8,7 +8,7 @@
 #' hourly averages of one sensor by day and hour, the Air Quality tab, the daily
 #' averages of the particles against the guidelines of the World Health
 #' Organization, and the About tab. The servers to choose from are the
-#' `prometheus_url` given to [pimoroni()].
+#' `prometheus_url` given to [run_app()].
 #'
 #' @param request Internal parameter for `{shiny}`. DO NOT REMOVE.
 #' @param analytics `TRUE` to add Google Analytics, with its cookie banner

@@ -129,7 +129,7 @@ test_that("the about tab explains every tab and every sensor", {
   for (tab in c("Current", "Time Series", "Daily Pattern", "Comfort", "Air Quality")) {
     expect_match(page, paste0(">", tab, "</h3>"), fixed = TRUE, label = tab)
   }
-  for (sensor in sensor_label(metrics)) {
+  for (sensor in generate_sensor_label(metrics)) {
     expect_match(page, sensor, fixed = TRUE, label = sensor)
   }
   expect_no_match(page, "{{", fixed = TRUE)

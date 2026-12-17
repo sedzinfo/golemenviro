@@ -20,7 +20,7 @@ mod_daily_pattern_ui <- function(id, prometheus_url) {
   tagList(
     fluidRow(
       column(width = 4, selectInput(ns("server"), label = "Server", choices = c(prometheus_url), selected = prometheus_url[1], width = "600px")),
-      column(width = 4, selectInput(ns("sensor"), label = "Sensor", choices = stats::setNames(metrics, sensor_label(metrics)), selected = "temperature")),
+      column(width = 4, selectInput(ns("sensor"), label = "Sensor", choices = stats::setNames(metrics, generate_sensor_label(metrics)), selected = "temperature")),
       column(width = 4, selectInput(ns("days"), label = "Period", choices = periods, selected = 30))
     ),
     fluidRow(class = "chart-row", div(
@@ -63,7 +63,7 @@ mod_daily_pattern_server <- function(id, dark_mode) {
       req(input$server, input$sensor, input$days)
       get_hourly(input$server, input$sensor, as.numeric(input$days))
     })
-    label <- reactive(sensor_label(input$sensor))
+    label <- reactive(generate_sensor_label(input$sensor))
     drawable <- reactive({
       validate(
         need(!is.null(hourly()), paste("The Prometheus server", input$server, "cannot be reached right now")),

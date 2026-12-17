@@ -27,7 +27,7 @@ knitr::opts_chunk$set(eval = online)
 
 `r if (!online) "> The readings could not be downloaded when this page was built, so the code is shown without its results."`
 
-The Daily Pattern and Comfort tabs of the [golemenviro app](https://sedzinfo-golemenviro.share.connect.posit.cloud/) draw the hourly averages of the sensors. In R, `get_hourly()` downloads them, `plot_daily_pattern()` and `plot_average_day()` show what repeats every day, and `plot_comfort()` and `comfort_summary()` how comfortable the room was. [Gauges and time series](golemenviro.html) shows how to install the package and which servers it reads.
+The Daily Pattern and Comfort tabs of the [golemenviro app](https://sedzinfo-golemenviro.share.connect.posit.cloud/) draw the hourly averages of the sensors. In R, `get_hourly()` downloads them, `plot_daily_pattern()` and `plot_average_day()` show what repeats every day, and `plot_comfort()` and `compute_comfort_summary()` how comfortable the room was. [Gauges and time series](golemenviro.html) shows how to install the package and which servers it reads.
 
 ```{r library}
 library(golemenviro)
@@ -88,10 +88,10 @@ humidity <- get_hourly(urlq = url, metric = "humidity", days = 30)
 plot_comfort(temperature = temperature, humidity = humidity)
 ```
 
-`comfort_summary()` gives the numbers: how many hours had both readings, and the percentages of them that were comfortable, too warm, too cool, too dry and too humid. An hour can be both too warm and too dry:
+`compute_comfort_summary()` gives the numbers: how many hours had both readings, and the percentages of them that were comfortable, too warm, too cool, too dry and too humid. An hour can be both too warm and too dry:
 
 ```{r comfort-summary}
-str(comfort_summary(temperature = temperature, humidity = humidity))
+str(compute_comfort_summary(temperature = temperature, humidity = humidity))
 ```
 
 Both functions take other comfortable ranges with `temperature_range` and `humidity_range`.

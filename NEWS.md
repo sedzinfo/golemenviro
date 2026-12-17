@@ -1,3 +1,12 @@
+# golemenviro (development version)
+
+## Breaking changes
+
+* Exported functions were renamed to follow the naming rules, and the old names are gone:
+  * `pimoroni()` -> `run_app()`, the name golem apps use
+  * `app_time_zone()` -> `get_app_time_zone()`
+  * `comfort_summary()` -> `compute_comfort_summary()`
+
 # golemenviro 0.1.0
 
 * First version: a 'shiny' app, started with `pimoroni()`, that shows the readings of Pimoroni Enviro and Enviro+ sensor boards collected by 'Prometheus' servers, one server per device, picked in each tab.

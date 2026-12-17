@@ -24,7 +24,7 @@ mod_timeseries_ui <- function(id, prometheus_url) {
   tagList(
     fluidRow(
       column(width = 4, selectInput(ns("server_timeseries"), label = "Server", choices = c(prometheus_url), selected = prometheus_url[1], width = "600px")),
-      column(width = 4, selectInput(ns("sensor"), label = "Sensor", choices = stats::setNames(metrics, sensor_label(metrics)), selected = "temperature")),
+      column(width = 4, selectInput(ns("sensor"), label = "Sensor", choices = stats::setNames(metrics, generate_sensor_label(metrics)), selected = "temperature")),
       column(width = 4, selectInput(ns("days"), label = "Period", choices = periods, selected = 7))
     ),
     fluidRow(class = "chart-row", div(
@@ -66,7 +66,7 @@ mod_timeseries_server <- function(id) {
       filtered_df <- timeseries_data()
       validate(need(filtered_df, paste("The Prometheus server", input$server_timeseries, "cannot be reached right now")))
       req(input$sensor)
-      variable <- sensor_label(input$sensor)
+      variable <- generate_sensor_label(input$sensor)
       # get_data() leaves out the sensors whose readings do not change, those the device does not have
       validate(need(
         variable %in% names(filtered_df),

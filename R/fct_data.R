@@ -150,8 +150,8 @@ get_data <- function(start_time = format(Sys.time() - 60 * 60 * 24 * 7, "%Y-%m-%
 ##########################################################################################
 #
 ##########################################################################################
-#' @title The name of a sensor in the app
-#' @description The column name of its metric in the data from `get_data()`,
+#' @title Generate the sensor label
+#' @description Generates the column name of the metric in the data from `get_data()`,
 #' such as "PM2.5" for PM25, and the metric itself when it has none.
 #' @param metric Names of metrics, from `metrics`.
 #' @return A character vector as long as `metric`.
@@ -159,9 +159,9 @@ get_data <- function(start_time = format(Sys.time() - 60 * 60 * 24 * 7, "%Y-%m-%
 #' @examples
 #' \dontrun{
 #' # "PM2.5", the metric itself (no label), and "Temperature"
-#' sensor_label(metric = c("PM25", "NH3", "temperature"))
+#' generate_sensor_label(metric = c("PM25", "NH3", "temperature"))
 #' }
-sensor_label <- function(metric) {
+generate_sensor_label <- function(metric) {
   unname(ifelse(metric %in% names(metric_names), metric_names[metric], metric))
 }
 ##########################################################################################

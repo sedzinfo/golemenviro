@@ -85,7 +85,7 @@ library(golemenviro)
 
 substitute the url from your prometheus server  
 ```
-pimoroni(prometheus_url=c("http://pip1.crabdance.com:1507/api/v1/query_range","http://pip1.crabdance.com:1505/api/v1/query_range"))
+run_app(prometheus_url=c("http://pip1.crabdance.com:1507/api/v1/query_range","http://pip1.crabdance.com:1505/api/v1/query_range"))
 ```
 
 When a server cannot be reached, its gauges and charts say so instead of showing an error, and `get_data()` returns `NULL` with a message.
@@ -124,7 +124,7 @@ Run the tests with `devtools::test()`, and the full package check with `devtools
 
 ### Deploying to Posit Connect Cloud
 
-The live app runs on Posit Connect Cloud, which deploys it from this GitHub repository using `manifest.json`. `app.R` starts the app with the two servers above; change them there for your own. It also sets `analytics = TRUE`, which adds the cookie banner of the sedzinfo.github.io sites and, once a visitor accepts, Google Analytics; `pimoroni()` leaves them out unless asked, so running the app yourself sends nothing. Whenever you add or remove files or change the packages the app uses, regenerate `manifest.json` from the package folder with `rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")` (the command is commented at the bottom of `app.R`) and push it with the other changes. `.rscignore` keeps the manifest to the files the app needs.
+The live app runs on Posit Connect Cloud, which deploys it from this GitHub repository using `manifest.json`. `app.R` starts the app with the two servers above; change them there for your own. It also sets `analytics = TRUE`, which adds the cookie banner of the sedzinfo.github.io sites and, once a visitor accepts, Google Analytics; `run_app()` leaves them out unless asked, so running the app yourself sends nothing. Whenever you add or remove files or change the packages the app uses, regenerate `manifest.json` from the package folder with `rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")` (the command is commented at the bottom of `app.R`) and push it with the other changes. `.rscignore` keeps the manifest to the files the app needs.
 
 ---
 

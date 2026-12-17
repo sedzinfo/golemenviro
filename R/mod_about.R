@@ -10,7 +10,7 @@
 #' cat(substr(golemenviro:::about_text(), 1, 300))
 about_text <- function() {
   text <- paste(readLines(app_sys("app/about.md"), encoding = "UTF-8"), collapse = "\n")
-  gsub("{{timezone}}", app_time_zone(), text, fixed = TRUE)
+  gsub("{{timezone}}", get_app_time_zone(), text, fixed = TRUE)
 }
 ##########################################################################################
 #

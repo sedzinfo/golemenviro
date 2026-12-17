@@ -21,7 +21,7 @@
 #' @param uiPattern See [shiny::shinyApp()].
 #' @param ... Further options passed to [golem::with_golem_options()].
 #'
-#' @return A [shiny::shinyApp()] object. Printing it, or calling `pimoroni()`
+#' @return A [shiny::shinyApp()] object. Printing it, or calling `run_app()`
 #'   at the console, opens the app in the browser.
 #'
 #' @export
@@ -30,19 +30,19 @@
 #'
 #' @examples
 #' if (interactive()) {
-#'   pimoroni(prometheus_url = c(
+#'   run_app(prometheus_url = c(
 #'     "http://pip1.crabdance.com:1507/api/v1/query_range",
 #'     "http://pip1.crabdance.com:1505/api/v1/query_range"
 #'   ))
 #' }
-pimoroni <- function(prometheus_url,
-                     timezone = "Europe/Bucharest",
-                     analytics = FALSE,
-                     onStart = NULL,
-                     options = list(),
-                     enableBookmarking = NULL,
-                     uiPattern = "/",
-                     ...) {
+run_app <- function(prometheus_url,
+                    timezone = "Europe/Bucharest",
+                    analytics = FALSE,
+                    onStart = NULL,
+                    options = list(),
+                    enableBookmarking = NULL,
+                    uiPattern = "/",
+                    ...) {
   with_golem_options(
     app = shinyApp(
       # shiny calls the ui function with the request only, so analytics is passed in here

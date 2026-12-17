@@ -80,16 +80,16 @@ test_that("the daily averages show the guideline, which the axis always reaches"
   }
 })
 
-test_that("comfort_summary() counts the hours in the zone and on each side of it", {
+test_that("compute_comfort_summary() counts the hours in the zone and on each side of it", {
   hours <- expand.grid(hour = 0:3, date = as.Date("2023-11-01"))
   temperature <- transform(hours, value = c(22, 27, 18, 22))
   humidity <- transform(hours, value = c(50, 35, 50, 70))
-  s <- comfort_summary(temperature, humidity)
+  s <- compute_comfort_summary(temperature, humidity)
   expect_equal(s$hours, 4)
   expect_equal(s$comfortable, 25) # only the first hour
   expect_equal(c(s$too_warm, s$too_cool, s$too_dry, s$too_humid), c(25, 25, 25, 25))
   # an hour without humidity does not count
-  expect_equal(comfort_summary(temperature, humidity[-4, ])$hours, 3)
+  expect_equal(compute_comfort_summary(temperature, humidity[-4, ])$hours, 3)
 })
 
 test_that("plot_comfort() draws a point per hour over the comfort zone", {

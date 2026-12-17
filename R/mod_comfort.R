@@ -78,7 +78,7 @@ mod_comfort_server <- function(id, dark_mode) {
       plot_comfort(drawable()$temperature, drawable()$humidity, dark_mode())
     })
     output$summary <- renderUI({
-      s <- comfort_summary(drawable()$temperature, drawable()$humidity)
+      s <- compute_comfort_summary(drawable()$temperature, drawable()$humidity)
       req(s$hours > 0)
       p(
         class = "text-muted",

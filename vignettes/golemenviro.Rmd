@@ -62,11 +62,11 @@ The first device has all the sensors of an Enviro+. The second, like an Enviro, 
 
 ## Time zone
 
-The functions show the times in the time zone of your R session, which `app_time_zone()` returns. The app shows them in the time zone given to `pimoroni()`, `"Europe/Bucharest"` by default. To see the same times as the app, set it at the start of the session:
+The functions show the times in the time zone of your R session, which `get_app_time_zone()` returns. The app shows them in the time zone given to `run_app()`, `"Europe/Bucharest"` by default. To see the same times as the app, set it at the start of the session:
 
 ```{r timezone}
 Sys.setenv(TZ = "Europe/Bucharest")
-app_time_zone()
+get_app_time_zone()
 ```
 
 ## Download the readings
@@ -151,8 +151,8 @@ plotly::layout(chart, title = "Temperature over the last week")
 
 ## Run the app
 
-`pimoroni()` starts the app with the servers you give it and opens it in your browser. Its `timezone` argument sets the time zone of the app:
+`run_app()` starts the app with the servers you give it and opens it in your browser. Its `timezone` argument sets the time zone of the app:
 
 ```{r app, eval = FALSE}
-pimoroni(prometheus_url = prometheus_url)
+run_app(prometheus_url = prometheus_url)
 ```

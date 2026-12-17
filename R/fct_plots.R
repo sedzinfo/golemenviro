@@ -84,14 +84,14 @@ metric_mid <- c(
 ##########################################################################################
 #
 ##########################################################################################
-#' @title The time zone of the app
-#' @description The one [pimoroni()] sets while the app runs, for the axis
-#' titles of the hours.
+#' @title Get the time zone of the app
+#' @description Gets the time zone [run_app()] sets while the app runs, for the
+#' axis titles of the hours.
 #' @return The name of the time zone, such as "Europe/Bucharest".
 #' @export
 #' @examples
-#' app_time_zone()
-app_time_zone <- function() {
+#' get_app_time_zone()
+get_app_time_zone <- function() {
   Sys.timezone()
 }
 ##########################################################################################
@@ -399,7 +399,7 @@ plot_daily_pattern <- function(hourly, variable, unit = "", mode = "light", mid 
       title = paste(variable, "by hour of the day"),
       xaxis = list(title = "", showgrid = FALSE, tickangle = -90, nticks = 12),
       yaxis = list(
-        title = paste0("Hour (", app_time_zone(), ")"),
+        title = paste0("Hour (", get_app_time_zone(), ")"),
         autorange = "reversed",
         tickvals = seq(0, 23, 1),
         ticktext = hours[seq(1, 24, 1)],
@@ -466,7 +466,7 @@ plot_average_day <- function(hourly, variable, unit = "", mode = "light") {
     ) |>
     plotly::layout(
       title = paste("A typical day of", variable),
-      xaxis = list(title = paste0("Hour (", app_time_zone(), ")"), tickvals = seq(0, 23, 1), ticktext = labels[seq(1, 24, 1)]),
+      xaxis = list(title = paste0("Hour (", get_app_time_zone(), ")"), tickvals = seq(0, 23, 1), ticktext = labels[seq(1, 24, 1)]),
       yaxis = list(title = unit),
       legend = list(orientation = "h", x = 0, xanchor = "left", yref = "container", y = 0, yanchor = "bottom"),
       margin = list(l = 80, r = 40, b = 80, t = 50)
@@ -531,8 +531,9 @@ plot_daily_means <- function(daily, variable, guideline, mode = "light") {
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Share of hours in and around the comfort zone
-#' @description Pairs the hourly averages of temperature and humidity by hour
+#' @title Compute the comfort summary
+#' @description Computes the share of hours in and around the comfort zone: it
+#' pairs the hourly averages of temperature and humidity by hour
 #' and counts how many hours fall inside the comfortable ranges, and how many
 #' are too warm, too cool, too dry or too humid (an hour can be both too warm
 #' and too dry).
@@ -547,9 +548,9 @@ plot_daily_means <- function(daily, variable, guideline, mode = "light") {
 #' hours <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:6)
 #' temperature <- transform(hours, value = 22 + 4 * sin((hour - 9) / 24 * 2 * pi))
 #' humidity <- transform(hours, value = 45 - 8 * sin((hour - 9) / 24 * 2 * pi))
-#' comfort_summary(temperature = temperature, humidity = humidity)
-comfort_summary <- function(temperature, humidity, temperature_range = c(20, 25), humidity_range = c(40, 60)) {
-  both <- comfort_pairs(temperature, humidity)
+#' compute_comfort_summary(temperature = temperature, humidity = humidity)
+compute_comfort_summary <- function(temperature, humidity, temperature_range = c(20, 25), humidity_range = c(40, 60)) {
+  both <- compute_comfort_pairs(temperature, humidity)
   share <- function(x) if (nrow(both)) 100 * mean(x) else NA_real_
   list(
     hours = nrow(both),
@@ -564,7 +565,8 @@ comfort_summary <- function(temperature, humidity, temperature_range = c(20, 25)
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Temperature and humidity of the same hours, side by side
+#' @title Compute temperature and humidity pairs
+#' @description Pairs the hourly averages of temperature and humidity by hour.
 #' @param temperature,humidity Data frames from [get_hourly()].
 #' @return A data frame with the columns `date`, `hour`, `temperature` and
 #'   `humidity`, only the hours with both readings.
@@ -574,9 +576,9 @@ comfort_summary <- function(temperature, humidity, temperature_range = c(20, 25)
 #' temperature <- data.frame(date = as.Date("2026-10-01"), hour = 0:2, value = c(20, 21, NA))
 #' humidity <- data.frame(date = as.Date("2026-10-01"), hour = 1:3, value = c(50, 55, 60))
 #' # Only hour 1 has both readings
-#' comfort_pairs(temperature = temperature, humidity = humidity)
+#' compute_comfort_pairs(temperature = temperature, humidity = humidity)
 #' }
-comfort_pairs <- function(temperature, humidity) {
+compute_comfort_pairs <- function(temperature, humidity) {
   both <- merge(
     stats::setNames(temperature[c("date", "hour", "value")], c("date", "hour", "temperature")),
     stats::setNames(humidity[c("date", "hour", "value")], c("date", "hour", "humidity")),
@@ -593,7 +595,7 @@ comfort_pairs <- function(temperature, humidity) {
 #' yellow, evening red), over a shaded box for the comfortable ranges. The
 #' title says how many of the hours were inside the box, and the corners name
 #' what lies that way: warm and dry, warm and humid, cool and dry, cool and humid.
-#' @inheritParams comfort_summary
+#' @inheritParams compute_comfort_summary
 #' @param mode `"light"` or `"dark"`, the mode of the app.
 #' @return A plotly object.
 #' @export
@@ -606,8 +608,8 @@ comfort_pairs <- function(temperature, humidity) {
 plot_comfort <- function(temperature, humidity, mode = "light",
                          temperature_range = c(20, 25), humidity_range = c(40, 60)) {
   dark <- identical(mode, "dark")
-  both <- comfort_pairs(temperature, humidity)
-  summary <- comfort_summary(temperature, humidity, temperature_range, humidity_range)
+  both <- compute_comfort_pairs(temperature, humidity)
+  summary <- compute_comfort_summary(temperature, humidity, temperature_range, humidity_range)
   hours <- sprintf("%02d:00", 0:23)
   hover <- paste0(
     format(both$date, "%a %d %b %Y"), ", ", hours[both$hour + 1], "<br>",

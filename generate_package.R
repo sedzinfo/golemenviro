@@ -26,7 +26,7 @@ system("R CMD Rd2pdf . --force --no-preview --output=golemenviro.pdf")
 if (.Platform$OS.type == "windows") shell.exec("golemenviro.pdf") else system("evince golemenviro.pdf")
 system("R CMD build . --resave-data")
 
-pimoroni(prometheus_url = c(
+run_app(prometheus_url = c(
   "http://pip1.crabdance.com:1507/api/v1/query_range",
   "http://pip1.crabdance.com:1505/api/v1/query_range"
 ))

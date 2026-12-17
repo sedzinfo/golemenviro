@@ -2505,7 +2505,7 @@
       "checksum": "87f9d4ec0ffedff42d9aa1a7e04c6c96"
     },
     "app.R": {
-      "checksum": "21edd34944eb20c6ab4fa6b729582fb7"
+      "checksum": "43731a6ee3e39a3f1b672b40546ba14d"
     },
     "CITATION.cff": {
       "checksum": "12caaf6c0df78cced1bc1596d941b3f1"
@@ -2535,7 +2535,7 @@
       "checksum": "0b1d20b5d8a4f148feb06a5dcb29480b"
     },
     "NAMESPACE": {
-      "checksum": "b3e2bb6ae7c889ae8fce837c375e41a1"
+      "checksum": "ee39bbaec283a4a9e127c5ca18510822"
     },
     "R/_disable_autoload.R": {
       "checksum": "1178c335d6c11555fd1c4ec6098dfee6"
@@ -2547,40 +2547,40 @@
       "checksum": "d497ab8f15806942aa41fb37f6d5a311"
     },
     "R/app_ui.R": {
-      "checksum": "cc50bfc9de2d146bd218a6e0144de617"
+      "checksum": "5674097d90ddd01247e30315b5aea937"
     },
     "R/fct_data.R": {
-      "checksum": "3467a2a26a11f4c49bf0151258331212"
+      "checksum": "2d5b55549df053c72e4dba6a1b40e845"
     },
     "R/fct_plots.R": {
-      "checksum": "1aa303563016875eb37d3ffe092c8ef9"
+      "checksum": "3a6cff8990bfff56ea1cfb41518abcdb"
     },
     "R/mod_about.R": {
-      "checksum": "27c6381ae0511bcea02d24baea5da0a3"
+      "checksum": "a4a4105a6a0f58f461c27c0e7f9e73ba"
     },
     "R/mod_air_quality.R": {
-      "checksum": "44801ea18ad226b5de033bfef487bec0"
+      "checksum": "4824fec49016fa168c9ae52d1e89fb9e"
     },
     "R/mod_comfort.R": {
-      "checksum": "baa01781b6580ca5bde35df5aad018bb"
+      "checksum": "2f5038b5539578d8315c94da3397d78b"
     },
     "R/mod_current.R": {
       "checksum": "1d4d8e306a60a6d2ebe680d846253e70"
     },
     "R/mod_daily_pattern.R": {
-      "checksum": "497514b93b9d86124d887e3a193676e7"
+      "checksum": "e711123b9627f2f24b6cbccfe9e0e66e"
     },
     "R/mod_timeseries.R": {
-      "checksum": "74ff1029372f8b7cb4590dea21e8da93"
+      "checksum": "699b6bd104a3921f171677e4e5411dc1"
     },
     "R/run_app.R": {
-      "checksum": "2d07992a80432b1e37c5388db7fe11a2"
+      "checksum": "479d03c6b87159c61add0d6924fba713"
     },
     "R/utils_analytics.R": {
       "checksum": "925022e76ef1449b5241a2b1c39ae256"
     },
     "TODO.md": {
-      "checksum": "dbddaa60179dce97fddd37570742e009"
+      "checksum": "842118d298c615975c2934046cff5806"
     }
   },
   "users": null

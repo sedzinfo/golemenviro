@@ -41,12 +41,21 @@ an error.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-golemenviro:::query_prometheus(
+# in try(), as it stops with an error when the server cannot be reached
+try(golemenviro:::query_prometheus(
   urlq = "http://pip1.crabdance.com:1507/api/v1/query_range", metric = "temperature",
   start_time = format(Sys.time() - 3600, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
   end_time = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-  step = "1m"
-)
-} # }
+  step = "10m"
+))
+#> [[1]]
+#>      [,1]         [,2]                
+#> [1,] "1797509235" "24.54475116875585" 
+#> [2,] "1797509835" "24.527968804934062"
+#> [3,] "1797510435" "24.748039678490954"
+#> [4,] "1797511035" "24.552984027647312"
+#> [5,] "1797511635" "24.788254127676282"
+#> [6,] "1797512235" "24.684393225523763"
+#> [7,] "1797512835" "24.674260461130416"
+#> 
 ```

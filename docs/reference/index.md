@@ -2,12 +2,12 @@
 
 ## All functions
 
-- [`app_time_zone()`](https://sedzinfo.github.io/golemenviro/reference/app_time_zone.md)
-  : The time zone of the app
 - [`blue_steps`](https://sedzinfo.github.io/golemenviro/reference/blue_steps.md)
   : Steps of one blue, from light to dark
-- [`comfort_summary()`](https://sedzinfo.github.io/golemenviro/reference/comfort_summary.md)
-  : Share of hours in and around the comfort zone
+- [`compute_comfort_summary()`](https://sedzinfo.github.io/golemenviro/reference/compute_comfort_summary.md)
+  : Compute the comfort summary
+- [`get_app_time_zone()`](https://sedzinfo.github.io/golemenviro/reference/get_app_time_zone.md)
+  : Get the time zone of the app
 - [`get_daily()`](https://sedzinfo.github.io/golemenviro/reference/get_daily.md)
   : Get the daily averages of one sensor
 - [`get_data()`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)
@@ -16,8 +16,6 @@
   : Get the hourly averages of one sensor
 - [`metric_mid`](https://sedzinfo.github.io/golemenviro/reference/metric_mid.md)
   : The value colored white in the daily pattern of each metric
-- [`pimoroni()`](https://sedzinfo.github.io/golemenviro/reference/pimoroni.md)
-  : Run the Pimoroni Enviro app
 - [`plot_average_day()`](https://sedzinfo.github.io/golemenviro/reference/plot_average_day.md)
   : A typical day of one sensor
 - [`plot_comfort()`](https://sedzinfo.github.io/golemenviro/reference/plot_comfort.md)
@@ -32,6 +30,8 @@
   : Plot Time Series
 - [`red_steps`](https://sedzinfo.github.io/golemenviro/reference/red_steps.md)
   : Steps of one red, from light to dark
+- [`run_app()`](https://sedzinfo.github.io/golemenviro/reference/run_app.md)
+  : Run the Pimoroni Enviro app
 - [`symbol_mean`](https://sedzinfo.github.io/golemenviro/reference/symbol_mean.md)
   [`symbol_sd`](https://sedzinfo.github.io/golemenviro/reference/symbol_mean.md)
   [`degrees_celsius`](https://sedzinfo.github.io/golemenviro/reference/symbol_mean.md)

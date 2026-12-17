@@ -40,8 +40,14 @@ server cannot be reached.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-get_daily(urlq = url, metric = "PM25", days = 30)
-} # }
+daily <- get_daily(urlq = url, metric = "PM25", days = 30)
+head(daily)
+#>         date     value hours
+#> 1 2026-11-17 19.787500    24
+#> 2 2026-11-18 11.553472    24
+#> 3 2026-11-19 19.131944    24
+#> 4 2026-11-20 16.123611    24
+#> 5 2026-11-21  3.377083    24
+#> 6 2026-11-22  5.607851    24
 ```

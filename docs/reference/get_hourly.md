@@ -39,8 +39,14 @@ cannot be reached.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-get_hourly(urlq = url, metric = "temperature", days = 7)
-} # }
+hourly <- get_hourly(urlq = url, metric = "temperature", days = 7)
+head(hourly)
+#>         date hour    value
+#> 1 2026-12-10   14 22.05340
+#> 2 2026-12-10   15 21.96131
+#> 3 2026-12-10   16 21.94262
+#> 4 2026-12-10   17 21.90550
+#> 5 2026-12-10   18 21.83919
+#> 6 2026-12-10   19 21.44937
 ```

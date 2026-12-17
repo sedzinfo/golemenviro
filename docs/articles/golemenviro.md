@@ -17,9 +17,17 @@ Health Organization.
 
 ## Install and load the package
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemenviro"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemenviro`](https://sedzinfo.github.io/golemenviro/)`)`
+install.packages("golemenviro",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
+
+``` r
+
+library(golemenviro)
+```
 
 ## The servers
 
@@ -29,7 +37,13 @@ which reads its sensors, and a Prometheus server, which collects and
 keeps the readings. The functions take the `query_range` address of that
 server. The two servers of the live app need no API key or password:
 
-`prometheus_url`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(`` `` ``"http://pip1.crabdance.com:1507/api/v1/query_range"``,`` `` ``"http://pip1.crabdance.com:1505/api/v1/query_range"`` ``)`
+``` r
+
+prometheus_url <- c(
+  "http://pip1.crabdance.com:1507/api/v1/query_range",
+  "http://pip1.crabdance.com:1505/api/v1/query_range"
+)
+```
 
 The first device has all the sensors of an Enviro+. The second, like an
 Enviro, has no gas or particle sensors. The
@@ -39,13 +53,18 @@ set up a device of your own.
 ## Time zone
 
 The functions show the times in the time zone of your R session, which
-[`app_time_zone()`](https://sedzinfo.github.io/golemenviro/reference/app_time_zone.md)
+[`get_app_time_zone()`](https://sedzinfo.github.io/golemenviro/reference/get_app_time_zone.md)
 returns. The app shows them in the time zone given to
-[`pimoroni()`](https://sedzinfo.github.io/golemenviro/reference/pimoroni.md),
+[`run_app()`](https://sedzinfo.github.io/golemenviro/reference/run_app.md),
 `"Europe/Bucharest"` by default. To see the same times as the app, set
 it at the start of the session:
 
-[`Sys.setenv`](https://rdrr.io/r/base/Sys.setenv.html)`(``TZ ``=`` ``"Europe/Bucharest"``)`` `[`app_time_zone`](https://sedzinfo.github.io/golemenviro/reference/app_time_zone.md)`(``)`` ``#> [1] "Europe/Bucharest"`
+``` r
+
+Sys.setenv(TZ = "Europe/Bucharest")
+get_app_time_zone()
+#> [1] "Europe/Bucharest"
+```
 
 ## Download the readings
 
@@ -53,7 +72,17 @@ it at the start of the session:
 downloads the readings of all the sensors of one server, by default over
 the last 7 days:
 
-`week`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``urlq ``=`` ``prometheus_url``[``1``]``)`` `[`names`](https://rdrr.io/r/base/names.html)`(``week``)`` ``#> [1] "Date" "Timestamp" "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``week``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"Temperature"``, ``"Humidity"``, ``"Pressure"``, ``"PM2.5"``)``]``, ``3``)`` ``#> Date Temperature Humidity Pressure PM2.5`` ``#> 998 2026-12-12 22:37:45 24.95671 33.97275 1003.332 6`` ``#> 999 2026-12-12 22:47:50 25.08970 34.21611 1003.436 5`` ``#> 1000 2026-12-12 22:57:55 25.04252 34.62834 1003.654 5`
+``` r
+
+week <- get_data(urlq = prometheus_url[1])
+names(week)
+#>  [1] "Date"        "Timestamp"   "Temperature" "Humidity"    "Pressure"    "Lux"         "Proximity"   "NH3"         "Reducing"    "Oxidising"   "PM1"         "PM2.5"       "PM10"
+tail(week[, c("Date", "Temperature", "Humidity", "Pressure", "PM2.5")], 3)
+#>                     Date Temperature Humidity Pressure PM2.5
+#> 998  2026-12-17 14:40:33    24.57167 29.97805 1016.941    11
+#> 999  2026-12-17 14:50:38    24.54918 30.03415 1016.869    11
+#> 1000 2026-12-17 15:00:43    24.59225 30.02216 1016.888    10
+```
 
 It returns about 1,000 rows: over 7 days, a reading every 10 minutes.
 `Date` is the time of the reading and `Timestamp` the same time in
@@ -63,7 +92,11 @@ Sensors whose readings never change are left out, as the device does not
 have them. The second server has no columns for the gases and the
 particles:
 
-[`names`](https://rdrr.io/r/base/names.html)`(`[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``urlq ``=`` ``prometheus_url``[``2``]``)``)`` ``#> [1] "Date" "Timestamp" "Temperature" "Humidity" "Pressure" "Lux" "Proximity"`
+``` r
+
+names(get_data(urlq = prometheus_url[2]))
+#> [1] "Date"        "Timestamp"   "Temperature" "Humidity"    "Pressure"    "Lux"         "Proximity"
+```
 
 When a server cannot be reached, or sends no data,
 [`get_data()`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)
@@ -75,7 +108,10 @@ returns `NULL` with a message.
 draws the last reading of one sensor as a gauge, as the Current tab
 does. `variable` is the name of its column:
 
-[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``data ``=`` ``week``, variable ``=`` ``"Temperature"``)`
+``` r
+
+plot_gauge(data = week, variable = "Temperature")
+```
 
 The big number is the last reading, and the small one under it its
 difference from the reference point, the thin line across the gauge. The
@@ -87,7 +123,10 @@ World Health Organization for the average of a day. PM1, which has none,
 gets that of PM2.5. A note under the gauges of the particles and the
 gases says what they measure:
 
-[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``data ``=`` ``week``, variable ``=`` ``"PM2.5"``)`
+``` r
+
+plot_gauge(data = week, variable = "PM2.5")
+```
 
 The gas and proximity sensors have no fixed scale, so their gauge is
 scaled to all the readings you pass: from the lowest to the highest,
@@ -95,7 +134,10 @@ widened by one standard deviation. The green band is the mean plus or
 minus one standard deviation, and the reference point is the mean. The
 app passes the last 7 days, as here:
 
-[`plot_gauge`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)`(``data ``=`` ``week``, variable ``=`` ``"Reducing"``)`
+``` r
+
+plot_gauge(data = week, variable = "Reducing")
+```
 
 ## Time series
 
@@ -106,7 +148,10 @@ last reading, the mean (μ), the minimum and maximum, the standard
 deviation (σ), the range, and the first and last day. `scale` is the
 title of the y axis:
 
-[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``data ``=`` ``week``, variable ``=`` ``"Temperature"``, scale ``=`` ``degrees_celsius``)`
+``` r
+
+plot_time_series(data = week, variable = "Temperature", scale = degrees_celsius)
+```
 
 `degrees_celsius` and `micrograms_m3` hold the units with their special
 characters, as `symbol_mean` and `symbol_sd` hold μ and σ.
@@ -122,7 +167,13 @@ For another period, pass its start, and its end if not now, with
 returns about 1,000 readings, so a chart of a year is as light as one of
 a week:
 
-`a_year_ago`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`` ``-`` ``365`` ``*`` ``24`` ``*`` ``60`` ``*`` ``60`` ``start_time`` ``<-`` `[`format`](https://rdrr.io/r/base/format.html)`(``a_year_ago``, ``"%Y-%m-%dT%H:%M:%SZ"``, tz ``=`` ``"UTC"``)`` ``year`` ``<-`` `[`get_data`](https://sedzinfo.github.io/golemenviro/reference/get_data.md)`(``start_time ``=`` ``start_time``, urlq ``=`` ``prometheus_url``[``1``]``)`` `[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``data ``=`` ``year``, variable ``=`` ``"PM2.5"``, scale ``=`` ``micrograms_m3``)`
+``` r
+
+a_year_ago <- Sys.time() - 365 * 24 * 60 * 60
+start_time <- format(a_year_ago, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+year <- get_data(start_time = start_time, urlq = prometheus_url[1])
+plot_time_series(data = year, variable = "PM2.5", scale = micrograms_m3)
+```
 
 From about 6 weeks on, the readings are an hour or more apart, and each
 is the average of the readings since the previous one, so short spikes
@@ -135,16 +186,26 @@ The charts are plotly objects, so the functions of the plotly and
 htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
-`chart`` ``<-`` `[`plot_time_series`](https://sedzinfo.github.io/golemenviro/reference/plot_time_series.md)`(``data ``=`` ``week``, variable ``=`` ``"Temperature"``, scale ``=`` ``degrees_celsius``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"temperature.html"``)`
+``` r
+
+chart <- plot_time_series(data = week, variable = "Temperature", scale = degrees_celsius)
+htmlwidgets::saveWidget(chart, "temperature.html")
+```
 
 To change the layout, for example the title:
 
-`plotly``::``layout``(``chart``, title ``=`` ``"Temperature over the last week"``)`
+``` r
+
+plotly::layout(chart, title = "Temperature over the last week")
+```
 
 ## Run the app
 
-[`pimoroni()`](https://sedzinfo.github.io/golemenviro/reference/pimoroni.md)
+[`run_app()`](https://sedzinfo.github.io/golemenviro/reference/run_app.md)
 starts the app with the servers you give it and opens it in your
 browser. Its `timezone` argument sets the time zone of the app:
 
-[`pimoroni`](https://sedzinfo.github.io/golemenviro/reference/pimoroni.md)`(``prometheus_url ``=`` ``prometheus_url``)`
+``` r
+
+run_app(prometheus_url = prometheus_url)
+```

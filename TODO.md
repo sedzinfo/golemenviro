@@ -12,4 +12,3 @@
 
 ## Site
 
-- `docs/` (the pkgdown site) still shows the old names until its next build. The build will leave the old reference pages behind, for you to decide about: `docs/reference/pimoroni.html`, `docs/reference/app_time_zone.html`, `docs/reference/comfort_summary.html`.

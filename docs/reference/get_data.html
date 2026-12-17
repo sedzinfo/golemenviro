@@ -17,7 +17,7 @@ show up as noise; otherwise it is the reading at that time."><meta property="og:
 
     <a class="navbar-brand me-2" href="../index.html">golemenviro</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,7 @@ show up as noise; otherwise it is the reading at that time."><meta property="og:
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/daily-pattern.html">Daily pattern and comfort</a></li>
     <li><a class="dropdown-item" href="../articles/air-quality.html">Air quality</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><a class="external-link nav-link" href="https://sedzinfo-golemenviro.share.connect.posit.cloud/" aria-label="Open the live app"><span class="fa fas fa-play"></span> live app</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://sedzinfo.github.io/" aria-label="sedzinfo home page"><span class="fa fas fa-house"></span> home</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/sedzinfo/golemenviro" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
@@ -102,21 +103,21 @@ out, as the device does not have them.</p>
 <span class="r-in"><span><span class="va">filtered_df</span> <span class="op">&lt;-</span> <span class="fu">get_data</span><span class="op">(</span>start_time <span class="op">=</span> <span class="va">start_time</span>, end_time <span class="op">=</span> <span class="va">end_time</span>, urlq <span class="op">=</span> <span class="va">prometheus_url</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">filtered_df</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  Date  Timestamp Temperature Humidity Pressure Lux Proximity</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-05 23:03:49 1796504629    26.71598 30.38262 1018.355   0        43</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-05 23:13:54 1796505234    26.38372 32.68982 1018.389   0        39</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2026-12-05 23:23:59 1796505839    25.96663 34.48847 1018.367   0        40</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-12-05 23:34:04 1796506444    25.60212 34.38838 1018.374   0        42</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-12-05 23:44:09 1796507049    25.37922 34.63208 1018.438   0        33</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-12-05 23:54:14 1796507654    25.11632 34.81163 1018.364   0        37</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-10 15:07:06 1796908026    21.49163 41.95252 1009.123   0        39</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-10 15:17:11 1796908631    21.55066 41.84255 1009.071   0        44</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2026-12-10 15:27:16 1796909236    21.49550 42.10909 1008.987   0        35</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-12-10 15:37:21 1796909841    21.53453 42.03385 1008.907   0        41</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-12-10 15:47:26 1796910446    21.48228 41.63359 1008.995   0        42</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-12-10 15:57:31 1796911051    21.44938 41.80744 1008.859   0        39</span>
 <span class="r-in"><span><span class="va">filtered_df</span> <span class="op">&lt;-</span> <span class="fu">get_data</span><span class="op">(</span>start_time <span class="op">=</span> <span class="va">start_time</span>, end_time <span class="op">=</span> <span class="va">end_time</span>, urlq <span class="op">=</span> <span class="va">prometheus_url</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">filtered_df</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  Date  Timestamp Temperature Humidity Pressure Lux Proximity      NH3 Reducing Oxidising PM1 PM2.5 PM10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-05 23:03:49 1796504629    23.23352 31.24723 1017.379   0         6 91016.71 303314.6  108239.3  34    47   48</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-05 23:13:54 1796505234    23.45295 30.59977 1017.400   0         4 93288.09 316346.1  111391.3  32    41   41</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2026-12-05 23:23:59 1796505839    23.32155 31.72835 1017.352   0        12 90426.98 304365.6  107232.9  29    40   40</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-12-05 23:34:04 1796506444    23.32503 32.39939 1017.333   0        11 88516.13 298659.9  104809.3  30    39   39</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-12-05 23:44:09 1796507049    23.46119 32.33643 1017.447   0        11 88072.50 302791.4  104338.4  30    40   40</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-12-05 23:54:14 1796507654    23.51122 32.52988 1017.366   0         8 88114.64 305422.8  104260.2  27    35   35</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-10 15:07:06 1796908026    21.84473 38.52217 1007.870   0        12 85955.93 322494.6  108678.4  15    20   21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-10 15:17:11 1796908631    22.06068 38.13024 1007.785   0        13 86099.19 323368.7  109009.2  16    21   21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2026-12-10 15:27:16 1796909236    21.95999 38.16344 1007.753   0         4 86283.82 324100.3  108981.6  15    20   21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-12-10 15:37:21 1796909841    21.97740 38.11375 1007.670   0        13 86427.75 324540.5  109036.8  15    18   18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-12-10 15:47:26 1796910446    21.86531 38.28490 1007.790   0         9 86510.12 325129.2  109341.4  15    18   18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-12-10 15:57:31 1796911051    21.91408 38.18555 1007.628   0         7 86427.75 324834.6  109369.1  16    19   19</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

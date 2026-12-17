@@ -9,7 +9,7 @@ reading of each sensor."><meta property="og:image" content="https://sedzinfo.git
 
     <a class="navbar-brand me-2" href="../index.html">golemenviro</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,6 +24,7 @@ reading of each sensor."><meta property="og:image" content="https://sedzinfo.git
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/daily-pattern.html">Daily pattern and comfort</a></li>
     <li><a class="dropdown-item" href="../articles/air-quality.html">Air quality</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><a class="external-link nav-link" href="https://sedzinfo-golemenviro.share.connect.posit.cloud/" aria-label="Open the live app"><span class="fa fas fa-play"></span> live app</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://sedzinfo.github.io/" aria-label="sedzinfo home page"><span class="fa fas fa-house"></span> home</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/sedzinfo/golemenviro" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
@@ -69,12 +70,83 @@ reading of each sensor.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="st">"http://pip1.crabdance.com:1507/api/v1/query_range"</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="st">"http://pip1.crabdance.com:1507/api/v1/query_range"</span></span></span>
 <span class="r-in"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="fu">golemenviro</span><span class="fu">:::</span><span class="fu">mod_current_ui</span><span class="op">(</span>id <span class="op">=</span> <span class="st">"current"</span>, prometheus_url <span class="op">=</span> <span class="va">url</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div class="container-fluid"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div class="row"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-8"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="form-group shiny-input-container" style="width:600px;"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;label class="control-label" id="current-server_gauge-label" for="current-server_gauge"&gt;Server&lt;/label&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;select id="current-server_gauge" class="shiny-input-select"&gt;&lt;option value="http://pip1.crabdance.com:1507/api/v1/query_range" selected&gt;http://pip1.crabdance.com:1507/api/v1/query_range&lt;/option&gt;&lt;/select&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;script type="application/json" data-for="current-server_gauge" data-nonempty=""&gt;{"plugins":["selectize-plugin-a11y"]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div id="current-last_date" class="shiny-html-output"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div class="row"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div class="plotly html-widget html-widget-output shiny-report-size shiny-report-theme html-fill-item" id="current-gauge_temperature" style="width:100%;height:400px;"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div class="plotly html-widget html-widget-output shiny-report-size shiny-report-theme html-fill-item" id="current-gauge_humidity" style="width:100%;height:400px;"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div class="plotly html-widget html-widget-output shiny-report-size shiny-report-theme html-fill-item" id="current-gauge_pressure" style="width:100%;height:400px;"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="current-gauge_nh3" class="shiny-html-output"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="current-gauge_reducing" class="shiny-html-output"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="current-gauge_oxidising" class="shiny-html-output"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="current-gauge_pm1" class="shiny-html-output"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="current-gauge_pm25" class="shiny-html-output"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="current-gauge_pm10" class="shiny-html-output"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div class="plotly html-widget html-widget-output shiny-report-size shiny-report-theme html-fill-item" id="current-gauge_lux" style="width:100%;height:400px;"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="col-sm-4"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="sensor-box"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div class="plotly html-widget html-widget-output shiny-report-size shiny-report-theme html-fill-item" id="current-gauge_proximity" style="width:100%;height:400px;"&gt;&lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

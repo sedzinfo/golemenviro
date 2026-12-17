@@ -8,7 +8,7 @@ a dark mode, switched by the button at the right of the navbar.
 ## Usage
 
 ``` r
-pimoroni(
+run_app(
   prometheus_url,
   timezone = "Europe/Bucharest",
   analytics = FALSE,
@@ -66,14 +66,14 @@ pimoroni(
 ## Value
 
 A [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html)
-object. Printing it, or calling `pimoroni()` at the console, opens the
+object. Printing it, or calling `run_app()` at the console, opens the
 app in the browser.
 
 ## Examples
 
 ``` r
 if (interactive()) {
-  pimoroni(prometheus_url = c(
+  run_app(prometheus_url = c(
     "http://pip1.crabdance.com:1507/api/v1/query_range",
     "http://pip1.crabdance.com:1505/api/v1/query_range"
   ))

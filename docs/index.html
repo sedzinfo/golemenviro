@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="index.html">golemenviro</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,7 @@
     <li><a class="dropdown-item" href="articles/air-quality.html">Air quality</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><a class="external-link nav-link" href="https://sedzinfo-golemenviro.share.connect.posit.cloud/" aria-label="Open the live app"><span class="fa fas fa-play"></span> live app</a></li>
@@ -127,7 +128,7 @@
 <p>The <a href="https://github.com/sedzinfo/golemenviro/releases/tag/latest" class="external-link">latest release</a> has the source tarball and the PDF manual, rebuilt from <code>main</code> on every change:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span>   <span class="co"># once</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"url::https://github.com/sedzinfo/golemenviro/releases/download/latest/golemenviro_0.0.0.9000.tar.gz"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"url::https://github.com/sedzinfo/golemenviro/releases/download/latest/golemenviro_0.1.0.tar.gz"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="from-a-clone-of-the-repository">From a clone of the repository<a class="anchor" aria-label="anchor" href="#from-a-clone-of-the-repository"></a>
@@ -145,7 +146,7 @@
 </h2>
 <pre><code><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://sedzinfo.github.io/golemenviro/">golemenviro</a></span><span class="op">)</span></span></code></pre>
 <p>substitute the url from your prometheus server</p>
-<pre><code><span><span class="fu"><a href="reference/pimoroni.html">pimoroni</a></span><span class="op">(</span>prometheus_url<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"http://pip1.crabdance.com:1507/api/v1/query_range"</span>,<span class="st">"http://pip1.crabdance.com:1505/api/v1/query_range"</span><span class="op">)</span><span class="op">)</span></span></code></pre>
+<pre><code><span><span class="fu"><a href="reference/run_app.html">run_app</a></span><span class="op">(</span>prometheus_url<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"http://pip1.crabdance.com:1507/api/v1/query_range"</span>,<span class="st">"http://pip1.crabdance.com:1505/api/v1/query_range"</span><span class="op">)</span><span class="op">)</span></span></code></pre>
 <p>When a server cannot be reached, its gauges and charts say so instead of showing an error, and <code><a href="reference/get_data.html">get_data()</a></code> returns <code>NULL</code> with a message.</p>
 </div>
 <div class="section level2">
@@ -197,7 +198,7 @@
 <div class="section level3">
 <h3 id="deploying-to-posit-connect-cloud">Deploying to Posit Connect Cloud<a class="anchor" aria-label="anchor" href="#deploying-to-posit-connect-cloud"></a>
 </h3>
-<p>The live app runs on Posit Connect Cloud, which deploys it from this GitHub repository using <code>manifest.json</code>. <code>app.R</code> starts the app with the two servers above; change them there for your own. It also sets <code>analytics = TRUE</code>, which adds the cookie banner of the sedzinfo.github.io sites and, once a visitor accepts, Google Analytics; <code><a href="reference/pimoroni.html">pimoroni()</a></code> leaves them out unless asked, so running the app yourself sends nothing. Whenever you add or remove files or change the packages the app uses, regenerate <code>manifest.json</code> from the package folder with <code>rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")</code> (the command is commented at the bottom of <code>app.R</code>) and push it with the other changes. <code>.rscignore</code> keeps the manifest to the files the app needs.</p>
+<p>The live app runs on Posit Connect Cloud, which deploys it from this GitHub repository using <code>manifest.json</code>. <code>app.R</code> starts the app with the two servers above; change them there for your own. It also sets <code>analytics = TRUE</code>, which adds the cookie banner of the sedzinfo.github.io sites and, once a visitor accepts, Google Analytics; <code><a href="reference/run_app.html">run_app()</a></code> leaves them out unless asked, so running the app yourself sends nothing. Whenever you add or remove files or change the packages the app uses, regenerate <code>manifest.json</code> from the package folder with <code>rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")</code> (the command is commented at the bottom of <code>app.R</code>) and push it with the other changes. <code>.rscignore</code> keeps the manifest to the files the app needs.</p>
 <hr>
 <p><a href="https://sedzinfo.r-universe.dev/golemenviro" class="external-link"><img src="https://sedzinfo.r-universe.dev/golemenviro/badges/version" alt="R-universe"></a> <img src="https://img.shields.io/github/stars/sedzinfo/golemenviro" alt="Stars"><img src="https://img.shields.io/github/watchers/sedzinfo/golemenviro" alt="Watchers"><img src="https://img.shields.io/github/repo-size/sedzinfo/golemenviro" alt="Repo Size"><img src="https://img.shields.io/github/issues/sedzinfo/golemenviro" alt="Open Issues"><img src="https://img.shields.io/github/forks/sedzinfo/golemenviro" alt="Forks"><img src="https://img.shields.io/github/last-commit/sedzinfo/golemenviro" alt="Last Commit"><img src="https://img.shields.io/github/contributors/sedzinfo/golemenviro" alt="Contributors"><img src="https://img.shields.io/github/license/sedzinfo/golemenviro" alt="License"><img src="https://img.shields.io/github/actions/workflow/status/sedzinfo/golemenviro/build-tarball.yml" alt="Workflow Status"><img src="https://github.com/sedzinfo/golemenviro/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></p>
 </div>

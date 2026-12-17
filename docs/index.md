@@ -58,7 +58,13 @@ installs the packages golemenviro needs.
 
 #### From R-universe (recommended)
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"golemenviro"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
+
+install.packages(
+  "golemenviro",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 [R-universe](https://sedzinfo.r-universe.dev/golemenviro) builds
 golemenviro from this repository after every change, ready to install on
@@ -66,7 +72,11 @@ Windows, macOS and Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/golemenviro"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("sedzinfo/golemenviro")
+```
 
 #### From the release tarball
 
@@ -75,7 +85,11 @@ release](https://github.com/sedzinfo/golemenviro/releases/tag/latest)
 has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/golemenviro/releases/download/latest/golemenviro_0.0.0.9000.tar.gz"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("url::https://github.com/sedzinfo/golemenviro/releases/download/latest/golemenviro_0.1.0.tar.gz")
+```
 
 #### From a clone of the repository
 
@@ -86,7 +100,11 @@ plain clone with [Git](https://git-scm.com/downloads) has everything:
 git clone https://github.com/sedzinfo/golemenviro.git
 ```
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/golemenviro"``)`
+``` r
+
+install.packages("pak")   # once
+pak::local_install("path/to/golemenviro")
+```
 
 ## Usage
 
@@ -94,7 +112,7 @@ git clone https://github.com/sedzinfo/golemenviro.git
 
 substitute the url from your prometheus server
 
-    pimoroni(prometheus_url=c("http://pip1.crabdance.com:1507/api/v1/query_range","http://pip1.crabdance.com:1505/api/v1/query_range"))
+    run_app(prometheus_url=c("http://pip1.crabdance.com:1507/api/v1/query_range","http://pip1.crabdance.com:1505/api/v1/query_range"))
 
 When a server cannot be reached, its gauges and charts say so instead of
 showing an error, and
@@ -173,7 +191,7 @@ GitHub repository using `manifest.json`. `app.R` starts the app with the
 two servers above; change them there for your own. It also sets
 `analytics = TRUE`, which adds the cookie banner of the
 sedzinfo.github.io sites and, once a visitor accepts, Google Analytics;
-[`pimoroni()`](https://sedzinfo.github.io/golemenviro/reference/pimoroni.md)
+[`run_app()`](https://sedzinfo.github.io/golemenviro/reference/run_app.md)
 leaves them out unless asked, so running the app yourself sends nothing.
 Whenever you add or remove files or change the packages the app uses,
 regenerate `manifest.json` from the package folder with

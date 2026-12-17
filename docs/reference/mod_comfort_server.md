@@ -29,11 +29,17 @@ None. Called for its side effect of registering the module server.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# inside app_server():
-mod_comfort_server(
-  id = "comfort",
-  dark_mode = reactive(if (isTRUE(input$dark_mode)) "dark" else "light")
+if (FALSE) { # interactive()
+# the module on a page of its own, without the styles of the app
+url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
+ui <- shiny::fluidPage(
+  golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url)
 )
-} # }
+server <- function(input, output, session) {
+  golemenviro:::mod_comfort_server(
+    id = "comfort", dark_mode = shiny::reactive("light")
+  )
+}
+shiny::shinyApp(ui = ui, server = server)
+}
 ```

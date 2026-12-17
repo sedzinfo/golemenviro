@@ -9,7 +9,7 @@ their numbers, from about_text()."><meta property="og:image" content="https://se
 
     <a class="navbar-brand me-2" href="../index.html">golemenviro</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,6 +24,7 @@ their numbers, from about_text()."><meta property="og:image" content="https://se
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/daily-pattern.html">Daily pattern and comfort</a></li>
     <li><a class="dropdown-item" href="../articles/air-quality.html">Air quality</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><a class="external-link nav-link" href="https://sedzinfo-golemenviro.share.connect.posit.cloud/" aria-label="Open the live app"><span class="fa fas fa-play"></span> live app</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://sedzinfo.github.io/" aria-label="sedzinfo home page"><span class="fa fas fa-house"></span> home</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/sedzinfo/golemenviro" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
@@ -65,9 +66,115 @@ their numbers, from <code><a href="about_text.html">about_text()</a></code>.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span><span class="fu">golemenviro</span><span class="fu">:::</span><span class="fu">mod_about_ui</span><span class="op">(</span>id <span class="op">=</span> <span class="st">"about"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span><span class="fu">golemenviro</span><span class="fu">:::</span><span class="fu">mod_about_ui</span><span class="op">(</span>id <span class="op">=</span> <span class="st">"about"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div class="container-fluid"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div class="about"&gt;&lt;p&gt;This app shows the readings of Pimoroni Enviro and Enviro+ sensor boards on a Raspberry Pi, as their Prometheus servers keep them. Each server in the Server box at the top of a tab is one device. Times are in Europe/Athens.&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;p&gt;&lt;strong&gt;On this page:&lt;/strong&gt; &lt;a href="#about-current"&gt;Current&lt;/a&gt; · &lt;a href="#about-timeseries"&gt;Time Series&lt;/a&gt; · &lt;a href="#about-pattern"&gt;Daily Pattern&lt;/a&gt; · &lt;a href="#about-comfort"&gt;Comfort&lt;/a&gt; · &lt;a href="#about-airquality"&gt;Air Quality&lt;/a&gt; · &lt;a href="#about-sensors"&gt;The sensors&lt;/a&gt; · &lt;a href="#about-data"&gt;Data&lt;/a&gt;&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;h3 id="about-current"&gt;Current&lt;/h3&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;p&gt;A gauge per sensor with its last reading. &lt;strong&gt;Last reading&lt;/strong&gt; above them says when it was taken; it turns red when it is more than 30 minutes old, as the device may have stopped sending. The gauges are updated every 5 minutes while the page is open.&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The &lt;strong&gt;big number&lt;/strong&gt; is the last reading. The small one under it is its difference from the reference point, the thin line across the gauge.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The &lt;strong&gt;green band&lt;/strong&gt; is a comfortable or recommended range: 20–25 °C, 40–60% humidity, 1,010–1,015 hPa and 1,000–1,500 lux. For particles it is the 24-hour guideline of the World Health Organization (2021): up to 15 µg/m³ for PM2.5, and for PM1, which has no guideline of its own, and up to 45 µg/m³ for PM10. The guidelines are for 24-hour averages, so a single reading above them, such as while cooking, is not yet a breach; the Air Quality tab compares the averages of whole days with them.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;Proximity and the three gases&lt;/strong&gt; have no fixed scale: their gauges cover the last 7 days, from the lowest reading minus one standard deviation to the highest plus one. The green band is the mean ± one standard deviation and the reference point is the mean, so a reading in the band is usual for that device and one outside it is not.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;h3 id="about-timeseries"&gt;Time Series&lt;/h3&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;p&gt;A chart of the sensor you pick over the period you pick, with about 1,000 points: for 1 week a point every 10 minutes. The readings of all the sensors are downloaded together, so picking another sensor draws it straight away. Up to 1 month, each point is the reading at that moment; from 3 months on, the points are 2 or more hours apart and each is the average of the readings in its step, so short spikes are averaged away.&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;Smoothing&lt;/strong&gt; is the mean of 30 points centered on each point: about 5 hours for 1 week, 11 days for 1 year.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;Mean&lt;/strong&gt; is the mean of the whole period.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The &lt;strong&gt;summary&lt;/strong&gt; on the right gives the last reading, the mean (μ), the minimum and maximum, the standard deviation (σ), how far readings typically are from the mean, the range (maximum − minimum), and the first and last day.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The button at the bottom right of the chart shows it full screen.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;h3 id="about-pattern"&gt;Daily Pattern&lt;/h3&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;p&gt;What repeats every day, for one sensor over the period you pick.&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The &lt;strong&gt;heatmap&lt;/strong&gt; has a column per day and a row per hour, midnight at the top. Each cell is the average of the readings in that hour: darker for higher values on a light page, brighter on a dark one. Habits show as horizontal bands, such as the heating coming on at the same hour, humidity after a morning shower, or particles when someone cooks; a change from one column to the next shows when a pattern started or stopped. The colors stop at the 2nd and 98th percentiles of the period, so that a few spikes do not wash out the rest; hover over a cell for its exact value.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;A typical day&lt;/strong&gt;, under it, gives for each hour the median of that hour over all the days (the line) and the middle half of the days, between the 25th and 75th percentiles (the band). A narrow band means that hour is much the same every day; a wide one, that it varies.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The button at the bottom right of each chart shows it full screen.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;p&gt;The hours are in Europe/Athens. On the days the clocks change, one hour is missing or holds the average of two.&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;h3 id="about-comfort"&gt;Comfort&lt;/h3&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;p&gt;How comfortable the room was, from temperature and humidity together, over the period you pick.&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;Each &lt;strong&gt;point&lt;/strong&gt; is one hour, at its average temperature (across) and humidity (up), colored by the hour of the day: dark blue at night, orange in the morning, yellow at midday, red in the evening. Hover over a point for its day, hour and readings.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The &lt;strong&gt;green box&lt;/strong&gt; is the comfort zone, the same ranges as the green bands of the Current tab: 20–25 °C and 40–60% humidity. The title says how many of the hours fell inside it.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The &lt;strong&gt;corners&lt;/strong&gt; name what lies that way. Points to the right are too warm (ventilate or cool), to the left too cool (heat); points below are too dry (a humidifier, or plants), above too humid (ventilate, or a dehumidifier).&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The line under the chart gives the share of the hours that were too warm, too cool, too dry or too humid; an hour can be both too warm and too dry.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;Only the hours with both readings count. The button at the bottom right of the chart shows it full screen.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;h3 id="about-airquality"&gt;Air Quality&lt;/h3&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;p&gt;How the particles compare with the air quality guidelines of the World Health Organization (2021), which are set for the averages of whole days and years, not for single readings.&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;Each &lt;strong&gt;bar&lt;/strong&gt; is the average of one day, midnight to midnight, of PM2.5 or PM10, and the dashed line is the guideline for a day: 15 µg/m³ for PM2.5 and 45 µg/m³ for PM10. A day counts only when the device sent readings in at least 18 of its hours (75%), as in the usual rules for daily averages; today, still running, is left out.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The &lt;strong&gt;big number&lt;/strong&gt; above each chart counts the days above that guideline. The guideline is the 99th percentile of the days of a year, so it allows 3 to 4 such days in a year.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The &lt;strong&gt;average of the period&lt;/strong&gt; is set against the guideline for a year: 5 µg/m³ for PM2.5 and 15 µg/m³ for PM10. That guideline is for the average of a whole year, so for a shorter period it is only a pointer, as winters and summers differ.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The guidelines are written for the air outdoors. Indoors they are the usual yardstick too, and cooking, candles and smoke raise the particles there.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;PM1 has no guideline and is left out. A device without a particle sensor sends readings that never change, and the tab says so.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;The button at the bottom right of each chart shows it full screen.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;h3 id="about-sensors"&gt;The sensors&lt;/h3&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;table&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;thead&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;th&gt;Sensor&lt;/th&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;th&gt;What it measures&lt;/th&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;th&gt;Unit&lt;/th&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/thead&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tbody&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;Temperature&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;The temperature of the air at the board (BME280)&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;°C&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;Humidity&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;The relative humidity (BME280)&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;%&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;Pressure&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;The air pressure where the device is (BME280)&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;hPa&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;Lux&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;The light that reaches the sensor (LTR-559)&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;lux&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;Proximity&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;The infrared light reflected back by something close to the sensor (LTR-559): higher is closer&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;none&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;Reducing, Oxidising, NH3&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;The resistance of the three channels of the gas sensor (MiCS-6814), Enviro+ only&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;Ohms&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;PM1, PM2.5, PM10&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;The mass of the particles smaller than 1, 2.5 and 10 micrometers in a cubic meter of air (PMS5003), Enviro+ with the particulate sensor only&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;td&gt;µg/m³&lt;/td&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tbody&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/table&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;p&gt;Some of these numbers need more than a unit:&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;Temperature&lt;/strong&gt;: on an Enviro+ the sensor sits close to the Raspberry Pi, whose heat makes it read high. The exporter corrects for it when started with &lt;code&gt;--factor&lt;/code&gt;, by taking off a share of the difference between the temperature of the processor and that of the sensor. As humidity is relative to temperature, a sensor warmer than the room also reads the humidity low.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;Pressure&lt;/strong&gt; is measured where the device is, not reduced to sea level as in weather reports, so it reads about 12 hPa lower for every 100 meters of altitude. The green band of its gauge, around 1,013 hPa, is the average at sea level.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;The gases are not concentrations.&lt;/strong&gt; The gas sensor has three metal-oxide channels whose resistance changes with the gases around them. The resistance of the reducing channel (mostly carbon monoxide, also hydrogen, ethanol and hydrocarbons) and of the NH3 channel (mostly ammonia) &lt;strong&gt;drops&lt;/strong&gt; when there is more of their gases; that of the oxidising channel (mostly nitrogen dioxide) &lt;strong&gt;rises&lt;/strong&gt;. The values also drift with temperature, humidity and the age of the sensor, and need some time to settle after the device starts, so compare a channel with its own recent readings, as the gauges do, not with another device or with a fixed number.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;Particles&lt;/strong&gt;: PM10 includes PM2.5, which includes PM1, so PM10 is at least PM2.5, and PM2.5 at least PM1. The World Health Organization's guidelines are 15 µg/m³ for PM2.5 and 45 µg/m³ for PM10 as 24-hour averages, and 5 and 15 µg/m³ as yearly averages.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;&lt;strong&gt;Lux&lt;/strong&gt; depends on where the device faces: indoor lighting gives a few hundred lux, daylight through a window thousands.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;h3 id="about-data"&gt;Data&lt;/h3&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;Each device runs &lt;a href="https://github.com/tijmenvandenbrink/enviroplus_exporter"&gt;enviroplus_exporter&lt;/a&gt;, which reads the sensors, and a Prometheus server that collects and keeps the readings. The app asks the server you pick for the readings of the period shown.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;An Enviro, unlike the Enviro+, has no gas or particle sensors; its exporter then sends values that never change, and the app leaves those sensors out.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;li&gt;When a server cannot be reached, its gauges and charts say so instead of showing an error.&lt;/li&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/ul&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -1,14 +1,14 @@
-# Share of hours in and around the comfort zone
+# Compute the comfort summary
 
-Pairs the hourly averages of temperature and humidity by hour and counts
-how many hours fall inside the comfortable ranges, and how many are too
-warm, too cool, too dry or too humid (an hour can be both too warm and
-too dry).
+Computes the share of hours in and around the comfort zone: it pairs the
+hourly averages of temperature and humidity by hour and counts how many
+hours fall inside the comfortable ranges, and how many are too warm, too
+cool, too dry or too humid (an hour can be both too warm and too dry).
 
 ## Usage
 
 ``` r
-comfort_summary(
+compute_comfort_summary(
   temperature,
   humidity,
   temperature_range = c(20, 25),
@@ -41,7 +41,7 @@ percentages `comfortable`, `too_warm`, `too_cool`, `too_dry` and
 hours <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:6)
 temperature <- transform(hours, value = 22 + 4 * sin((hour - 9) / 24 * 2 * pi))
 humidity <- transform(hours, value = 45 - 8 * sin((hour - 9) / 24 * 2 * pi))
-comfort_summary(temperature = temperature, humidity = humidity)
+compute_comfort_summary(temperature = temperature, humidity = humidity)
 #> $hours
 #> [1] 168
 #> 

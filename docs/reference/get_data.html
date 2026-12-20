@@ -103,21 +103,21 @@ out, as the device does not have them.</p>
 <span class="r-in"><span><span class="va">filtered_df</span> <span class="op">&lt;-</span> <span class="fu">get_data</span><span class="op">(</span>start_time <span class="op">=</span> <span class="va">start_time</span>, end_time <span class="op">=</span> <span class="va">end_time</span>, urlq <span class="op">=</span> <span class="va">prometheus_url</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">filtered_df</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  Date  Timestamp Temperature Humidity Pressure Lux Proximity</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-10 15:07:06 1796908026    21.49163 41.95252 1009.123   0        39</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-10 15:17:11 1796908631    21.55066 41.84255 1009.071   0        44</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2026-12-10 15:27:16 1796909236    21.49550 42.10909 1008.987   0        35</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-12-10 15:37:21 1796909841    21.53453 42.03385 1008.907   0        41</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-12-10 15:47:26 1796910446    21.48228 41.63359 1008.995   0        42</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-12-10 15:57:31 1796911051    21.44938 41.80744 1008.859   0        39</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-13 21:10:44 1797189044    35.07438 22.32294 1015.521   0        40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-13 21:20:49 1797189649    34.27238 23.15090 1015.571   0        35</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2026-12-13 21:30:54 1797190254    33.41554 23.94794 1015.585   0        46</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-12-13 21:40:59 1797190859    32.71937 24.85480 1015.638   0        46</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-12-13 21:51:04 1797191464    32.19063 25.38853 1015.736   0        45</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-12-13 22:01:09 1797192069    31.70867 25.94893 1015.807   0        41</span>
 <span class="r-in"><span><span class="va">filtered_df</span> <span class="op">&lt;-</span> <span class="fu">get_data</span><span class="op">(</span>start_time <span class="op">=</span> <span class="va">start_time</span>, end_time <span class="op">=</span> <span class="va">end_time</span>, urlq <span class="op">=</span> <span class="va">prometheus_url</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">filtered_df</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  Date  Timestamp Temperature Humidity Pressure Lux Proximity      NH3 Reducing Oxidising PM1 PM2.5 PM10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-10 15:07:06 1796908026    21.84473 38.52217 1007.870   0        12 85955.93 322494.6  108678.4  15    20   21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-10 15:17:11 1796908631    22.06068 38.13024 1007.785   0        13 86099.19 323368.7  109009.2  16    21   21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2026-12-10 15:27:16 1796909236    21.95999 38.16344 1007.753   0         4 86283.82 324100.3  108981.6  15    20   21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-12-10 15:37:21 1796909841    21.97740 38.11375 1007.670   0        13 86427.75 324540.5  109036.8  15    18   18</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-12-10 15:47:26 1796910446    21.86531 38.28490 1007.790   0         9 86510.12 325129.2  109341.4  15    18   18</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-12-10 15:57:31 1796911051    21.91408 38.18555 1007.628   0         7 86427.75 324834.6  109369.1  16    19   19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-13 21:10:44 1797189044    24.62360 30.98983 1014.634   0        11 85385.74 271224.4  107016.9  40    55   55</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-13 21:20:49 1797189649    24.61030 31.15142 1014.659   0        13 84699.50 268317.2  106399.1  42    56   56</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2026-12-13 21:30:54 1797190254    25.02447 30.87126 1014.681   0         7 83900.64 264728.9  105732.9  41    56   56</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-12-13 21:40:59 1797190859    25.26861 30.63275 1014.714   0         7 83860.93 264937.8  105388.6  44    59   60</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-12-13 21:51:04 1797191464    25.08622 30.87570 1014.818   0        10 84059.68 266196.8  105547.3  48    63   64</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-12-13 22:01:09 1797192069    25.36487 30.57519 1014.877   0         7 84039.78 265986.3  105467.9  49    63   64</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

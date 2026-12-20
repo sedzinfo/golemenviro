@@ -18,14 +18,12 @@ Health Organization.
 ## Install and load the package
 
 ``` r
-
 install.packages("golemenviro",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
 )
 ```
 
 ``` r
-
 library(golemenviro)
 ```
 
@@ -38,7 +36,6 @@ keeps the readings. The functions take the `query_range` address of that
 server. The two servers of the live app need no API key or password:
 
 ``` r
-
 prometheus_url <- c(
   "http://pip1.crabdance.com:1507/api/v1/query_range",
   "http://pip1.crabdance.com:1505/api/v1/query_range"
@@ -60,7 +57,6 @@ returns. The app shows them in the time zone given to
 it at the start of the session:
 
 ``` r
-
 Sys.setenv(TZ = "Europe/Bucharest")
 get_app_time_zone()
 #> [1] "Europe/Bucharest"
@@ -73,15 +69,14 @@ downloads the readings of all the sensors of one server, by default over
 the last 7 days:
 
 ``` r
-
 week <- get_data(urlq = prometheus_url[1])
 names(week)
 #>  [1] "Date"        "Timestamp"   "Temperature" "Humidity"    "Pressure"    "Lux"         "Proximity"   "NH3"         "Reducing"    "Oxidising"   "PM1"         "PM2.5"       "PM10"
 tail(week[, c("Date", "Temperature", "Humidity", "Pressure", "PM2.5")], 3)
 #>                     Date Temperature Humidity Pressure PM2.5
-#> 998  2026-12-17 14:40:33    24.57167 29.97805 1016.941    11
-#> 999  2026-12-17 14:50:38    24.54918 30.03415 1016.869    11
-#> 1000 2026-12-17 15:00:43    24.59225 30.02216 1016.888    10
+#> 998  2026-12-20 20:44:05    26.22269 45.35431 1014.331    13
+#> 999  2026-12-20 20:54:10    26.36676 45.03920 1014.401    14
+#> 1000 2026-12-20 21:04:15    26.35790 45.10584 1014.346    16
 ```
 
 It returns about 1,000 rows: over 7 days, a reading every 10 minutes.
@@ -93,7 +88,6 @@ have them. The second server has no columns for the gases and the
 particles:
 
 ``` r
-
 names(get_data(urlq = prometheus_url[2]))
 #> [1] "Date"        "Timestamp"   "Temperature" "Humidity"    "Pressure"    "Lux"         "Proximity"
 ```
@@ -109,7 +103,6 @@ draws the last reading of one sensor as a gauge, as the Current tab
 does. `variable` is the name of its column:
 
 ``` r
-
 plot_gauge(data = week, variable = "Temperature")
 ```
 
@@ -124,7 +117,6 @@ gets that of PM2.5. A note under the gauges of the particles and the
 gases says what they measure:
 
 ``` r
-
 plot_gauge(data = week, variable = "PM2.5")
 ```
 
@@ -135,7 +127,6 @@ minus one standard deviation, and the reference point is the mean. The
 app passes the last 7 days, as here:
 
 ``` r
-
 plot_gauge(data = week, variable = "Reducing")
 ```
 
@@ -149,7 +140,6 @@ deviation (σ), the range, and the first and last day. `scale` is the
 title of the y axis:
 
 ``` r
-
 plot_time_series(data = week, variable = "Temperature", scale = degrees_celsius)
 ```
 
@@ -168,7 +158,6 @@ returns about 1,000 readings, so a chart of a year is as light as one of
 a week:
 
 ``` r
-
 a_year_ago <- Sys.time() - 365 * 24 * 60 * 60
 start_time <- format(a_year_ago, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
 year <- get_data(start_time = start_time, urlq = prometheus_url[1])
@@ -187,7 +176,6 @@ htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
 ``` r
-
 chart <- plot_time_series(data = week, variable = "Temperature", scale = degrees_celsius)
 htmlwidgets::saveWidget(chart, "temperature.html")
 ```
@@ -195,7 +183,6 @@ htmlwidgets::saveWidget(chart, "temperature.html")
 To change the layout, for example the title:
 
 ``` r
-
 plotly::layout(chart, title = "Temperature over the last week")
 ```
 
@@ -206,6 +193,5 @@ starts the app with the servers you give it and opens it in your
 browser. Its `timezone` argument sets the time zone of the app:
 
 ``` r
-
 run_app(prometheus_url = prometheus_url)
 ```

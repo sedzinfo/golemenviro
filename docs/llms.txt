@@ -59,7 +59,6 @@ installs the packages golemenviro needs.
 #### From R-universe (recommended)
 
 ``` r
-
 install.packages(
   "golemenviro",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
@@ -73,7 +72,6 @@ Windows, macOS and Linux, and CRAN provides the packages it needs.
 #### From GitHub
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("sedzinfo/golemenviro")
 ```
@@ -86,7 +84,6 @@ has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("url::https://github.com/sedzinfo/golemenviro/releases/download/latest/golemenviro_0.1.0.tar.gz")
 ```
@@ -101,7 +98,6 @@ git clone https://github.com/sedzinfo/golemenviro.git
 ```
 
 ``` r
-
 install.packages("pak")   # once
 pak::local_install("path/to/golemenviro")
 ```
@@ -161,19 +157,19 @@ board from the back, with the header that plugs into the Raspberry
 Pi](reference/figures/pimoroni_back.png)
 
 [Getting Started with Enviro
-Plus](https://learn.pimoroni.com/article/getting-started-with-enviro-plus)\
+Plus](https://learn.pimoroni.com/article/getting-started-with-enviro-plus)  
 [Enviro Plus Python GitHub
 Repository](https://github.com/pimoroni/enviroplus-python)
 
 In order to create your own server you need to: 1. Install the Pimoroni
-drivers on the Pi\
+drivers on the Pi  
 2. Install
 [enviroplus_exporter](https://github.com/tijmenvandenbrink/enviroplus_exporter)
 on the Pi; it exports the readings under the metric names the app reads
 (temperature, humidity, pressure, lux, proximity, NH3, reducing,
 oxidising, PM1, PM25, PM10). On an Enviro (not Enviro+), start it with
-`--enviro=true`, as it has no gas or particulate sensors\
-3. Deploy a Prometheus server on the Pi that scrapes the exporter\
+`--enviro=true`, as it has no gas or particulate sensors  
+3. Deploy a Prometheus server on the Pi that scrapes the exporter  
 4. After you deploy the server use the url as an argument in
 prometheus_url (see [Usage](#usage))
 

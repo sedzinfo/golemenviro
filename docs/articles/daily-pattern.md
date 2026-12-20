@@ -17,7 +17,6 @@ series](https://sedzinfo.github.io/golemenviro/articles/golemenviro.md)
 shows how to install the package and which servers it reads.
 
 ``` r
-
 library(golemenviro)
 Sys.setenv(TZ = "Europe/Bucharest")
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
@@ -39,18 +38,17 @@ takes the name of the sensor in Prometheus, such as `"temperature"` or
 The names of `metric_mid` list them all:
 
 ``` r
-
 names(metric_mid)
 #>  [1] "temperature" "humidity"    "pressure"    "lux"         "proximity"   "NH3"         "reducing"    "oxidising"   "PM1"         "PM25"        "PM10"
 temperature <- get_hourly(urlq = url, metric = "temperature", days = 30)
 head(temperature)
 #>         date hour    value
-#> 1 2026-11-17   14 27.86357
-#> 2 2026-11-17   15 27.79237
-#> 3 2026-11-17   16 27.87897
-#> 4 2026-11-17   17 27.91887
-#> 5 2026-11-17   18 28.10821
-#> 6 2026-11-17   19 28.32385
+#> 1 2026-11-20   20 29.50749
+#> 2 2026-11-20   21 29.36264
+#> 3 2026-11-20   22 29.41838
+#> 4 2026-11-20   23 29.40745
+#> 5 2026-11-21    0 29.45555
+#> 6 2026-11-21    1 29.28326
 ```
 
 It has a row per hour: its `date`, its `hour` from 0 to 23 and the
@@ -69,7 +67,6 @@ day shows as a horizontal band. `variable` names the sensor in the title
 and the hover labels, and `unit` is the unit of the readings:
 
 ``` r
-
 plot_daily_pattern(hourly = temperature, variable = "Temperature", unit = degrees_celsius)
 ```
 
@@ -86,7 +83,6 @@ guidelines of the World Health Organization for a day. It is `NA` for
 the sensors with no such value, which keep the blue scale:
 
 ``` r
-
 metric_mid
 #> temperature    humidity    pressure         lux   proximity         NH3    reducing   oxidising         PM1        PM25        PM10 
 #>       24.00       50.00     1013.25          NA          NA          NA          NA          NA          NA       15.00       45.00
@@ -108,7 +104,6 @@ between the 25th and 75th percentiles (the band). A narrow band means
 that hour is much the same every day:
 
 ``` r
-
 plot_average_day(hourly = temperature, variable = "Temperature", unit = degrees_celsius)
 ```
 
@@ -123,7 +118,6 @@ comfort zone, 20 to 25 °C and 40 to 60% humidity, and the title says how
 many of the hours were inside it. The corners name what lies that way:
 
 ``` r
-
 humidity <- get_hourly(urlq = url, metric = "humidity", days = 30)
 plot_comfort(temperature = temperature, humidity = humidity)
 ```
@@ -134,14 +128,13 @@ of them that were comfortable, too warm, too cool, too dry and too
 humid. An hour can be both too warm and too dry:
 
 ``` r
-
 str(compute_comfort_summary(temperature = temperature, humidity = humidity))
 #> List of 6
 #>  $ hours      : int 721
-#>  $ comfortable: num 7.77
-#>  $ too_warm   : num 46.5
+#>  $ comfortable: num 11.8
+#>  $ too_warm   : num 36.9
 #>  $ too_cool   : num 0
-#>  $ too_dry    : num 66.9
+#>  $ too_dry    : num 72.5
 #>  $ too_humid  : num 0
 ```
 
@@ -166,7 +159,6 @@ darkens them with its stylesheet. On a page of your own, set them with
 well, so the code is not run here:
 
 ``` r
-
 plot_comfort(temperature = temperature, humidity = humidity, mode = "dark") |>
   plotly::layout(
     paper_bgcolor = "#222222", plot_bgcolor = "#222222",

@@ -31,7 +31,13 @@ and too dry).
 }
 \examples{
 hours <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:6)
-temperature <- transform(hours, value = 22 + 4 * sin((hour - 9) / 24 * 2 * pi))
-humidity <- transform(hours, value = 45 - 8 * sin((hour - 9) / 24 * 2 * pi))
+temperature <- transform(
+  hours,
+  value = 22 + 4 * sin((hour - 9) / 24 * 2 * pi)
+)
+humidity <- transform(
+  hours,
+  value = 45 - 8 * sin((hour - 9) / 24 * 2 * pi)
+)
 compute_comfort_summary(temperature = temperature, humidity = humidity)
 }

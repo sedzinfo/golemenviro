@@ -49,7 +49,8 @@ metric_names <- c(
 #' @examples
 #' # in try(), as it stops with an error when the server cannot be reached
 #' try(golemenviro:::query_prometheus(
-#'   urlq = "http://pip1.crabdance.com:1507/api/v1/query_range", metric = "temperature",
+#'   urlq = "http://pip1.crabdance.com:1507/api/v1/query_range",
+#'   metric = "temperature",
 #'   start_time = format(Sys.time() - 3600, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
 #'   end_time = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
 #'   step = "10m"
@@ -94,11 +95,23 @@ query_prometheus <- function(urlq, metric, start_time, end_time, step, average =
 #'   "http://pip1.crabdance.com:1507/api/v1/query_range",
 #'   "http://pip1.crabdance.com:1505/api/v1/query_range"
 #' )
-#' start_time <- format(Sys.time() - 60 * 60 * 24 * 7, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+#' start_time <- format(
+#'   Sys.time() - 60 * 60 * 24 * 7,
+#'   "%Y-%m-%dT%H:%M:%SZ",
+#'   tz = "UTC"
+#' )
 #' end_time <- format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-#' filtered_df <- get_data(start_time = start_time, end_time = end_time, urlq = prometheus_url[2])
+#' filtered_df <- get_data(
+#'   start_time = start_time,
+#'   end_time = end_time,
+#'   urlq = prometheus_url[2]
+#' )
 #' head(filtered_df)
-#' filtered_df <- get_data(start_time = start_time, end_time = end_time, urlq = prometheus_url[1])
+#' filtered_df <- get_data(
+#'   start_time = start_time,
+#'   end_time = end_time,
+#'   urlq = prometheus_url[1]
+#' )
 #' head(filtered_df)
 get_data <- function(start_time = format(Sys.time() - 60 * 60 * 24 * 7, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
                      end_time = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),

@@ -31,7 +31,8 @@ Query one metric from Prometheus
 \examples{
 # in try(), as it stops with an error when the server cannot be reached
 try(golemenviro:::query_prometheus(
-  urlq = "http://pip1.crabdance.com:1507/api/v1/query_range", metric = "temperature",
+  urlq = "http://pip1.crabdance.com:1507/api/v1/query_range",
+  metric = "temperature",
   start_time = format(Sys.time() - 3600, "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC"),
   end_time = format(Sys.time(), "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC"),
   step = "10m"

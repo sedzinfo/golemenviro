@@ -37,11 +37,23 @@ prometheus_url <- c(
   "http://pip1.crabdance.com:1507/api/v1/query_range",
   "http://pip1.crabdance.com:1505/api/v1/query_range"
 )
-start_time <- format(Sys.time() - 60 * 60 * 24 * 7, "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC")
+start_time <- format(
+  Sys.time() - 60 * 60 * 24 * 7,
+  "\%Y-\%m-\%dT\%H:\%M:\%SZ",
+  tz = "UTC"
+)
 end_time <- format(Sys.time(), "\%Y-\%m-\%dT\%H:\%M:\%SZ", tz = "UTC")
-filtered_df <- get_data(start_time = start_time, end_time = end_time, urlq = prometheus_url[2])
+filtered_df <- get_data(
+  start_time = start_time,
+  end_time = end_time,
+  urlq = prometheus_url[2]
+)
 head(filtered_df)
-filtered_df <- get_data(start_time = start_time, end_time = end_time, urlq = prometheus_url[1])
+filtered_df <- get_data(
+  start_time = start_time,
+  end_time = end_time,
+  urlq = prometheus_url[1]
+)
 head(filtered_df)
 }
 \keyword{prometheus}

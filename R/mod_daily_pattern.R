@@ -12,7 +12,10 @@
 #' @keywords internal
 #' @examples
 #' url <- "http://localhost:9090/api/v1/query_range"
-#' shiny::fluidPage(golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url))
+#' shiny::fluidPage(golemenviro:::mod_daily_pattern_ui(
+#'   id = "daily_pattern",
+#'   prometheus_url = url
+#' ))
 mod_daily_pattern_ui <- function(id, prometheus_url) {
   ns <- NS(id)
   # the periods to choose from, in days
@@ -47,9 +50,10 @@ mod_daily_pattern_ui <- function(id, prometheus_url) {
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app
 #' url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-#' ui <- shiny::fluidPage(
-#'   golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url)
-#' )
+#' ui <- shiny::fluidPage(golemenviro:::mod_daily_pattern_ui(
+#'   id = "daily_pattern",
+#'   prometheus_url = url
+#' ))
 #' server <- function(input, output, session) {
 #'   golemenviro:::mod_daily_pattern_server(
 #'     id = "daily_pattern", dark_mode = shiny::reactive("light")

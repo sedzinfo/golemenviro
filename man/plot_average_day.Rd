@@ -26,7 +26,8 @@ the same every day.
 }
 \examples{
 hourly <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:13)
-hourly$value <- 21 + 2 * sin((hourly$hour - 9) / 24 * 2 * pi) + rnorm(nrow(hourly), sd = 0.5)
+hourly$value <- 21 + 2 * sin((hourly$hour - 9) / 24 * 2 * pi) +
+  rnorm(nrow(hourly), sd = 0.5)
 plot_average_day(hourly = hourly, variable = "Temperature", unit = "C")
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
 plot_average_day(

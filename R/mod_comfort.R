@@ -13,7 +13,9 @@
 #' @keywords internal
 #' @examples
 #' url <- "http://localhost:9090/api/v1/query_range"
-#' shiny::fluidPage(golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url))
+#' shiny::fluidPage(
+#'   golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url)
+#' )
 mod_comfort_ui <- function(id, prometheus_url) {
   ns <- NS(id)
   # the periods to choose from, in days

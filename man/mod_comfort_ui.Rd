@@ -23,6 +23,8 @@ warm, too cool, too dry or too humid. The chart has a full screen button
 }
 \examples{
 url <- "http://localhost:9090/api/v1/query_range"
-shiny::fluidPage(golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url))
+shiny::fluidPage(
+  golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url)
+)
 }
 \keyword{internal}

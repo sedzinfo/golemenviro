@@ -24,7 +24,11 @@ Organization for the average of a day as a dashed line, so the days above it
 stand out. The axis starts at 0 and always reaches above the guideline.
 }
 \examples{
-daily <- data.frame(date = as.Date("2026-10-01") + 0:29, value = 8 + 10 * abs(sin(1:30)), hours = 24)
+daily <- data.frame(
+  date = as.Date("2026-10-01") + 0:29,
+  value = 8 + 10 * abs(sin(1:30)),
+  hours = 24
+)
 plot_daily_means(daily = daily, variable = "PM2.5", guideline = 15)
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
 plot_daily_means(

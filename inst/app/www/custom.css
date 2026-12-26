@@ -1,12 +1,14 @@
-/* the time of the last reading in the Current tab, when it is old */
+/* the time of the last reading in the Current tab, when it is old. The names of the colors
+   (--sedz-...-light) are those of apps.css, the stylesheet shared by the apps
+   (https://sedzinfo.github.io/shiny/) */
 .reading-old {
-  color: #c9302c;
+  color: var(--sedz-warning-light);
   font-weight: bold;
 }
 
 /* the gray panel of each gauge and chart (dark_mode.css has the dark one) */
 .sensor-box {
-  background-color: #F8F8F8;
+  background-color: var(--sedz-panel-light);
   padding-top: 20px;
 }
 

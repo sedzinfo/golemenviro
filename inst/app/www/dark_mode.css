@@ -19,7 +19,7 @@ html.dark-mode .plot-zoom {
   color: var(--sedz-text-muted-dark);
 }
 html.dark-mode .reading-old {
-  color: #ff6b6b;
+  color: var(--sedz-warning-dark);
 }
 
 /* the gauges: the white face (the first arc; the others are the green ideal ranges), the
@@ -28,7 +28,7 @@ html.dark-mode .js-plotly-plot .bg-arc:first-of-type path {
   fill: var(--sedz-panel-dark) !important;
 }
 html.dark-mode .js-plotly-plot .angularaxis path {
-  stroke: #888 !important;
+  stroke: var(--sedz-line-dark) !important;
 }
 html.dark-mode .js-plotly-plot .threshold-arc path {
   stroke: var(--sedz-text-dark) !important;

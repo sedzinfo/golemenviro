@@ -45,12 +45,12 @@ names(metric_mid)
 temperature <- get_hourly(urlq = url, metric = "temperature", days = 30)
 head(temperature)
 #>         date hour    value
-#> 1 2026-11-27   15 27.55751
-#> 2 2026-11-27   16 27.84705
-#> 3 2026-11-27   17 27.81349
-#> 4 2026-11-27   18 27.82623
-#> 5 2026-11-27   19 27.66942
-#> 6 2026-11-27   20 26.68325
+#> 1 2026-11-27   16 27.84705
+#> 2 2026-11-27   17 27.81349
+#> 3 2026-11-27   18 27.82623
+#> 4 2026-11-27   19 27.66942
+#> 5 2026-11-27   20 26.68325
+#> 6 2026-11-27   21 25.89938
 ```
 
 It has a row per hour: its `date`, its `hour` from 0 to 23 and the
@@ -158,9 +158,9 @@ str(compute_comfort_summary(temperature = temperature, humidity = humidity))
 #> List of 6
 #>  $ hours      : int 721
 #>  $ comfortable: num 12.2
-#>  $ too_warm   : num 35.1
+#>  $ too_warm   : num 35
 #>  $ too_cool   : num 0
-#>  $ too_dry    : num 66
+#>  $ too_dry    : num 66.2
 #>  $ too_humid  : num 0
 ```
 

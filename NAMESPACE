@@ -20,12 +20,13 @@ export(run_app)
 export(symbol_mean)
 export(symbol_sd)
 export(who_guidelines)
-import(plotly)
 import(shiny)
+importFrom(bslib,bs_theme)
 importFrom(golem,
   add_resource_path,
   bundle_resources,
   favicon,
+  get_golem_options,
   with_golem_options
 )
 importFrom(httr,
@@ -33,5 +34,16 @@ importFrom(httr,
   content
 )
 importFrom(jsonlite,fromJSON)
+importFrom(plotly,
+  add_annotations,
+  add_lines,
+  add_segments,
+  layout,
+  plot_ly
+)
 importFrom(shiny,shinyApp)
+importFrom(stats,
+  quantile,
+  sd
+)
 importFrom(zoo,rollmean)

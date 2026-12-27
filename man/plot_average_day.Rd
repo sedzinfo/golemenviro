@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_average_day}
 \alias{plot_average_day}
-\title{A typical day of one sensor}
+\title{Plot a typical day of one sensor}
 \usage{
 plot_average_day(hourly, variable, unit = "", mode = "light")
 }
@@ -16,13 +16,21 @@ plot_average_day(hourly, variable, unit = "", mode = "light")
 \item{mode}{\code{"light"} or \code{"dark"}, the mode of the app.}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-For each hour of the day, the median of the hourly averages
-over all the days (the line), and the middle half of the days, between the
-25th and 75th percentiles (the band): a narrow band means that hour is much
-the same every day.
+Plots, for each hour of the day, the median of the hourly
+averages over all the days (the line) and the middle half of the days (the
+band).
+}
+\details{
+With \eqn{x_{h,1}, \dots, x_{h,n}} the averages of hour \eqn{h} on
+the \eqn{n} days, the line is at their median,
+\deqn{Q_{0.5}(x_{h,1}, \dots, x_{h,n})}
+and the band runs between their 25th and 75th percentiles, \eqn{Q_{0.25}} and
+\eqn{Q_{0.75}}: a narrow band means that hour is much the same every day.
+A chart too narrow for the labels of all 24 hours, as on a phone, leaves some
+of them out.
 }
 \examples{
 hourly <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:13)

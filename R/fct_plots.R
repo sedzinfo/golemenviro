@@ -113,18 +113,25 @@ who_guidelines <- data.frame(
   year = c(5, 15)
 )
 ##########################################################################################
-#
+# PLOT TIME SERIES
 ##########################################################################################
 #' @title Plot Time Series
 #' @description Plots the readings of one sensor, with their moving average,
 #'   their mean, and a summary of the last reading, mean, minimum, maximum,
 #'   standard deviation, range and dates on the right.
+#' @details The moving average, Smoothing, is the mean of the `k` readings
+#'   centered on each one. At reading \eqn{t} of the readings \eqn{x} it is
+#'   \deqn{s_t = \frac{1}{k} \sum_{i = t - \lfloor (k - 1) / 2 \rfloor}^{t + \lfloor k / 2 \rfloor} x_i}
+#'   With an even `k` it covers one reading more after \eqn{t} than before it.
+#'   The first and the last readings, with too few readings on one side, have no
+#'   moving average.
 #' @param data data frame from get_data()
 #' @param variable one of "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"
 #' @param scale title of the y axis
-#' @param k integer width of the rolling window. Must be odd for rollmedian
-#' @return A plotly object.
-#' @import plotly
+#' @param k number of readings the moving average covers, odd or even
+#' @return plotly object
+#' @importFrom plotly plot_ly add_lines add_segments add_annotations layout
+#' @importFrom stats sd
 #' @importFrom zoo rollmean
 #' @keywords plot timeseries
 #' @export
@@ -209,22 +216,30 @@ plot_time_series <- function(data, variable = "Temperature", scale = "", k = 30)
   return(plot_ts)
 }
 ##########################################################################################
-#
+# PLOT GAUGE
 ##########################################################################################
 #' @title Plot Gauge
 #' @description Plots the last reading of one sensor as a gauge, with the
 #'   ideal range in green and a short note on what the gas and particle
-#'   sensors measure. The ideal ranges of PM2.5 and PM10 are the 24-hour
-#'   guidelines of the WHO (2021); PM1, which has none, gets that of PM2.5. The
-#'   gas and proximity sensors have no fixed range, so their gauge is
-#'   scaled to all the readings of `data`: it spans the lowest to the highest
-#'   reading, widened by one standard deviation, the green band is the mean plus
-#'   or minus one standard deviation, and the delta is the difference from the
-#'   mean.
+#'   sensors measure.
+#' @details The ideal ranges of PM2.5 and PM10 are the 24-hour guidelines of the
+#'   WHO (2021); PM1, which has none, gets that of PM2.5. The delta, the small
+#'   number, is the difference from the reference point, the thin line across the
+#'   gauge.
+#'
+#'   The gas and proximity sensors have no fixed range, so their gauge is
+#'   scaled to all the readings of `data`. With \eqn{\bar{x}} the mean of these
+#'   readings and \eqn{s} their standard deviation, it spans the lowest to the
+#'   highest reading, widened by one standard deviation,
+#'   \deqn{[\min(x) - s, \; \max(x) + s]}
+#'   the green band is the mean plus or minus one standard deviation,
+#'   \deqn{[\bar{x} - s, \; \bar{x} + s]}
+#'   and the reference point is the mean.
 #' @param data data frame from get_data(); the gauge shows its last reading
 #' @param variable one of "Temperature" "Humidity" "Pressure" "Lux" "Proximity" "NH3" "Reducing" "Oxidising" "PM1" "PM2.5" "PM10"
-#' @return A plotly object.
-#' @import plotly
+#' @return plotly object
+#' @importFrom plotly plot_ly layout add_annotations
+#' @importFrom stats sd
 #' @keywords plot gauge
 #' @export
 #' @examples
@@ -237,11 +252,12 @@ plot_time_series <- function(data, variable = "Temperature", scale = "", k = 30)
 #' plot_gauge(data = filtered_df, variable = "Humidity")
 #' plot_gauge(data = filtered_df, variable = "PM2.5")
 plot_gauge <- function(data, variable = "Temperature") {
+  # in lines of up to 30 characters: on a tablet the app gives a gauge only a third of the screen
   help_pm1 <- "Ultra fine particles"
-  help_pm25 <- "Combustion particles,Organic compounds,Metals"
+  help_pm25 <- "Combustion particles,\n Organic compounds,Metals"
   help_pm10 <- "Dust,Pollen,Mold spores"
-  help_NH3 <- "Mostly Ammonia,\n Hydrogen,Ethanol,Propane,Iso-butane"
-  help_reducing <- "Mostly Carbon Monoxide,\n H2S,Ammonia,Ethanol,Hydrogen,Methane,Propane,Iso-butane"
+  help_nh3 <- "Mostly Ammonia,\n Hydrogen,Ethanol,\n Propane,Iso-butane"
+  help_reducing <- "Mostly Carbon Monoxide,\n H2S,Ammonia,Ethanol,Hydrogen,\n Methane,Propane,Iso-butane"
   help_oxidising <- "Mostly Nitrogen Dioxide,\n NO,Hydrogen"
   names <- c(
     "Temperature", "Humidity", "Pressure", "Lux", "Proximity",
@@ -256,7 +272,7 @@ plot_gauge <- function(data, variable = "Temperature") {
   point_ideal <- c(24, 50, 1013, 1200, NA, NA, NA, NA, 0, 0, 0)
   range_min <- c(-50, 0, 900, 0, NA, NA, NA, NA, 0, 0, 0)
   range_max <- c(50, 100, 1100, 10000, NA, NA, NA, NA, 400, 400, 400)
-  help <- c(rep("", 5), help_NH3, help_reducing, help_oxidising, help_pm1, help_pm25, help_pm10)
+  help <- c(rep("", 5), help_nh3, help_reducing, help_oxidising, help_pm1, help_pm25, help_pm10)
   df_reference <- data.frame(
     query = metrics, names = names, scale, range_min, range_max,
     range_ideal_min, range_ideal_max, point_ideal, help = help
@@ -317,7 +333,9 @@ plot_gauge <- function(data, variable = "Temperature") {
     plotly::add_annotations(
       text = reference$help,
       x = .5,
-      y = -.1,
+      # from the foot of the gauge down, clear of the delta however many lines it has
+      y = 0,
+      yanchor = "top",
       showarrow = FALSE
     )
   return(plot_g)
@@ -415,15 +433,23 @@ plot_daily_pattern <- function(hourly, variable, unit = "", mode = "light", mid 
     )
 }
 ##########################################################################################
-#
+# PLOT A TYPICAL DAY OF ONE SENSOR
 ##########################################################################################
-#' @title A typical day of one sensor
-#' @description For each hour of the day, the median of the hourly averages
-#' over all the days (the line), and the middle half of the days, between the
-#' 25th and 75th percentiles (the band): a narrow band means that hour is much
-#' the same every day.
+#' @title Plot a typical day of one sensor
+#' @description Plots, for each hour of the day, the median of the hourly
+#' averages over all the days (the line) and the middle half of the days (the
+#' band).
+#' @details With \eqn{x_{h,1}, \dots, x_{h,n}} the averages of hour \eqn{h} on
+#' the \eqn{n} days, the line is at their median,
+#' \deqn{Q_{0.5}(x_{h,1}, \dots, x_{h,n})}
+#' and the band runs between their 25th and 75th percentiles, \eqn{Q_{0.25}} and
+#' \eqn{Q_{0.75}}: a narrow band means that hour is much the same every day.
+#' A chart too narrow for the labels of all 24 hours, as on a phone, leaves some
+#' of them out.
 #' @inheritParams plot_daily_pattern
-#' @return A plotly object.
+#' @return plotly object
+#' @importFrom plotly plot_ly add_lines layout
+#' @importFrom stats quantile
 #' @export
 #' @examples
 #' hourly <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:13)
@@ -444,12 +470,12 @@ plot_average_day <- function(hourly, variable, unit = "", mode = "light") {
   quartiles <- t(vapply(by_hour, function(x) {
     if (all(is.na(x))) rep(NA_real_, 3) else stats::quantile(x, c(0.25, 0.5, 0.75), na.rm = TRUE, names = FALSE)
   }, numeric(3)))
-  hours <- 0:23
-  labels <- sprintf("%02d:00", hours)
+  hours <- sprintf("%02d:00", 0:23)
   in_unit <- function(x) paste0(formatC(x, format = "f", digits = 1, big.mark = ","), if (nzchar(unit)) " ", unit)
   line <- if (identical(mode, "dark")) "#3987e5" else "#2a78d6"
   band <- if (identical(mode, "dark")) "rgba(57,135,229,0.3)" else "rgba(42,120,214,0.2)"
-  plotly::plot_ly(x = hours) |>
+  # the hours as text, not numbers with their own labels: plotly then leaves out the labels that do not fit
+  plot_day <- plotly::plot_ly(x = hours) |>
     plotly::add_lines(y = quartiles[, 1], line = list(width = 0), hoverinfo = "skip", showlegend = FALSE) |>
     plotly::add_lines(
       y = quartiles[, 3],
@@ -464,7 +490,7 @@ plot_average_day <- function(hourly, variable, unit = "", mode = "light") {
       line = list(width = 2, color = line),
       name = "Median",
       text = paste0(
-        labels, "-", c(labels[-1], labels[1]),
+        hours, "-", c(hours[-1], hours[1]),
         "<br>median: ", in_unit(quartiles[, 2]),
         "<br>middle half: ", in_unit(quartiles[, 1]), " to ", in_unit(quartiles[, 3])
       ),
@@ -472,11 +498,12 @@ plot_average_day <- function(hourly, variable, unit = "", mode = "light") {
     ) |>
     plotly::layout(
       title = paste("A typical day of", variable),
-      xaxis = list(title = paste0("Hour (", get_app_time_zone(), ")"), tickvals = seq(0, 23, 1), ticktext = labels[seq(1, 24, 1)]),
+      xaxis = list(title = paste0("Hour (", get_app_time_zone(), ")")),
       yaxis = list(title = unit),
       legend = list(orientation = "h", x = 0, xanchor = "left", yref = "container", y = 0, yanchor = "bottom"),
       margin = list(l = 80, r = 40, b = 80, t = 50)
     )
+  return(plot_day)
 }
 ##########################################################################################
 #
@@ -603,17 +630,22 @@ compute_comfort_pairs <- function(temperature, humidity) {
   both[stats::complete.cases(both), , drop = FALSE]
 }
 ##########################################################################################
-#
+# PLOT TEMPERATURE AGAINST HUMIDITY
 ##########################################################################################
-#' @title Comfort zone: temperature against humidity
-#' @description A point for every hour, at its average temperature and
+#' @title Plot temperature against humidity
+#' @description Plots a point for every hour, at its average temperature and
 #' humidity, colored by the hour of the day (night blue, morning orange, midday
-#' yellow, evening red), over a shaded box for the comfortable ranges. The
-#' title says how many of the hours were inside the box, and the corners name
-#' what lies that way: warm and dry, warm and humid, cool and dry, cool and humid.
+#' yellow, evening red), over a shaded box for the comfortable ranges.
+#' @details The title says how many of the hours were inside the box, and the
+#' corners name what lies that way: warm and dry, warm and humid, cool and dry,
+#' cool and humid. With \eqn{T_i} and \eqn{H_i} the average temperature and
+#' humidity of hour \eqn{i}, and \eqn{[T_a, T_b]} and \eqn{[H_a, H_b]} the
+#' comfortable ranges, the percentage of the \eqn{n} hours inside the box is
+#' \deqn{\frac{100}{n} \sum_{i=1}^{n} \mathbf{1}(T_a \le T_i \le T_b \; \mathrm{and} \; H_a \le H_i \le H_b)}
 #' @inheritParams compute_comfort_summary
-#' @param mode `"light"` or `"dark"`, the mode of the app.
-#' @return A plotly object.
+#' @param mode `"light"` or `"dark"`, the mode of the app
+#' @return plotly object
+#' @importFrom plotly plot_ly layout
 #' @export
 #' @examples
 #' hours <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:6)
@@ -630,8 +662,13 @@ compute_comfort_pairs <- function(temperature, humidity) {
 plot_comfort <- function(temperature, humidity, mode = "light",
                          temperature_range = c(20, 25), humidity_range = c(40, 60)) {
   dark <- identical(mode, "dark")
-  both <- compute_comfort_pairs(temperature, humidity)
-  summary <- compute_comfort_summary(temperature, humidity, temperature_range, humidity_range)
+  both <- compute_comfort_pairs(temperature = temperature, humidity = humidity)
+  summary <- compute_comfort_summary(
+    temperature = temperature,
+    humidity = humidity,
+    temperature_range = temperature_range,
+    humidity_range = humidity_range
+  )
   hours <- sprintf("%02d:00", 0:23)
   hover <- paste0(
     format(both$date, "%a %d %b %Y"), ", ", hours[both$hour + 1], "<br>",
@@ -653,19 +690,20 @@ plot_comfort <- function(temperature, humidity, mode = "light",
   corner <- function(text, x, y, xanchor, yanchor) {
     list(
       text = text, xref = "paper", yref = "paper", x = x, y = y, xanchor = xanchor, yanchor = yanchor,
-      showarrow = FALSE, font = list(size = 12, color = ink)
+      align = xanchor, showarrow = FALSE, font = list(size = 12, color = ink)
     )
   }
+  # the title and the names of the corners are on two lines, to fit the width of a phone
   title <- if (summary$hours) {
     sprintf(
-      "%.0f%% of %d hours in the comfort zone (%g-%g %s, %g-%g%%)",
+      "%.0f%% of %d hours in the comfort zone<br>(%g-%g %s, %g-%g%%)",
       summary$comfortable, summary$hours, temperature_range[1], temperature_range[2], degrees_celsius,
       humidity_range[1], humidity_range[2]
     )
   } else {
     "No hours with both temperature and humidity"
   }
-  plotly::plot_ly(
+  plot_zone <- plotly::plot_ly(
     x = both$temperature,
     y = both$humidity,
     type = "scatter",
@@ -681,7 +719,7 @@ plot_comfort <- function(temperature, humidity, mode = "light",
     hovertemplate = "%{text}<extra></extra>"
   ) |>
     plotly::layout(
-      title = title,
+      title = list(text = title, font = list(size = 14)),
       xaxis = list(title = paste0("Temperature (", degrees_celsius, ")"), range = x_range, zeroline = FALSE),
       yaxis = list(title = "Humidity (%)", range = y_range, zeroline = FALSE),
       shapes = list(list(
@@ -691,14 +729,16 @@ plot_comfort <- function(temperature, humidity, mode = "light",
       )),
       annotations = list(
         list(
-          text = "comfort zone", x = mean(temperature_range), y = humidity_range[2], yanchor = "bottom",
+          # at the top of the box, inside it: above it the names of the corners are close on a phone
+          text = "comfort zone", x = mean(temperature_range), y = humidity_range[2], yanchor = "top",
           showarrow = FALSE, font = list(size = 12, color = zone)
         ),
-        corner("cool and humid", 0.01, 0.99, "left", "top"),
-        corner("warm and humid", 0.99, 0.99, "right", "top"),
-        corner("cool and dry", 0.01, 0.01, "left", "bottom"),
-        corner("warm and dry", 0.99, 0.01, "right", "bottom")
+        corner("cool and<br>humid", 0.01, 0.99, "left", "top"),
+        corner("warm and<br>humid", 0.99, 0.99, "right", "top"),
+        corner("cool and<br>dry", 0.01, 0.01, "left", "bottom"),
+        corner("warm and<br>dry", 0.99, 0.01, "right", "bottom")
       ),
       margin = list(l = 80, r = 40, b = 60, t = 60)
     )
+  return(plot_zone)
 }

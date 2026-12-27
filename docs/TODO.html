@@ -41,26 +41,15 @@
 <div id="todo" class="section level1">
 
 <div class="section level2">
-<h2 id="articles">Articles<a class="anchor" aria-label="anchor" href="#articles"></a></h2>
+<h2 id="app">App<a class="anchor" aria-label="anchor" href="#app"></a></h2>
 <ul><li>
-<code>daily-pattern.Rmd</code> line 30 names the Comfort tab (<code>R/app_ui.R</code> line 109), but the README’s “Tabs” list leaves it out, and DESCRIPTION and the help of <code><a href="reference/run_app.html">run_app()</a></code> (<code>R/run_app.R</code> lines 6-9) name only the gauges and the time series.</li>
+<code><a href="reference/get_hourly.html">get_hourly()</a></code> returns an hour too many, such as 721 hours for 30 days: its query starts at the start of the period (<code>R/fct_data.R</code> line 203), and the average that Prometheus gives at that time is of the hour before it. The Comfort tab counts that hour too; <code><a href="reference/get_daily.html">get_daily()</a></code> leaves it out, with the rest of that day. Starting the query an hour later fixes it, but then, when the clocks go back in the period, the first day of <code><a href="reference/get_daily.html">get_daily()</a></code> loses its first hour.</li>
 <li>
-<code>golemenviro.Rmd</code> line 124 gives <code>k</code> of <code><a href="reference/plot_time_series.html">plot_time_series()</a></code> its default of 30, but the help (<code>R/fct_plots.R</code> line 120) says <code>k</code> “Must be odd for rollmedian”; the function uses <code><a href="https://rdrr.io/pkg/zoo/man/rollmean.html" class="external-link">zoo::rollmean()</a></code>.</li>
-<li>
-<code>golemenviro.Rmd</code> line 111: on a phone (390 px) the note under the Reducing gauge is cut off at both sides.</li>
-<li>
-<code>daily-pattern.Rmd</code> lines 79 and 88: on a phone (390 px) the 24 hour labels of the typical day overlap, and the title of the comfort chart is cut off at both sides and its corner labels “cool and humid” and “warm and humid” run together.</li>
-<li>No chart has a caption or alt text: 5 in <code>golemenviro.Rmd</code>, 4 in <code>daily-pattern.Rmd</code>, 2 in <code>air-quality.Rmd</code>. plotly widgets ignore <code>fig.alt</code>, but knitr puts a <code>fig.cap</code> under them.</li>
-<li>Output lines of 102 to 182 characters scroll sideways even on a laptop: <code>golemenviro.Rmd</code> lines 78 and 87 (<code><a href="https://rdrr.io/r/base/names.html" class="external-link">names()</a></code> of the readings) and <code>daily-pattern.Rmd</code> lines 45 and 65 (<code>metric_mid</code>). <code>code: width: 200</code> in <code>_pkgdown.yml</code> sets the width of the output.</li>
-<li>Code style: lines over 80 characters at <code>golemenviro.Rmd</code> line 142, <code>daily-pattern.Rmd</code> lines 57 and 79 and <code>air-quality.Rmd</code> lines 101 and 107; calls without one argument per line at <code>golemenviro.Rmd</code> lines 41-43 (<code><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages()</a></code>) and <code>daily-pattern.Rmd</code> lines 66-69 and 106-110.</li>
+<code>inst/app/www/custom.css</code> lines 201-204 make the title of the Comfort chart smaller on a phone. The title is on two lines now and fits without them: delete them?</li>
 </ul></div>
-<div class="section level2">
-<h2 id="site">Site<a class="anchor" aria-label="anchor" href="#site"></a></h2>
-</div>
 </div>
 
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
-    </nav></aside></div>
+  </main></div>
 
 
     <footer><div class="pkgdown-footer-left">

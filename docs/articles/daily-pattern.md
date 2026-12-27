@@ -39,16 +39,18 @@ The names of `metric_mid` list them all:
 
 ``` r
 names(metric_mid)
-#>  [1] "temperature" "humidity"    "pressure"    "lux"         "proximity"   "NH3"         "reducing"    "oxidising"   "PM1"         "PM25"        "PM10"
+#>  [1] "temperature" "humidity"    "pressure"    "lux"         "proximity"  
+#>  [6] "NH3"         "reducing"    "oxidising"   "PM1"         "PM25"       
+#> [11] "PM10"
 temperature <- get_hourly(urlq = url, metric = "temperature", days = 30)
 head(temperature)
 #>         date hour    value
-#> 1 2026-11-20   20 29.50749
-#> 2 2026-11-20   21 29.36264
-#> 3 2026-11-20   22 29.41838
-#> 4 2026-11-20   23 29.40745
-#> 5 2026-11-21    0 29.45555
-#> 6 2026-11-21    1 29.28326
+#> 1 2026-11-27   15 27.55751
+#> 2 2026-11-27   16 27.84705
+#> 3 2026-11-27   17 27.81349
+#> 4 2026-11-27   18 27.82623
+#> 5 2026-11-27   19 27.66942
+#> 6 2026-11-27   20 26.68325
 ```
 
 It has a row per hour: its `date`, its `hour` from 0 to 23 and the
@@ -67,8 +69,16 @@ day shows as a horizontal band. `variable` names the sensor in the title
 and the hover labels, and `unit` is the unit of the readings:
 
 ``` r
-plot_daily_pattern(hourly = temperature, variable = "Temperature", unit = degrees_celsius)
+plot_daily_pattern(
+  hourly = temperature,
+  variable = "Temperature",
+  unit = degrees_celsius
+)
 ```
+
+The average temperature of every hour of the last 30 days, a column per
+day and a row per hour, from light blue for low values to dark blue for
+high ones.
 
 The colors run from light blue for low values to dark blue for high
 ones, the five steps of `blue_steps`. They stop at the 2nd and 98th
@@ -84,13 +94,19 @@ the sensors with no such value, which keep the blue scale:
 
 ``` r
 metric_mid
-#> temperature    humidity    pressure         lux   proximity         NH3    reducing   oxidising         PM1        PM25        PM10 
-#>       24.00       50.00     1013.25          NA          NA          NA          NA          NA          NA       15.00       45.00
+#> temperature    humidity    pressure         lux   proximity         NH3 
+#>       24.00       50.00     1013.25          NA          NA          NA 
+#>    reducing   oxidising         PM1        PM25        PM10 
+#>          NA          NA          NA       15.00       45.00
 plot_daily_pattern(
-  hourly = temperature, variable = "Temperature", unit = degrees_celsius,
+  hourly = temperature,
+  variable = "Temperature",
+  unit = degrees_celsius,
   mid = metric_mid[["temperature"]]
 )
 ```
+
+The same hours, white at 24 °C, blue below it and red above it.
 
 `red_steps` has five reds with the same lightness as the blues, for
 color scales of your own where higher means hotter or worse.
@@ -104,8 +120,15 @@ between the 25th and 75th percentiles (the band). A narrow band means
 that hour is much the same every day:
 
 ``` r
-plot_average_day(hourly = temperature, variable = "Temperature", unit = degrees_celsius)
+plot_average_day(
+  hourly = temperature,
+  variable = "Temperature",
+  unit = degrees_celsius
+)
 ```
+
+The temperature of each hour of the day over the last 30 days: the
+median (the line) and the middle half of the days (the band).
 
 ## Comfort
 
@@ -122,6 +145,9 @@ humidity <- get_hourly(urlq = url, metric = "humidity", days = 30)
 plot_comfort(temperature = temperature, humidity = humidity)
 ```
 
+The temperature and the humidity of every hour of the last 30 days,
+colored by the hour of the day. The green box is the comfort zone.
+
 [`compute_comfort_summary()`](https://sedzinfo.github.io/golemenviro/reference/compute_comfort_summary.md)
 gives the numbers: how many hours had both readings, and the percentages
 of them that were comfortable, too warm, too cool, too dry and too
@@ -131,10 +157,10 @@ humid. An hour can be both too warm and too dry:
 str(compute_comfort_summary(temperature = temperature, humidity = humidity))
 #> List of 6
 #>  $ hours      : int 721
-#>  $ comfortable: num 11.8
-#>  $ too_warm   : num 36.9
+#>  $ comfortable: num 12.2
+#>  $ too_warm   : num 35.1
 #>  $ too_cool   : num 0
-#>  $ too_dry    : num 72.5
+#>  $ too_dry    : num 66
 #>  $ too_humid  : num 0
 ```
 
@@ -161,7 +187,8 @@ well, so the code is not run here:
 ``` r
 plot_comfort(temperature = temperature, humidity = humidity, mode = "dark") |>
   plotly::layout(
-    paper_bgcolor = "#222222", plot_bgcolor = "#222222",
+    paper_bgcolor = "#222222",
+    plot_bgcolor = "#222222",
     font = list(color = "#dddddd")
   )
 ```

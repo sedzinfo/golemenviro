@@ -13,15 +13,23 @@ plot_time_series(data, variable = "Temperature", scale = "", k = 30)
 
 \item{scale}{title of the y axis}
 
-\item{k}{integer width of the rolling window. Must be odd for rollmedian}
+\item{k}{number of readings the moving average covers, odd or even}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
 Plots the readings of one sensor, with their moving average,
 their mean, and a summary of the last reading, mean, minimum, maximum,
 standard deviation, range and dates on the right.
+}
+\details{
+The moving average, Smoothing, is the mean of the \code{k} readings
+centered on each one. At reading \eqn{t} of the readings \eqn{x} it is
+\deqn{s_t = \frac{1}{k} \sum_{i = t - \lfloor (k - 1) / 2 \rfloor}^{t + \lfloor k / 2 \rfloor} x_i}
+With an even \code{k} it covers one reading more after \eqn{t} than before it.
+The first and the last readings, with too few readings on one side, have no
+moving average.
 }
 \examples{
 prometheus_url <- c(

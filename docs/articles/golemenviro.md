@@ -18,7 +18,8 @@ Health Organization.
 ## Install and load the package
 
 ``` r
-install.packages("golemenviro",
+install.packages(
+  "golemenviro",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
 )
 ```
@@ -71,12 +72,14 @@ the last 7 days:
 ``` r
 week <- get_data(urlq = prometheus_url[1])
 names(week)
-#>  [1] "Date"        "Timestamp"   "Temperature" "Humidity"    "Pressure"    "Lux"         "Proximity"   "NH3"         "Reducing"    "Oxidising"   "PM1"         "PM2.5"       "PM10"
+#>  [1] "Date"        "Timestamp"   "Temperature" "Humidity"    "Pressure"   
+#>  [6] "Lux"         "Proximity"   "NH3"         "Reducing"    "Oxidising"  
+#> [11] "PM1"         "PM2.5"       "PM10"
 tail(week[, c("Date", "Temperature", "Humidity", "Pressure", "PM2.5")], 3)
 #>                     Date Temperature Humidity Pressure PM2.5
-#> 998  2026-12-20 20:44:05    26.22269 45.35431 1014.331    13
-#> 999  2026-12-20 20:54:10    26.36676 45.03920 1014.401    14
-#> 1000 2026-12-20 21:04:15    26.35790 45.10584 1014.346    16
+#> 998  2026-12-27 15:38:01    24.97824 37.57592 1003.337    21
+#> 999  2026-12-27 15:48:06    24.97096 37.53704 1003.399    11
+#> 1000 2026-12-27 15:58:11    24.90161 37.57061 1003.343    13
 ```
 
 It returns about 1,000 rows: over 7 days, a reading every 10 minutes.
@@ -89,7 +92,8 @@ particles:
 
 ``` r
 names(get_data(urlq = prometheus_url[2]))
-#> [1] "Date"        "Timestamp"   "Temperature" "Humidity"    "Pressure"    "Lux"         "Proximity"
+#> [1] "Date"        "Timestamp"   "Temperature" "Humidity"    "Pressure"   
+#> [6] "Lux"         "Proximity"
 ```
 
 When a server cannot be reached, or sends no data,
@@ -106,6 +110,9 @@ does. `variable` is the name of its column:
 plot_gauge(data = week, variable = "Temperature")
 ```
 
+The last reading of the temperature, on a scale from -50 to 50 °C. The
+green band is the comfortable range, 20 to 25 °C.
+
 The big number is the last reading, and the small one under it its
 difference from the reference point, the thin line across the gauge. The
 green band is a comfortable or recommended range: 20 to 25 °C, 40 to 60%
@@ -120,6 +127,9 @@ gases says what they measure:
 plot_gauge(data = week, variable = "PM2.5")
 ```
 
+The last reading of PM2.5, on a scale from 0 to 400 µg/m³. The green
+band reaches up to the guideline for the average of a day, 15 µg/m³.
+
 The gas and proximity sensors have no fixed scale, so their gauge is
 scaled to all the readings you pass: from the lowest to the highest,
 widened by one standard deviation. The green band is the mean plus or
@@ -129,6 +139,10 @@ app passes the last 7 days, as here:
 ``` r
 plot_gauge(data = week, variable = "Reducing")
 ```
+
+The last reading of the reducing gas sensor, on a scale made from its
+readings of the last 7 days. The green band is their mean plus or minus
+one standard deviation.
 
 ## Time series
 
@@ -142,6 +156,9 @@ title of the y axis:
 ``` r
 plot_time_series(data = week, variable = "Temperature", scale = degrees_celsius)
 ```
+
+The temperature over the last 7 days, with its moving average
+(Smoothing), its mean and a summary on the right.
 
 `degrees_celsius` and `micrograms_m3` hold the units with their special
 characters, as `symbol_mean` and `symbol_sd` hold μ and σ.
@@ -164,6 +181,9 @@ year <- get_data(start_time = start_time, urlq = prometheus_url[1])
 plot_time_series(data = year, variable = "PM2.5", scale = micrograms_m3)
 ```
 
+PM2.5 over the last year, with its moving average (Smoothing), its mean
+and a summary on the right.
+
 From about 6 weeks on, the readings are an hour or more apart, and each
 is the average of the readings since the previous one, so short spikes
 are averaged away. Over a year each one covers almost 9 hours, and the
@@ -176,8 +196,12 @@ htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
 ``` r
-chart <- plot_time_series(data = week, variable = "Temperature", scale = degrees_celsius)
-htmlwidgets::saveWidget(chart, "temperature.html")
+chart <- plot_time_series(
+  data = week,
+  variable = "Temperature",
+  scale = degrees_celsius
+)
+htmlwidgets::saveWidget(widget = chart, file = "temperature.html")
 ```
 
 To change the layout, for example the title:

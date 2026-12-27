@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_comfort}
 \alias{plot_comfort}
-\title{Comfort zone: temperature against humidity}
+\title{Plot temperature against humidity}
 \usage{
 plot_comfort(
   temperature,
@@ -16,20 +16,26 @@ plot_comfort(
 \item{temperature, humidity}{Data frames from \code{\link[=get_hourly]{get_hourly()}} of temperature
 and humidity.}
 
-\item{mode}{\code{"light"} or \code{"dark"}, the mode of the app.}
+\item{mode}{\code{"light"} or \code{"dark"}, the mode of the app}
 
 \item{temperature_range, humidity_range}{The comfortable ranges, the same as
 the green bands of the Current tab: 20 to 25 degrees Celsius and 40 to 60\%.}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-A point for every hour, at its average temperature and
+Plots a point for every hour, at its average temperature and
 humidity, colored by the hour of the day (night blue, morning orange, midday
-yellow, evening red), over a shaded box for the comfortable ranges. The
-title says how many of the hours were inside the box, and the corners name
-what lies that way: warm and dry, warm and humid, cool and dry, cool and humid.
+yellow, evening red), over a shaded box for the comfortable ranges.
+}
+\details{
+The title says how many of the hours were inside the box, and the
+corners name what lies that way: warm and dry, warm and humid, cool and dry,
+cool and humid. With \eqn{T_i} and \eqn{H_i} the average temperature and
+humidity of hour \eqn{i}, and \eqn{[T_a, T_b]} and \eqn{[H_a, H_b]} the
+comfortable ranges, the percentage of the \eqn{n} hours inside the box is
+\deqn{\frac{100}{n} \sum_{i=1}^{n} \mathbf{1}(T_a \le T_i \le T_b \; \mathrm{and} \; H_a \le H_i \le H_b)}
 }
 \examples{
 hours <- expand.grid(hour = 0:23, date = as.Date("2026-10-01") + 0:6)

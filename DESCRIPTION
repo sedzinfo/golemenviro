@@ -2,8 +2,10 @@ Package: golemenviro
 Title: Real-Time Visualization of Pimoroni Enviro Sensor Data from Prometheus
 Description: A 'shiny' application, built as a 'golem' package, that displays
     the readings of Pimoroni Enviro and Enviro+ sensors exported to
-    'Prometheus': gauges with the latest readings, and a time series chart
-    per sensor.
+    'Prometheus': gauges with the latest readings, a time series chart per
+    sensor, the daily pattern of its hourly averages, how comfortable the
+    temperature and humidity were, and the daily averages of the particles
+    against the guidelines of the World Health Organization.
 Version: 0.1.0
 Authors@R: person("Dimitrios","Zacharatos",,"dzacharatos@hotmail.com",role=c("aut","cre"),
            comment=c(ORCID="0000-0003-1789-8294"))

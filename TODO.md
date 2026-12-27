@@ -1,14 +1,6 @@
 # TODO
 
-## Articles
+## App
 
-- `daily-pattern.Rmd` line 30 names the Comfort tab (`R/app_ui.R` line 44), but the README's "Tabs" list leaves it out, and DESCRIPTION and the help of `run_app()` (`R/run_app.R` lines 6-9) name only the gauges and the time series.
-- `golemenviro.Rmd` line 124 gives `k` of `plot_time_series()` its default of 30, but the help (`R/fct_plots.R` line 125) says `k` "Must be odd for rollmedian"; the function uses `zoo::rollmean()`.
-- `golemenviro.Rmd` line 111: on a phone (390 px) the note under the Reducing gauge is cut off at both sides.
-- `daily-pattern.Rmd` lines 79 and 88: on a phone (390 px) the 24 hour labels of the typical day overlap, and the title of the comfort chart is cut off at both sides and its corner labels "cool and humid" and "warm and humid" run together.
-- No chart has a caption or alt text: 5 in `golemenviro.Rmd`, 4 in `daily-pattern.Rmd`, 2 in `air-quality.Rmd`. plotly widgets ignore `fig.alt`, but knitr puts a `fig.cap` under them.
-- Output lines of 102 to 182 characters scroll sideways even on a laptop: `golemenviro.Rmd` lines 78 and 87 (`names()` of the readings) and `daily-pattern.Rmd` lines 45 and 65 (`metric_mid`). `code: width: 200` in `_pkgdown.yml` sets the width of the output.
-- Code style: lines over 80 characters at `golemenviro.Rmd` line 142, `daily-pattern.Rmd` lines 57 and 79 and `air-quality.Rmd` lines 101 and 107; calls without one argument per line at `golemenviro.Rmd` lines 41-43 (`install.packages()`) and `daily-pattern.Rmd` lines 66-69 and 106-110.
-
-## Site
-
+- `get_hourly()` returns an hour too many, such as 721 hours for 30 days: its query starts at the start of the period (`R/fct_data.R` line 203), and the average that Prometheus gives at that time is of the hour before it. The Comfort tab counts that hour too; `get_daily()` leaves it out, with the rest of that day. Starting the query an hour later fixes it, but then, when the clocks go back in the period, the first day of `get_daily()` loses its first hour.
+- `inst/app/www/custom.css` lines 201-204 make the title of the Comfort chart smaller on a phone. The title is on two lines now and fits without them: delete them?

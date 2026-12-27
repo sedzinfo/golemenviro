@@ -31,7 +31,9 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 url <- "http://localhost:9090/api/v1/query_range"
-shiny::fluidPage(golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url))
+shiny::fluidPage(
+  golemenviro:::mod_comfort_ui(id = "comfort", prometheus_url = url)
+)
 #> <div class="container-fluid">
 #>   <div class="row">
 #>     <div class="col-sm-8">

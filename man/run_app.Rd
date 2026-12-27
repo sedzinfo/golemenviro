@@ -16,35 +16,45 @@ run_app(
 )
 }
 \arguments{
-\item{prometheus_url}{Character vector of Prometheus query_range urls, one
-per device, such as "http://pip1.crabdance.com:1507/api/v1/query_range".}
+\item{prometheus_url}{character vector of Prometheus query_range urls, one
+per device, such as "http://pip1.crabdance.com:1507/api/v1/query_range"}
 
-\item{timezone}{The time zone the readings are shown in, while the app runs.}
+\item{timezone}{time zone the readings are shown in, while the app runs}
 
 \item{analytics}{\code{TRUE} to add Google Analytics, through the cookie banner
 shared with the sites of sedzinfo.github.io, which loads it only after the
-visitor accepts. Meant for the public deployment (see \code{app.R}); off by
-default, so that running the app yourself sends nothing.}
+visitor accepts; meant for the public deployment (see \code{app.R}), off by
+default, so that running the app yourself sends nothing}
 
-\item{onStart}{See \code{\link[shiny:shinyApp]{shiny::shinyApp()}}.}
+\item{onStart, options, enableBookmarking, uiPattern}{passed to
+\code{\link[shiny:shinyApp]{shiny::shinyApp()}}}
 
-\item{options}{See \code{\link[shiny:shinyApp]{shiny::shinyApp()}}.}
-
-\item{enableBookmarking}{See \code{\link[shiny:shinyApp]{shiny::shinyApp()}}.}
-
-\item{uiPattern}{See \code{\link[shiny:shinyApp]{shiny::shinyApp()}}.}
-
-\item{...}{Further options passed to \code{\link[golem:with_golem_options]{golem::with_golem_options()}}.}
+\item{...}{further options passed to \code{\link[golem:with_golem_options]{golem::with_golem_options()}}}
 }
 \value{
-A \code{\link[shiny:shinyApp]{shiny::shinyApp()}} object. Printing it, or calling \code{run_app()}
-at the console, opens the app in the browser.
+\code{\link[shiny:shinyApp]{shiny::shinyApp()}} object, which opens the app in the browser when
+printed, or when \code{run_app()} is called at the console
 }
 \description{
-Starts a Shiny app with the readings of Pimoroni Enviro and Enviro+ sensors
-exported to Prometheus: gauges with the latest readings in the Current tab,
-and a chart per sensor in the Time Series tab. The app has a dark mode,
-switched by the button at the right of the navbar.
+Starts a Shiny app with the readings of Pimoroni Enviro and
+Enviro+ sensors exported to Prometheus.
+}
+\details{
+The app has the following tabs:
+\describe{
+\item{Current}{A gauge per sensor with its latest reading.}
+\item{Time Series}{A chart of one sensor over a period from 6 hours to
+1 year, with its moving average and its mean.}
+\item{Daily Pattern}{The hourly averages of one sensor as a heatmap, a
+column per day and a row per hour, and a typical day.}
+\item{Comfort}{The temperature against the humidity of every hour, over
+the comfortable ranges.}
+\item{Air Quality}{The daily averages of PM2.5 and PM10 against the
+guidelines of the World Health Organization.}
+\item{About}{What each tab shows, what the sensors measure and how to
+read their numbers.}
+}
+The app has a dark mode, switched by the button at the right of the navbar.
 }
 \examples{
 if (interactive()) {

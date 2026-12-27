@@ -17,9 +17,9 @@
 - [`metric_mid`](https://sedzinfo.github.io/golemenviro/reference/metric_mid.md)
   : The value colored white in the daily pattern of each metric
 - [`plot_average_day()`](https://sedzinfo.github.io/golemenviro/reference/plot_average_day.md)
-  : A typical day of one sensor
+  : Plot a typical day of one sensor
 - [`plot_comfort()`](https://sedzinfo.github.io/golemenviro/reference/plot_comfort.md)
-  : Comfort zone: temperature against humidity
+  : Plot temperature against humidity
 - [`plot_daily_means()`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)
   : Bars of the daily averages of a particle sensor
 - [`plot_daily_pattern()`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_pattern.md)

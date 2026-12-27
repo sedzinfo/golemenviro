@@ -14,8 +14,8 @@ sensor boards on a Raspberry Pi: temperature, humidity, pressure, light,
 gases and particulate matter. It reads them from the
 [Prometheus](https://prometheus.io/) servers that collect them, and
 shows the latest readings as gauges, their history, their daily pattern,
-and the air quality against the guidelines of the World Health
-Organization.
+how comfortable the room was, and the air quality against the guidelines
+of the World Health Organization.
 
 ## Tabs
 
@@ -28,6 +28,9 @@ Organization.
   column per day and a row per hour, so that what repeats every day
   shows as bands, and a typical day: the median of each hour and the
   range of its middle half
+- **Comfort**: the temperature against the humidity of every hour over
+  the comfortable ranges, with the share of the hours that were too
+  warm, too cool, too dry or too humid
 - **Air Quality**: the daily averages of PM2.5 and PM10 against the
   guidelines of the World Health Organization, with the number of days
   above them and the average of the period
@@ -224,9 +227,9 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/golemenvi
 - [`metric_mid`](https://sedzinfo.github.io/golemenviro/reference/metric_mid.md)
   : The value colored white in the daily pattern of each metric
 - [`plot_average_day()`](https://sedzinfo.github.io/golemenviro/reference/plot_average_day.md)
-  : A typical day of one sensor
+  : Plot a typical day of one sensor
 - [`plot_comfort()`](https://sedzinfo.github.io/golemenviro/reference/plot_comfort.md)
-  : Comfort zone: temperature against humidity
+  : Plot temperature against humidity
 - [`plot_daily_means()`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_means.md)
   : Bars of the daily averages of a particle sensor
 - [`plot_daily_pattern()`](https://sedzinfo.github.io/golemenviro/reference/plot_daily_pattern.md)

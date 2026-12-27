@@ -86,20 +86,21 @@ answers with an error.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># in try(), as it stops with an error when the server cannot be reached</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">golemenviro</span><span class="fu">:::</span><span class="fu">query_prometheus</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  urlq <span class="op">=</span> <span class="st">"http://pip1.crabdance.com:1507/api/v1/query_range"</span>, metric <span class="op">=</span> <span class="st">"temperature"</span>,</span></span>
+<span class="r-in"><span>  urlq <span class="op">=</span> <span class="st">"http://pip1.crabdance.com:1507/api/v1/query_range"</span>,</span></span>
+<span class="r-in"><span>  metric <span class="op">=</span> <span class="st">"temperature"</span>,</span></span>
 <span class="r-in"><span>  start_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">3600</span>, <span class="st">"%Y-%m-%dT%H:%M:%SZ"</span>, tz <span class="op">=</span> <span class="st">"UTC"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  end_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"%Y-%m-%dT%H:%M:%SZ"</span>, tz <span class="op">=</span> <span class="st">"UTC"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  step <span class="op">=</span> <span class="st">"10m"</span></span></span>
 <span class="r-in"><span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      [,1]         [,2]                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] "1797790251" "25.960180893012534"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] "1797790851" "25.99722935864702" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] "1797791451" "25.991212940092396"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] "1797792051" "26.15587296441265" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] "1797792651" "26.333199488238847"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] "1797793251" "26.219837133685928"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [7,] "1797793851" "26.526359143098148"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] "1798376667" "24.950695357076825"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] "1798377267" "24.990593248661412"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] "1798377867" "24.970960950546782"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] "1798378467" "25.020675004250734"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] "1798379067" "24.91079748354116" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] "1798379667" "24.99154319868103" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [7,] "1798380267" "24.878815867787125"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>

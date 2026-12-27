@@ -29,7 +29,9 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 url <- "http://localhost:9090/api/v1/query_range"
-shiny::fluidPage(golemenviro:::mod_air_quality_ui(id = "air_quality", prometheus_url = url))
+shiny::fluidPage(
+  golemenviro:::mod_air_quality_ui(id = "air_quality", prometheus_url = url)
+)
 #> <div class="container-fluid">
 #>   <div class="row">
 #>     <div class="col-sm-4">

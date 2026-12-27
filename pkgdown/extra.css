@@ -14,6 +14,27 @@ pre.sourceCode code {
   white-space: inherit;
 }
 
+/* the charts of the articles, with their captions: as wide as the page, where Bootstrap makes a
+   figure as wide as its caption, and the caption in small gray text, apart from the text of the page */
+div.figure {
+  display: block;
+}
+div.figure p.caption {
+  font-size: .875em;
+  color: var(--bs-secondary-color);
+}
+
+/* touch screens, where plotly always shows its toolbar: over the chart, where it does not cover the
+   chart's title, as in the app (inst/app/www/custom.css) */
+@media (hover: none) {
+  .plotly.html-widget {
+    margin-top: 2rem;
+  }
+  .plotly.html-widget .modebar-container {
+    top: -1.75rem !important;
+  }
+}
+
 /* Footer like https://sedzinfo.github.io/: one centered line of small gray text under a full-width rule,
    with a link back to the home page at the right */
 footer {

@@ -1,30 +1,31 @@
 ##########################################################################################
-#
+# BUILD THE USER INTERFACE OF THE APP
 ##########################################################################################
-#' The application User-Interface
-#'
-#' A navbar page with the Current tab, gauges with the latest readings, the
-#' Time Series tab, a chart of the picked sensor, the Daily Pattern tab, the
-#' hourly averages of one sensor by day and hour, the Air Quality tab, the daily
-#' averages of the particles against the guidelines of the World Health
-#' Organization, and the About tab. The servers to choose from are the
-#' `prometheus_url` given to [run_app()].
-#'
-#' @param request Internal parameter for `{shiny}`. DO NOT REMOVE.
+#' @title Build the user interface of the app
+#' @description Builds a navbar page with the Current tab, gauges with the
+#'   latest readings, the Time Series tab, a chart of the picked sensor, the
+#'   Daily Pattern tab, the hourly averages of one sensor by day and hour, the
+#'   Comfort tab, the temperature against the humidity of every hour, the Air
+#'   Quality tab, the daily averages of the particles against the guidelines of
+#'   the World Health Organization, and the About tab.
+#' @details The servers to choose from are the `prometheus_url` given to
+#'   [run_app()].
+#' @param request internal parameter for `{shiny}`; DO NOT REMOVE
 #' @param analytics `TRUE` to add Google Analytics, with its cookie banner
 #'   (see `analytics_resources()`) and a footer with the links of the banner
-#'   (see `analytics_footer()`).
-#'
+#'   (see `analytics_footer()`)
+#' @return `tagList` with the whole page
 #' @import shiny
+#' @importFrom golem get_golem_options
+#' @importFrom bslib bs_theme
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
 #' shiny::shinyApp(ui = app_ui, server = app_server)
 #' }
 app_ui <- function(request, analytics = FALSE) {
   prometheus_url <- golem::get_golem_options("prometheus_url")
-  tagList(
+  page <- tagList(
     # Leave this function for adding external resources
     golem_add_external_resources(),
     if (analytics) tags$head(analytics_resources()),
@@ -38,14 +39,15 @@ app_ui <- function(request, analytics = FALSE) {
       # and dark_mode.js switches on its dark color mode
       theme = bslib::bs_theme(version = 5),
       footer = if (analytics) analytics_footer(),
-      tabPanel("Current", mod_current_ui("current", prometheus_url)),
-      tabPanel("Time Series", mod_timeseries_ui("timeseries", prometheus_url)),
-      tabPanel("Daily Pattern", mod_daily_pattern_ui("daily_pattern", prometheus_url)),
-      tabPanel("Comfort", mod_comfort_ui("comfort", prometheus_url)),
-      tabPanel("Air Quality", mod_air_quality_ui("air_quality", prometheus_url)),
-      tabPanel("About", mod_about_ui("about"))
+      tabPanel("Current", mod_current_ui(id = "current", prometheus_url = prometheus_url)),
+      tabPanel("Time Series", mod_timeseries_ui(id = "timeseries", prometheus_url = prometheus_url)),
+      tabPanel("Daily Pattern", mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = prometheus_url)),
+      tabPanel("Comfort", mod_comfort_ui(id = "comfort", prometheus_url = prometheus_url)),
+      tabPanel("Air Quality", mod_air_quality_ui(id = "air_quality", prometheus_url = prometheus_url)),
+      tabPanel("About", mod_about_ui(id = "about"))
     )
   )
+  return(page)
 }
 ##########################################################################################
 #

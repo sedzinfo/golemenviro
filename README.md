@@ -9,14 +9,15 @@
 [Pimoroni Enviro](https://learn.pimoroni.com/article/getting-started-with-enviro-plus) sensor boards on a Raspberry Pi:
 temperature, humidity, pressure, light, gases and particulate matter. It reads them from
 the [Prometheus](https://prometheus.io/) servers that collect them, and shows the latest
-readings as gauges, their history, their daily pattern, and the air quality against the
-guidelines of the World Health Organization.
+readings as gauges, their history, their daily pattern, how comfortable the room was, and
+the air quality against the guidelines of the World Health Organization.
 
 ## Tabs
 
 - **Current**: a gauge per sensor with its last reading, updated every 5 minutes
 - **Time Series**: a chart of one sensor, picked as in the Daily Pattern tab, over a period from 6 hours to 1 year, with a moving average and a summary
 - **Daily Pattern**: the hourly averages of one sensor as a heatmap, a column per day and a row per hour, so that what repeats every day shows as bands, and a typical day: the median of each hour and the range of its middle half
+- **Comfort**: the temperature against the humidity of every hour over the comfortable ranges, with the share of the hours that were too warm, too cool, too dry or too humid
 - **Air Quality**: the daily averages of PM2.5 and PM10 against the guidelines of the World Health Organization, with the number of days above them and the average of the period
 - **About**: what each tab shows, what the sensors measure and how to read their numbers, such as the gas readings, which are resistances rather than concentrations. The text is in `inst/app/about.md`
 

@@ -13,8 +13,8 @@
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
 <meta property="og:title" content="Real-Time Visualization of Pimoroni Enviro Sensor Data from Prometheus">
-<meta name="description" content="A shiny application, built as a golem package, that displays the readings of Pimoroni Enviro and Enviro+ sensors exported to Prometheus: gauges with the latest readings, and a time series chart per sensor.">
-<meta property="og:description" content="A shiny application, built as a golem package, that displays the readings of Pimoroni Enviro and Enviro+ sensors exported to Prometheus: gauges with the latest readings, and a time series chart per sensor.">
+<meta name="description" content="A shiny application, built as a golem package, that displays the readings of Pimoroni Enviro and Enviro+ sensors exported to Prometheus: gauges with the latest readings, a time series chart per sensor, the daily pattern of its hourly averages, how comfortable the temperature and humidity were, and the daily averages of the particles against the guidelines of the World Health Organization.">
+<meta property="og:description" content="A shiny application, built as a golem package, that displays the readings of Pimoroni Enviro and Enviro+ sensors exported to Prometheus: gauges with the latest readings, a time series chart per sensor, the daily pattern of its hourly averages, how comfortable the temperature and humidity were, and the daily averages of the particles against the guidelines of the World Health Organization.">
 <meta property="og:image" content="https://sedzinfo.github.io/golemenviro/card.png">
 <meta property="og:image:alt" content="golemenviro: Real-Time Visualization of Pimoroni Enviro Sensor Data from Prometheus, with gauges of the latest reading of each sensor">
 </head>
@@ -64,7 +64,7 @@
 <div class="section level2">
 <h2 id="what-it-does">What it does<a class="anchor" aria-label="anchor" href="#what-it-does"></a>
 </h2>
-<p><strong>golemenviro</strong> is an R package with a <a href="https://shiny.posit.co/" class="external-link">Shiny</a> app, built with <a href="https://thinkr-open.github.io/golem/" class="external-link">golem</a>, that shows the readings of <a href="https://learn.pimoroni.com/article/getting-started-with-enviro-plus" class="external-link">Pimoroni Enviro</a> sensor boards on a Raspberry Pi: temperature, humidity, pressure, light, gases and particulate matter. It reads them from the <a href="https://prometheus.io/" class="external-link">Prometheus</a> servers that collect them, and shows the latest readings as gauges, their history, their daily pattern, and the air quality against the guidelines of the World Health Organization.</p>
+<p><strong>golemenviro</strong> is an R package with a <a href="https://shiny.posit.co/" class="external-link">Shiny</a> app, built with <a href="https://thinkr-open.github.io/golem/" class="external-link">golem</a>, that shows the readings of <a href="https://learn.pimoroni.com/article/getting-started-with-enviro-plus" class="external-link">Pimoroni Enviro</a> sensor boards on a Raspberry Pi: temperature, humidity, pressure, light, gases and particulate matter. It reads them from the <a href="https://prometheus.io/" class="external-link">Prometheus</a> servers that collect them, and shows the latest readings as gauges, their history, their daily pattern, how comfortable the room was, and the air quality against the guidelines of the World Health Organization.</p>
 </div>
 <div class="section level2">
 <h2 id="tabs">Tabs<a class="anchor" aria-label="anchor" href="#tabs"></a>
@@ -76,6 +76,8 @@
 <strong>Time Series</strong>: a chart of one sensor, picked as in the Daily Pattern tab, over a period from 6 hours to 1 year, with a moving average and a summary</li>
 <li>
 <strong>Daily Pattern</strong>: the hourly averages of one sensor as a heatmap, a column per day and a row per hour, so that what repeats every day shows as bands, and a typical day: the median of each hour and the range of its middle half</li>
+<li>
+<strong>Comfort</strong>: the temperature against the humidity of every hour over the comfortable ranges, with the share of the hours that were too warm, too cool, too dry or too humid</li>
 <li>
 <strong>Air Quality</strong>: the daily averages of PM2.5 and PM10 against the guidelines of the World Health Organization, with the number of days above them and the average of the period</li>
 <li>
@@ -246,7 +248,7 @@
   "@type": "WebApplication",
   "name": "golemenviro",
   "alternateName": "Real-Time Visualization of Pimoroni Enviro Sensor Data from Prometheus",
-  "description": "A 'shiny' application, built as a 'golem' package, that displays the readings of Pimoroni Enviro and Enviro+ sensors exported to 'Prometheus': gauges with the latest readings, and a time series chart per sensor.",
+  "description": "A 'shiny' application, built as a 'golem' package, that displays the readings of Pimoroni Enviro and Enviro+ sensors exported to 'Prometheus': gauges with the latest readings, a time series chart per sensor, the daily pattern of its hourly averages, how comfortable the temperature and humidity were, and the daily averages of the particles against the guidelines of the World Health Organization.",
   "url": "https://sedzinfo-golemenviro.share.connect.posit.cloud/",
   "mainEntityOfPage": "https://sedzinfo.github.io/golemenviro/",
   "applicationCategory": "UtilitiesApplication",

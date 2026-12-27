@@ -52,12 +52,12 @@ air quality:
 pm25 <- get_daily(urlq = url, metric = "PM25", days = 30)
 tail(pm25)
 #>          date    value hours
-#> 25 2026-12-14 29.74444    24
-#> 26 2026-12-15 18.79514    24
-#> 27 2026-12-16 14.65486    24
-#> 28 2026-12-17 43.32361    24
-#> 29 2026-12-18 47.29236    24
-#> 30 2026-12-19 77.34306    24
+#> 25 2026-12-21  8.93125    24
+#> 26 2026-12-22 10.76042    24
+#> 27 2026-12-23 21.87292    24
+#> 28 2026-12-24 27.17222    24
+#> 29 2026-12-25 27.83264    24
+#> 30 2026-12-26 16.33819    24
 ```
 
 It has a row per day: its `date`, the average `value`, and how many
@@ -78,14 +78,17 @@ guideline <- who_guidelines$day[who_guidelines$metric == "PM25"]
 plot_daily_means(daily = pm25, variable = "PM2.5", guideline = guideline)
 ```
 
+The average PM2.5 of each of the last 30 days. The dashed line is the
+guideline for the average of a day, 15 µg/m³.
+
 The app counts the days above the guideline, and sets the average of the
 period against the guideline for a year:
 
 ``` r
 sum(pm25$value > guideline)
-#> [1] 16
+#> [1] 19
 round(mean(pm25$value), 1)
-#> [1] 22.9
+#> [1] 26.2
 ```
 
 The guideline for a year is for the average of a whole year, so for a
@@ -101,12 +104,15 @@ guideline_pm10 <- who_guidelines$day[who_guidelines$metric == "PM10"]
 plot_daily_means(daily = pm10, variable = "PM10", guideline = guideline_pm10)
 ```
 
+The average PM10 of each day of the last year. The dashed line is the
+guideline for the average of a day, 45 µg/m³.
+
 The guideline allows 3 to 4 days above it in a year. To count them over
 this year:
 
 ``` r
 sum(pm10$value > guideline_pm10)
-#> [1] 31
+#> [1] 28
 ```
 
 ## Dark mode and saving
@@ -119,7 +125,12 @@ for a dark page. It leaves the background white, so the code is not run
 here:
 
 ``` r
-plot_daily_means(daily = pm25, variable = "PM2.5", guideline = guideline, mode = "dark")
+plot_daily_means(
+  daily = pm25,
+  variable = "PM2.5",
+  guideline = guideline,
+  mode = "dark"
+)
 ```
 
 The charts are plotly objects, so
@@ -127,6 +138,10 @@ The charts are plotly objects, so
 saves any of them as a web page:
 
 ``` r
-chart <- plot_daily_means(daily = pm25, variable = "PM2.5", guideline = guideline)
-htmlwidgets::saveWidget(chart, "pm25.html")
+chart <- plot_daily_means(
+  daily = pm25,
+  variable = "PM2.5",
+  guideline = guideline
+)
+htmlwidgets::saveWidget(widget = chart, file = "pm25.html")
 ```

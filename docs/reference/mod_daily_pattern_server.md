@@ -33,9 +33,10 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # interactive()
 # the module on a page of its own, without the styles of the app
 url <- "http://pip1.crabdance.com:1507/api/v1/query_range"
-ui <- shiny::fluidPage(
-  golemenviro:::mod_daily_pattern_ui(id = "daily_pattern", prometheus_url = url)
-)
+ui <- shiny::fluidPage(golemenviro:::mod_daily_pattern_ui(
+  id = "daily_pattern",
+  prometheus_url = url
+))
 server <- function(input, output, session) {
   golemenviro:::mod_daily_pattern_server(
     id = "daily_pattern", dark_mode = shiny::reactive("light")

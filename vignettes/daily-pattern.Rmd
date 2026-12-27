@@ -10,6 +10,8 @@ vignette: >
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%", fig.width = 7, fig.height = 5)
+# output of up to 80 characters fits the page: _pkgdown.yml sets 200, which scrolls sideways here
+options(width = 80)
 # The article downloads its readings from a Prometheus server of the live app while it is
 # built. They are downloaded here first, out of sight, to check that the server answers with
 # what the chunks below need: without it the code is shown without its results instead of
@@ -53,18 +55,24 @@ It has a row per hour: its `date`, its `hour` from 0 to 23 and the average `valu
 
 `plot_daily_pattern()` draws a column per day and a row per hour, midnight at the top, each colored by the average of that hour. What happens at the same time every day shows as a horizontal band. `variable` names the sensor in the title and the hover labels, and `unit` is the unit of the readings:
 
-```{r heatmap, fig.height = 6}
-plot_daily_pattern(hourly = temperature, variable = "Temperature", unit = degrees_celsius)
+```{r heatmap, fig.height = 6, fig.cap = "The average temperature of every hour of the last 30 days, a column per day and a row per hour, from light blue for low values to dark blue for high ones."}
+plot_daily_pattern(
+  hourly = temperature,
+  variable = "Temperature",
+  unit = degrees_celsius
+)
 ```
 
 The colors run from light blue for low values to dark blue for high ones, the five steps of `blue_steps`. They stop at the 2nd and 98th percentiles, so that a few spikes do not wash out the rest. Hover over a cell for its exact value.
 
 `mid` colors one value white, lower values blue and higher values red, and makes the colors symmetric around it. `metric_mid` holds the values the app uses: room temperature, the middle of the comfortable humidity, the standard air pressure at sea level, and for PM2.5 and PM10 the guidelines of the World Health Organization for a day. It is `NA` for the sensors with no such value, which keep the blue scale:
 
-```{r heatmap-mid, fig.height = 6}
+```{r heatmap-mid, fig.height = 6, fig.cap = "The same hours, white at 24 °C, blue below it and red above it."}
 metric_mid
 plot_daily_pattern(
-  hourly = temperature, variable = "Temperature", unit = degrees_celsius,
+  hourly = temperature,
+  variable = "Temperature",
+  unit = degrees_celsius,
   mid = metric_mid[["temperature"]]
 )
 ```
@@ -75,15 +83,19 @@ plot_daily_pattern(
 
 `plot_average_day()` sums up the same hourly averages in one day. For each hour it draws the median over all the days (the line) and the middle half of the days, between the 25th and 75th percentiles (the band). A narrow band means that hour is much the same every day:
 
-```{r average-day}
-plot_average_day(hourly = temperature, variable = "Temperature", unit = degrees_celsius)
+```{r average-day, fig.cap = "The temperature of each hour of the day over the last 30 days: the median (the line) and the middle half of the days (the band)."}
+plot_average_day(
+  hourly = temperature,
+  variable = "Temperature",
+  unit = degrees_celsius
+)
 ```
 
 ## Comfort
 
 `plot_comfort()` takes the hourly averages of temperature and humidity and draws a point for every hour that has both, at its temperature and humidity. The points are colored by the hour of the day: blue at night, orange in the morning, yellow at midday and red in the evening. The green box is the comfort zone, 20 to 25 °C and 40 to 60% humidity, and the title says how many of the hours were inside it. The corners name what lies that way:
 
-```{r comfort, fig.height = 6}
+```{r comfort, fig.height = 6, fig.cap = "The temperature and the humidity of every hour of the last 30 days, colored by the hour of the day. The green box is the comfort zone."}
 humidity <- get_hourly(urlq = url, metric = "humidity", days = 30)
 plot_comfort(temperature = temperature, humidity = humidity)
 ```
@@ -105,7 +117,8 @@ The background stays white and the text of the axes dark: the app darkens them w
 ```{r dark, eval = FALSE}
 plot_comfort(temperature = temperature, humidity = humidity, mode = "dark") |>
   plotly::layout(
-    paper_bgcolor = "#222222", plot_bgcolor = "#222222",
+    paper_bgcolor = "#222222",
+    plot_bgcolor = "#222222",
     font = list(color = "#dddddd")
   )
 ```

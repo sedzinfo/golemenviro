@@ -14,6 +14,17 @@
   - `comfort_summary()` -\>
     [`compute_comfort_summary()`](https://sedzinfo.github.io/golemenviro/reference/compute_comfort_summary.md)
 
+### Bug fixes and smaller changes
+
+- The charts fit a phone:
+  [`plot_average_day()`](https://sedzinfo.github.io/golemenviro/reference/plot_average_day.md)
+  leaves out the hours whose labels would run into each other, the title
+  and the corner labels of
+  [`plot_comfort()`](https://sedzinfo.github.io/golemenviro/reference/plot_comfort.md)
+  are on two lines, and the notes under the gauges of
+  [`plot_gauge()`](https://sedzinfo.github.io/golemenviro/reference/plot_gauge.md)
+  are in shorter lines.
+
 ## golemenviro 0.1.0
 
 - First version: a ‘shiny’ app, started with `pimoroni()`, that shows

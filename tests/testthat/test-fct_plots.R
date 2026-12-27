@@ -15,6 +15,20 @@ test_that("a gauge without an ideal range shows the last reading, scaled to all 
   expect_equal(gauge$delta$reference, 120)
 })
 
+test_that("the notes under the gauges are in lines short enough for a phone", {
+  readings_all <- data.frame(Timestamp = 1:3)
+  notes <- c("NH3", "Reducing", "Oxidising", "PM1", "PM2.5", "PM10")
+  readings_all[notes] <- 1:3
+  for (variable in notes) {
+    note <- plotly::plotly_build(plot_gauge(data = readings_all, variable = variable))$x$layout$annotations[[1]]
+    lines <- trimws(strsplit(note$text, "<br ?/?>")[[1]])
+    expect_true(all(nzchar(lines)), label = variable)
+    expect_lte(max(nchar(lines)), 30, label = variable)
+    # under the gauge, whose foot is at 0
+    expect_equal(c(note$y, note$yanchor), c("0", "top"))
+  }
+})
+
 test_that("the summary of a time series shows the mean and the standard deviation", {
   plot <- plotly::plotly_build(plot_time_series(readings, "Temperature", k = 3))
   summary <- plot$x$layout$annotations[[1]]$text
@@ -70,6 +84,16 @@ test_that("a typical day has the median of each hour between its quartiles", {
   }
 })
 
+test_that("the hours of a typical day are text, so that plotly leaves out the labels that do not fit", {
+  hourly <- expand.grid(hour = 0:23, date = as.Date("2023-11-01") + 0:3)
+  hourly$value <- hourly$hour
+  built <- plotly::plotly_build(plot_average_day(hourly = hourly, variable = "Temperature", unit = "C"))$x
+  expect_equal(built$layout$xaxis$type, "category")
+  expect_equal(as.character(built$layout$xaxis$categoryarray), sprintf("%02d:00", 0:23))
+  expect_null(built$layout$xaxis$tickvals)
+  expect_match(built$data[[3]]$text[24], "23:00-00:00", fixed = TRUE)
+})
+
 test_that("the daily averages show the guideline, which the axis always reaches", {
   daily <- data.frame(date = as.Date("2023-11-01") + 0:2, value = c(3, 5, 4), hours = c(24L, 20L, 24L))
   for (mode in c("light", "dark")) {
@@ -104,5 +128,7 @@ test_that("plot_comfort() draws a point per hour over the comfort zone", {
   title <- built$layout$title
   if (is.list(title)) title <- title$text
   expect_match(title, "54% of 72 hours", fixed = TRUE)
+  # on two lines, neither wider than a phone
+  expect_length(strsplit(title, "<br>", fixed = TRUE)[[1]], 2)
   expect_no_error(plotly::plotly_build(plot_comfort(temperature, humidity, mode = "dark")))
 })

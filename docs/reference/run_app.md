@@ -1,9 +1,7 @@
 # Run the Pimoroni Enviro app
 
 Starts a Shiny app with the readings of Pimoroni Enviro and Enviro+
-sensors exported to Prometheus: gauges with the latest readings in the
-Current tab, and a chart per sensor in the Time Series tab. The app has
-a dark mode, switched by the button at the right of the navbar.
+sensors exported to Prometheus.
 
 ## Usage
 
@@ -24,50 +22,71 @@ run_app(
 
 - prometheus_url:
 
-  Character vector of Prometheus query_range urls, one per device, such
-  as "http://pip1.crabdance.com:1507/api/v1/query_range".
+  character vector of Prometheus query_range urls, one per device, such
+  as "http://pip1.crabdance.com:1507/api/v1/query_range"
 
 - timezone:
 
-  The time zone the readings are shown in, while the app runs.
+  time zone the readings are shown in, while the app runs
 
 - analytics:
 
   `TRUE` to add Google Analytics, through the cookie banner shared with
   the sites of sedzinfo.github.io, which loads it only after the visitor
-  accepts. Meant for the public deployment (see `app.R`); off by
-  default, so that running the app yourself sends nothing.
+  accepts; meant for the public deployment (see `app.R`), off by
+  default, so that running the app yourself sends nothing
 
-- onStart:
+- onStart, options, enableBookmarking, uiPattern:
 
-  See
-  [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html).
-
-- options:
-
-  See
-  [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html).
-
-- enableBookmarking:
-
-  See
-  [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html).
-
-- uiPattern:
-
-  See
-  [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html).
+  passed to
+  [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html)
 
 - ...:
 
-  Further options passed to
-  [`golem::with_golem_options()`](https://thinkr-open.github.io/golem/reference/with_golem_options.html).
+  further options passed to
+  [`golem::with_golem_options()`](https://thinkr-open.github.io/golem/reference/with_golem_options.html)
 
 ## Value
 
-A [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html)
-object. Printing it, or calling `run_app()` at the console, opens the
-app in the browser.
+[`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html)
+object, which opens the app in the browser when printed, or when
+`run_app()` is called at the console
+
+## Details
+
+The app has the following tabs:
+
+- Current:
+
+  A gauge per sensor with its latest reading.
+
+- Time Series:
+
+  A chart of one sensor over a period from 6 hours to 1 year, with its
+  moving average and its mean.
+
+- Daily Pattern:
+
+  The hourly averages of one sensor as a heatmap, a column per day and a
+  row per hour, and a typical day.
+
+- Comfort:
+
+  The temperature against the humidity of every hour, over the
+  comfortable ranges.
+
+- Air Quality:
+
+  The daily averages of PM2.5 and PM10 against the guidelines of the
+  World Health Organization.
+
+- About:
+
+  What each tab shows, what the sensors measure and how to read their
+  numbers.
+
+The app has a dark mode, switched by the button at the right of the
+navbar.
 
 ## Examples
 

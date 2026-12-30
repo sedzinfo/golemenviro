@@ -52,12 +52,12 @@ air quality:
 pm25 <- get_daily(urlq = url, metric = "PM25", days = 30)
 tail(pm25)
 #>          date    value hours
-#> 25 2026-12-23 21.87292    24
-#> 26 2026-12-24 27.17222    24
-#> 27 2026-12-25 27.83264    24
-#> 28 2026-12-26 16.33819    24
-#> 29 2026-12-27  8.96815    24
-#> 30 2026-12-28 22.18819    24
+#> 25 2026-12-24 27.17222    24
+#> 26 2026-12-25 27.83264    24
+#> 27 2026-12-26 16.33819    24
+#> 28 2026-12-27  8.96815    24
+#> 29 2026-12-28 22.18819    24
+#> 30 2026-12-29 42.51250    24
 ```
 
 It has a row per day: its `date`, the average `value`, and how many
@@ -86,9 +86,9 @@ period against the guideline for a year:
 
 ``` r
 sum(pm25$value > guideline)
-#> [1] 18
+#> [1] 19
 round(mean(pm25$value), 1)
-#> [1] 25.5
+#> [1] 26.7
 ```
 
 The guideline for a year is for the average of a whole year, so for a
